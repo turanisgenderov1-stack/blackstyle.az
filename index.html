@@ -67,7 +67,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,border
 header.solid{background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-color:var(--line)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px}
 .brand{display:flex;align-items:center;gap:12px;font:600 16px Oswald;letter-spacing:.2em}
-.brand img{width:38px;border-radius:50%}
+.brand img{width:46px;height:46px;border-radius:50%;flex:none;filter:brightness(1.35) contrast(1.15);box-shadow:0 0 0 1px rgba(232,228,218,.35),0 0 18px rgba(232,228,218,.12)}
 .nav nav{display:flex;gap:34px}
 .nav nav a{position:relative;opacity:.75;transition:opacity .3s}
 .nav nav a:hover{opacity:1}
@@ -136,7 +136,8 @@ header.solid{background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-color:
 .barcode{display:flex;align-items:flex-end;gap:2px;height:30px;margin:46px 0 8px}
 .barcode i{background:var(--ink);opacity:.8;height:100%}
 .visual{position:relative;height:100%;min-height:520px;container-type:size}
-.visual .logo{position:absolute;inset:0;margin:auto;width:min(92cqw,88cqh);height:auto;aspect-ratio:1;background:url(img/logo.webp) center/contain no-repeat;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent 100%);mask:radial-gradient(closest-side,#000 70%,transparent 100%);filter:contrast(1.08) brightness(.95);animation:breathe 8s ease-in-out infinite}
+.visual{z-index:3}
+.visual .logo{position:absolute;inset:6%;width:88%;height:88%;max-width:none;object-fit:contain;display:block;-webkit-mask:radial-gradient(circle closest-side,#000 72%,transparent 100%);mask:radial-gradient(circle closest-side,#000 72%,transparent 100%);filter:contrast(1.1) brightness(1.08);animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.025)}}
 .visual svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .orbit{fill:none;stroke:rgba(232,228,218,.5);stroke-width:1;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3s 3s cubic-bezier(.6,0,.2,1) forwards}
@@ -395,7 +396,7 @@ footer{padding:34px 0 50px}
   <div class="fade" style="animation-delay:4s"><div class="barcode" id="barcode" aria-hidden="true"></div><p class="cap mid" style="font-size:11.5px" data-t="handmade">Əl ilə yığılır. Tək nüsxə.</p></div>
  </div>
  <div class="visual" id="visual">
-  <div class="logo" role="img" aria-label="Black Style loqosu"></div>
+  <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.jpg" alt="Black Style loqosu" width="900" height="900" fetchpriority="high" decoding="async"></picture>
  </div>
  <div class="side cap mid">
   <span><span data-t="part">Kolleksiya</span> <b id="partN" style="font-weight:500;color:var(--ink)">01/13</b></span>
