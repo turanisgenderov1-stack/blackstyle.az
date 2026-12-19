@@ -55,7 +55,7 @@ dialog form{padding:20px}
   <p class="help">Bu məlumatlar yalnız sənin cihazında saxlanır.</p>
   <div class="row">
    <div><label for="owner">GitHub istifadəçi adı</label><input id="owner" autocomplete="username"></div>
-   <div><label for="repo">Repo adı</label><input id="repo" value="blackstyle"></div>
+   <div><label for="repo">Repo adı</label><input id="repo" value="blackstyle.az"></div>
   </div>
   <label for="token">GitHub açarı (token)</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
   <details style="margin-top:10px"><summary class="help" style="cursor:pointer">Açarı necə alım?</summary>
@@ -120,7 +120,7 @@ $('fSt').addEventListener('change',()=>$('mBox').hidden=!!$('fSt').value);
 const saved=store.get();
 const host=location.hostname.match(/^([^.]+)\.github\.io$/);
 $('owner').value=saved.owner||(host?host[1]:'');
-$('repo').value=saved.repo||(host&&location.pathname.split('/')[1])||'blackstyle';
+$('repo').value=saved.repo||(host&&location.pathname.split('/')[1])||'blackstyle.az';
 $('token').value=saved.token||'';
 
 async function load(){
