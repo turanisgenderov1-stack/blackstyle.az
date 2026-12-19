@@ -1,5 +1,19 @@
 [
  {
+  "id": "hematit-mxuhmfvt",
+  "az": "Hematit",
+  "ru": "Гемотит",
+  "daz": "Qasdi kulon",
+  "dru": "Кулон с камушками",
+  "cat": "qolbaq",
+  "p": 50,
+  "st": "hematit",
+  "active": true,
+  "m": null,
+  "full": "img/u/hematit-mxuhmfvt-mxuhmfvt.jpg",
+  "img": "img/u/hematit-mxuhmfvt-mxuhmfvt.jpg"
+ },
+ {
   "id": "hiss-tesbeh",
   "cat": "tesbeh",
   "st": "hiss",
