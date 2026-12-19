@@ -334,6 +334,18 @@ footer{padding:34px 0 50px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sk{aspect-ratio:6/5;border:1px solid var(--line);background:linear-gradient(100deg,#0d0d0d 30%,#171717 50%,#0d0d0d 70%) 0 0/300% 100%;animation:sk 1.4s linear infinite}
 @keyframes sk{to{background-position:-150% 0}}
+.mzoom{position:relative;cursor:zoom-in;overflow:hidden}.mzoom img{width:100%;height:100%;object-fit:cover;display:block}
+.mzoom .zi{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glassB);color:var(--ink);font-size:15px;pointer-events:none}
+@media(max-width:760px){.mzoom{max-height:44vh}.mzoom img{object-position:top}}
+.simg{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(5,5,5,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+.lb.on{opacity:1}
+.lbs{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom pan-x pan-y;-webkit-overflow-scrolling:touch}
+.lbs img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;transition:transform .25s;user-select:none;-webkit-user-drag:none}
+.lbs.z{display:block}.lbs.z img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+@media(min-width:761px){.lbs{padding:40px}.lbs.z{padding:0}}
+.lbx{position:fixed;top:14px;right:14px;z-index:2;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glassB);color:var(--ink)}
+.lbh{position:fixed;bottom:16px;left:0;right:0;text-align:center;pointer-events:none;font-size:11px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://turanisgenderov1-stack.github.io/blackstyle.az/#store", "name": "Black Style", "url": "https://turanisgenderov1-stack.github.io/blackstyle.az/", "logo": "https://turanisgenderov1-stack.github.io/blackstyle.az/img/logo.jpg", "image": "https://turanisgenderov1-stack.github.io/blackstyle.az/img/og.jpg", "description": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Bakı.", "slogan": "Xarizma. Cəsarət. Güc. Tərz.", "telephone": "+994553944114", "priceRange": "50-200 AZN", "currenciesAccepted": "AZN", "paymentAccepted": "Cash, Credit Card", "address": {"@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ"}, "areaServed": {"@type": "City", "name": "Bakı"}, "sameAs": ["https://instagram.com/blackstyle.az"], "contactPoint": {"@type": "ContactPoint", "telephone": "+994553944114", "contactType": "sales", "availableLanguage": ["az", "ru"]}}</script>
 </head>
@@ -348,7 +360,7 @@ footer{padding:34px 0 50px}
   <path d="M9.998 5.083 10 5a2 2 0 1 0-3.132 1.65 6 6 0 0 1 3.13-1.567"/></symbol><symbol id="i-credit-card" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/>
   <path d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol><symbol id="i-check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/></symbol><symbol id="i-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
   <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></symbol><symbol id="i-collection" viewBox="0 0 16 16"><path d="M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6zm1.5.5A.5.5 0 0 1 1 13V6a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></symbol><symbol id="i-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></symbol><symbol id="i-geo-alt" viewBox="0 0 16 16"><path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/>
-  <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></symbol></svg>
+  <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></symbol><symbol id="i-arrows-fullscreen" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344 0a.5.5 0 0 1 .707 0l4.096 4.096V11.5a.5.5 0 1 1 1 0v3.975a.5.5 0 0 1-.5.5H11.5a.5.5 0 0 1 0-1h2.768l-4.096-4.096a.5.5 0 0 1 0-.707m0-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707m-4.344 0a.5.5 0 0 1-.707 0L1.025 1.732V4.5a.5.5 0 0 1-1 0V.525a.5.5 0 0 1 .5-.5H4.5a.5.5 0 0 1 0 1H1.732l4.096 4.096a.5.5 0 0 1 0 .707"/></symbol></svg>
 <div id="light"></div>
 <div class="intro" aria-hidden="true"><div><img src="img/logo.jpg" alt=""></div></div>
 
@@ -476,6 +488,7 @@ footer{padding:34px 0 50px}
  </div>
 </aside>
 <div class="modal" id="modal" aria-hidden="true"><div class="mbox" role="dialog" aria-modal="true" id="mbox"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Şəkil" hidden><button class="x lbx" id="lbx" aria-label="Bağla"><svg class="bi" aria-hidden="true"><use href="#i-x-lg"/></svg></button><div class="lbs" id="lbs"><img id="lbimg" alt=""></div><p class="lbh cap mid" id="lbh"></p></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -569,13 +582,15 @@ function productLD(){const base=location.href.split('#')[0].split('?')[0].replac
  offers:{'@type':'Offer',price:String(p.p),priceCurrency:'AZN',availability:'https://schema.org/InStock',url:base+'#katalog',seller:{'@id':base+'#store'}}}}))});document.head.appendChild(el)}
 
 /* stones */
+const POSTER={aqat:'img/full/aqat-qehveyi-qolbaq.jpg',hiss:'img/full/hiss-tesbeh.jpg'};
+const poster=k=>POSTER[k]||`img/st/${k}-poster.jpg`;
 function renderStones(){const keys=Object.keys(ST),mh=L==='az'?'ƏNƏNƏVİ MƏNALAR':'ТРАДИЦИОННЫЕ ЗНАЧЕНИЯ';
- $('#slist').innerHTML=keys.map((k,i)=>{const s=ST[k][L],has=P.some(p=>p.st===k);return `<article class="stone rv${has?' has':''}" data-sf="${k}"${has?' tabindex="0" role="link"':''} style="transition-delay:${(i%4)*.07}s"><div class="simg"><img src="${ST[k].img}" alt="${s[0]} təbii daş" width="720" height="600" loading="lazy" decoding="async">${ST[k].alt?`<img class="alt" src="${ST[k].alt}" alt="" loading="lazy">`:''}</div><h3>${s[0]}</h3><em>${s[1]}</em><div class="orn"><span>◆</span></div><p class="mh">${mh}</p><ul>${s[2].map(m=>`<li>${m}</li>`).join('')}</ul><div class="sfoot"><span>${t('natural')}</span><i></i><span>${t('zodiac')}: ${s[3]}</span></div></article>`}).join('');
+ $('#slist').innerHTML=keys.map((k,i)=>{const s=ST[k][L],has=P.some(p=>p.st===k);return `<article class="stone rv${has?' has':''}" data-sf="${k}"${has?' tabindex="0" role="link"':''} style="transition-delay:${(i%4)*.07}s"><div class="simg" data-zoom="${poster(k)}" role="button" tabindex="0" aria-label="${s[0]}: ${L==='az'?'posteri aç':'открыть постер'}"><img src="${ST[k].img}" alt="${s[0]} təbii daş" width="720" height="600" loading="lazy" decoding="async">${ST[k].alt?`<img class="alt" src="${ST[k].alt}" alt="" loading="lazy">`:''}</div><h3>${s[0]}</h3><em>${s[1]}</em><div class="orn"><span>◆</span></div><p class="mh">${mh}</p><ul>${s[2].map(m=>`<li>${m}</li>`).join('')}</ul><div class="sfoot"><span>${t('natural')}</span><i></i><span>${t('zodiac')}: ${s[3]}</span></div></article>`}).join('');
  $('#sw').innerHTML=['peleng','hematit','aventurin','lazurit','malaxit'].map(k=>`<div><img src="${ST[k].img}" alt="" loading="lazy"><small>${ST[k][L][0]}</small></div>`).join('');
  watch();
 }
 const goStone=c=>{if(c){filter=c.dataset.sf;applyFilter();$('#katalog').scrollIntoView({behavior:still?'auto':'smooth'})}};
-$('#slist').addEventListener('click',e=>goStone(e.target.closest('.stone.has')));
+$('#slist').addEventListener('click',e=>{if(e.target.closest('[data-zoom]'))return;goStone(e.target.closest('.stone.has'))});
 $('#slist').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.stone.has');if(c){e.preventDefault();goStone(c)}}});
 $('#sPrev').onclick=()=>$('#slist').scrollBy({left:-$('#slist').clientWidth*.8,behavior:'smooth'});
 $('#sNext').onclick=()=>$('#slist').scrollBy({left:$('#slist').clientWidth*.8,behavior:'smooth'});
@@ -602,7 +617,7 @@ function renderMisc(){
 /* modal */
 const modal=$('#modal'),veil=$('#veil');
 function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const s=p.st&&ST[p.st]?ST[p.st][L]:null,ms=s?s[2]:((p.m&&p.m[L])||[]).filter(Boolean);
- $('#mbox').innerHTML=`<img src="${esc(p.full||p.img)}" alt="${esc(p[L])}"><div class="mtext"><p class="cap mid">${t(p.cat)}</p><h3>${esc(p[L])}</h3><p class="sub">${s?s[0]+' · '+s[1]:esc(L==='az'?p.daz:p.dru)}</p>
+ $('#mbox').innerHTML=`<button class="mzoom" data-zoom="${esc(p.full||p.img)}" aria-label="${L==='az'?'Şəkli tam aç':'Открыть фото'}"><img src="${esc(p.full||p.img)}" alt="${esc(p[L])}"><span class="zi">${ic('arrows-fullscreen')}</span></button><div class="mtext"><p class="cap mid">${t(p.cat)}</p><h3>${esc(p[L])}</h3><p class="sub">${s?s[0]+' · '+s[1]:esc(L==='az'?p.daz:p.dru)}</p>
  ${ms.length?`<p class="cap mid" style="margin-top:22px">${t('meanings')}</p><ul>${ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
  ${s?`<p class="cap mid" style="font-size:10px">${t('natural')} · ${t('zodiac')}: ${s[3]}</p>`:''}
  <div class="total"><span>${esc(p.p)} AZN</span></div><button class="pill cap wide" data-add="${esc(p.id)}"><span>${t('addCart')}</span><i>${ic('bag-plus')}</i></button></div><button class="x" data-close aria-label="${L==='az'?'Bağla':'Закрыть'}">${ic('x-lg')}</button>`;
@@ -610,7 +625,15 @@ function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const s=p.st&&ST[p.
 $('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);closeAll()}});
 function closeAll(){modal.classList.remove('on');$('#drawer').classList.remove('on');veil.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===veil||e.target===modal)closeAll()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+/* lightbox */
+const lb=$('#lb'),lbs=$('#lbs'),lbimg=$('#lbimg');let lbFrom=null;
+function openLB(src,alt){lbFrom=document.activeElement;lbimg.src=src;lbimg.alt=alt||'';lbs.classList.remove('z');$('#lbh').textContent=L==='az'?'Böyütmək üçün toxun və ya iki barmaqla aç':'Нажмите или раздвиньте двумя пальцами для увеличения';lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'));document.body.style.overflow='hidden';$('#lbx').focus()}
+function closeLB(){lb.classList.remove('on');setTimeout(()=>{lb.hidden=true;lbimg.removeAttribute('src')},250);if(!modal.classList.contains('on')&&!$('#drawer').classList.contains('on'))document.body.style.overflow='';lbFrom&&lbFrom.focus&&lbFrom.focus()}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){e.preventDefault();e.stopPropagation();const im=z.querySelector('img');openLB(z.dataset.zoom,im?im.alt:'')}},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.simg[data-zoom]')){e.preventDefault();e.target.click()}});
+$('#lbx').addEventListener('click',closeLB);
+lbs.addEventListener('click',e=>{if(e.target===lbimg){const z=!lbs.classList.contains('z');lbs.classList.toggle('z',z);if(z){const r=lbimg.getBoundingClientRect();lbs.scrollLeft=(r.width-lbs.clientWidth)*((e.clientX)/innerWidth);lbs.scrollTop=(r.height-lbs.clientHeight)*((e.clientY)/innerHeight)}}else closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!lb.hidden){closeLB();return}closeAll()}});
 
 /* cart */
 const save=()=>{try{localStorage.setItem('bs-cart',JSON.stringify(cart))}catch(e){}};
