@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://turanisgenderov1-stack.github.io/blackstyle.az/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/logo.webp">
+<link rel="preload" as="image" href="img/logo-hero.webp">
 <meta name="claude:search" content="Black Style online store for natural stone bracelets, tasbih prayer beads and pendants. Monochrome editorial black design with thin line grid, catalog, zodiac stone finder, cart and WhatsApp ordering, Azerbaijani and Russian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
@@ -137,7 +137,7 @@ header.solid{background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-color:
 .barcode i{background:var(--ink);opacity:.8;height:100%}
 .visual{position:relative;height:100%;min-height:520px;container-type:size}
 .visual{z-index:3}
-.visual .logo{position:absolute;inset:6%;width:88%;height:88%;max-width:none;object-fit:contain;display:block;-webkit-mask:radial-gradient(circle closest-side,#000 72%,transparent 100%);mask:radial-gradient(circle closest-side,#000 72%,transparent 100%);filter:contrast(1.1) brightness(1.08);animation:breathe 8s ease-in-out infinite}
+.visual .logo{position:absolute;inset:6%;width:88%;height:88%;max-width:none;object-fit:contain;display:block;animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.025)}}
 .visual svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .orbit{fill:none;stroke:rgba(232,228,218,.5);stroke-width:1;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3s 3s cubic-bezier(.6,0,.2,1) forwards}
@@ -396,7 +396,7 @@ footer{padding:34px 0 50px}
   <div class="fade" style="animation-delay:4s"><div class="barcode" id="barcode" aria-hidden="true"></div><p class="cap mid" style="font-size:11.5px" data-t="handmade">Əl ilə yığılır. Tək nüsxə.</p></div>
  </div>
  <div class="visual" id="visual">
-  <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.jpg" alt="Black Style loqosu" width="900" height="900" fetchpriority="high" decoding="async"></picture>
+  <img class="logo" src="img/logo-hero.webp" alt="Black Style loqosu" width="900" height="900" fetchpriority="high">
  </div>
  <div class="side cap mid">
   <span><span data-t="part">Kolleksiya</span> <b id="partN" style="font-weight:500;color:var(--ink)">01/13</b></span>
@@ -555,8 +555,11 @@ function frame(){
  llx+=(lx-llx)*.1;lly+=(ly-lly)*.1;light.style.transform=`translate3d(${llx}px,${lly}px,0)`;
  if(!still)requestAnimationFrame(frame)}
 frame();
-addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);if(scrollY<1000)$('#visual').style.transform=`translateY(${scrollY*.15}px)`},{passive:true});
+addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);$('#visual').style.transform=`translate3d(0,${Math.min(scrollY,1000)*.15}px,0)`},{passive:true});
 
+
+/* hero logo: pause offscreen, resume on return */
+if('IntersectionObserver' in window){const hl=$('#visual .logo');new IntersectionObserver(([e])=>{hl.style.animationPlayState=e.isIntersecting?'running':'paused'}).observe($('.hero'))}
 
 /* smoke */
 (()=>{const cv=$('#smoke'),hero=$('.hero');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');
