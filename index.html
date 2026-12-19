@@ -29,7 +29,7 @@
 <style>
 :root{--glass:rgba(232,228,218,.06);--glassH:rgba(232,228,218,.13);--glassB:rgba(232,228,218,.2);color-scheme:dark;--bg:#080808;--cell:#0d0d0d;--ink:#E8E4DA;--mid:#9a968d;--dim:#8a867e;--line:rgba(232,228,218,.13)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--bg);color:var(--ink);font:300 15px/1.65 Montserrat,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -74,15 +74,23 @@ header.solid{background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-color:
 .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s}
 .nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:20px}
-.lang button{opacity:.45;padding:8px 6px;min-height:44px;min-width:40px}
-.lang button[aria-pressed=true]{opacity:1}
+.lang{display:flex;align-items:center;gap:2px;flex:none}
+.lang button{display:grid;place-items:center;width:44px;height:44px;opacity:.6;filter:grayscale(.35);transition:opacity .25s,filter .25s}
+.lang button svg{width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(232,228,218,.25)}
+.lang button[aria-pressed=true]{opacity:1;filter:none}
+.lang button[aria-pressed=true] svg{box-shadow:0 0 0 1px rgba(232,228,218,.7),0 0 12px rgba(232,228,218,.15)}
+.lang button:hover{opacity:.9}
+.bag,.brand span,.nav nav a{white-space:nowrap}
+.tools{flex-wrap:nowrap}
 .bag{min-height:44px}
 #cnt.pop{display:inline-block;animation:pop .5s}
 @keyframes pop{50%{transform:scale(1.8)}}
 .burger{display:none;width:44px;height:44px}
-@media(max-width:960px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.burger{display:grid;place-items:center}
+@media(max-width:1200px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.burger{display:grid;place-items:center}
  .nav nav.open{display:flex;flex-direction:column;gap:0;position:absolute;top:70px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line)}
- .nav nav.open a{padding:18px 24px;border-top:1px solid var(--line);font-size:13px}.brand span{display:none}}
+ .nav nav.open a{padding:18px 24px;border-top:1px solid var(--line);font-size:13px}
+ .nav nav.open{max-height:calc(100svh - 70px);overflow:auto}}
+@media(max-width:560px){.brand span{display:none}}
 
 /* hero */
 .hero::before,.hero::after{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:2;background:radial-gradient(40% 30% at 30% 60%,rgba(232,228,218,.05),transparent 70%),radial-gradient(35% 25% at 70% 40%,rgba(232,228,218,.045),transparent 70%);filter:blur(30px);animation:fog 26s ease-in-out infinite alternate}
@@ -311,7 +319,7 @@ footer{padding:34px 0 50px}
   <a href="#katalog" data-t="nShop">Mağaza</a><a href="#daslar" data-t="nStones">Daşlar</a><a href="#burc" data-t="nZod">Bürc daşı</a><a href="#ozel" data-t="nCustom">Özəl sifariş</a><a href="#elaqe" data-t="nCont">Əlaqə</a>
  </nav>
  <div class="tools cap">
-  <div class="lang" role="group" aria-label="Dil"><button data-l="az" aria-pressed="true">AZ</button> / <button data-l="ru" aria-pressed="false">RU</button></div>
+  <div class="lang" role="group" aria-label="Dil / Язык"><button data-l="az" aria-pressed="true" aria-label="Azərbaycanca" title="Azərbaycanca"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#3f9c35"/><rect width="30" height="13.34" fill="#ed2939"/><rect width="30" height="6.67" fill="#00b9e4"/><circle cx="14.2" cy="10" r="3" fill="#fff"/><circle cx="15" cy="10" r="2.45" fill="#ed2939"/><path fill="#fff" d="M18.3 8.6l.33.93.98.03-.78.6.28.94-.81-.56-.81.56.28-.94-.78-.6.98-.03z"/></svg></button><button data-l="ru" aria-pressed="false" aria-label="Русский" title="Русский"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#d52b1e"/><rect width="30" height="13.34" fill="#0039a6"/><rect width="30" height="6.67" fill="#fff"/></svg></button></div>
   <button class="bag" id="openCart"><span data-t="bag">Səbət</span> (<span id="cnt">0</span>)</button>
   <button class="burger" id="burger" aria-label="Menyu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path d="M3 8h18M3 16h18"/></svg></button>
  </div>
