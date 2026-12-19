@@ -347,6 +347,7 @@ footer{padding:34px 0 50px}
 @media(min-width:761px){.lbs{padding:40px}.lbs.z{padding:0}}
 .lbx{position:fixed;top:14px;right:14px;z-index:2;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glassB);color:var(--ink)}
 .lbh{position:fixed;bottom:16px;left:0;right:0;text-align:center;pointer-events:none;font-size:11px}
+.smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity 2.5s}.smoke.on{opacity:1}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://turanisgenderov1-stack.github.io/blackstyle.az/#store", "name": "Black Style", "url": "https://turanisgenderov1-stack.github.io/blackstyle.az/", "logo": "https://turanisgenderov1-stack.github.io/blackstyle.az/img/logo.jpg", "image": "https://turanisgenderov1-stack.github.io/blackstyle.az/img/og.jpg", "description": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Bakı.", "slogan": "Xarizma. Cəsarət. Güc. Tərz.", "telephone": "+994553944114", "priceRange": "50-200 AZN", "currenciesAccepted": "AZN", "paymentAccepted": "Cash, Credit Card", "address": {"@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ"}, "areaServed": {"@type": "City", "name": "Bakı"}, "sameAs": ["https://instagram.com/blackstyle.az"], "contactPoint": {"@type": "ContactPoint", "telephone": "+994553944114", "contactType": "sales", "availableLanguage": ["az", "ru"]}}</script>
 </head>
@@ -384,6 +385,7 @@ footer{padding:34px 0 50px}
 </div></header>
 
 <section class="hero" id="top">
+ <canvas class="smoke" id="smoke" aria-hidden="true"></canvas>
  <div class="txt">
   <p class="cap mid fade" style="animation-delay:2.9s">Black Style · <span data-t="city">Bakı</span> · Est. 2026</p>
   <h1 id="h1">Black Style: təbii daşdan əl işi qolbaq, təsbeh və kulonlar</h1>
@@ -393,9 +395,6 @@ footer{padding:34px 0 50px}
  </div>
  <div class="visual" id="visual">
   <div class="logo" role="img" aria-label="Black Style loqosu"></div>
-  <span class="star" style="position:absolute;left:8%;top:14%">✦</span>
-  <span class="star" style="position:absolute;right:16%;top:8%;animation-delay:1s">✦</span>
-  <span class="star" style="position:absolute;left:18%;bottom:12%;animation-delay:2s;font-size:10px">✦</span>
  </div>
  <div class="side cap mid">
   <span><span data-t="part">Kolleksiya</span> <b id="partN" style="font-weight:500;color:var(--ink)">01/13</b></span>
@@ -555,6 +554,34 @@ function frame(){
  if(!still)requestAnimationFrame(frame)}
 frame();
 addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);if(scrollY<1000)$('#visual').style.transform=`translateY(${scrollY*.15}px)`},{passive:true});
+
+
+/* smoke */
+(()=>{const cv=$('#smoke'),hero=$('.hero');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');
+ const mob=matchMedia('(max-width:760px)').matches,N=mob?14:26,dpr=.5;
+ // soft puff sprites, drawn once
+ const sprite=(sz,seed)=>{const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<40;i++){const x=sz/2+(rnd()-.5)*sz*.55,y=sz/2+(rnd()-.5)*sz*.3,rad=sz*(.06+rnd()*.16),gr=g.createRadialGradient(x,y,0,x,y,rad);
+   gr.addColorStop(0,'rgba(232,228,218,.10)');gr.addColorStop(1,'rgba(232,228,218,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}return c};
+ const SP=[sprite(256,7),sprite(256,31),sprite(256,77)];
+ let W=0,H=0,P=[],run=false,raf=0,last=0;
+ const size=()=>{W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+ const spawn=(p,init)=>{p.x=W*(mob?.15+Math.random()*.7:.35+Math.random()*.6);p.y=init?Math.random()*H:H+80;p.s=(mob?120:180)+Math.random()*(mob?120:220);
+  p.vy=-(10+Math.random()*16);p.vx=(Math.random()-.5)*8;p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*.12;p.g=.004+Math.random()*.006;p.a=0;p.life=0;p.max=9+Math.random()*9;p.img=SP[(Math.random()*3)|0];p.ph=Math.random()*6.28;return p};
+ const init=()=>{size();P=Array.from({length:N},()=>spawn({},true))};
+ const draw=dt=>{cx.clearRect(0,0,W,H);
+  for(const p of P){p.life+=dt;p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(p.life*.6+p.ph)*6)*dt;p.r+=p.vr*dt;p.s*=1+p.g*dt*10;
+   const t=p.life/p.max;p.a=t<.2?t/.2:t>.7?Math.max(0,(1-t)/.3):1;if(t>=1||p.y<-p.s)spawn(p,false);
+   cx.save();cx.globalAlpha=p.a*(mob?.2:.25);cx.translate(p.x,p.y);cx.rotate(p.r);cx.drawImage(p.img,-p.s/2,-p.s/2,p.s,p.s);cx.restore()}
+  };
+ const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;draw(dt);if(run)raf=requestAnimationFrame(loop)};
+ const start=()=>{if(run||still)return;run=true;last=performance.now();raf=requestAnimationFrame(loop)},stop=()=>{run=false;cancelAnimationFrame(raf)};
+ init();if(still){for(let i=0;i<60;i++)draw(.1)}else draw(0);
+ setTimeout(()=>cv.classList.add('on'),still?0:2600);
+ new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(hero);
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=hero.clientWidth,h=hero.clientHeight;if(w!==W||Math.abs(h-H)>80)init()},200)});
+})();
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
