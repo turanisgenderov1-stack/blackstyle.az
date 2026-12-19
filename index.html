@@ -298,11 +298,6 @@ footer{padding:34px 0 50px}
  </div>
  <div class="visual" id="visual">
   <div class="logo" role="img" aria-label="Black Style loqosu"></div>
-  <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-   <g id="orbitG" style="transform-origin:300px 300px">
-    <ellipse class="orbit" cx="300" cy="300" rx="300" ry="92" transform="rotate(-24 300 300)"/>
-   </g>
-  </svg>
   <span class="star" style="position:absolute;left:8%;top:14%">✦</span>
   <span class="star" style="position:absolute;right:16%;top:8%;animation-delay:1s">✦</span>
   <span class="star" style="position:absolute;left:18%;bottom:12%;animation-delay:2s;font-size:10px">✦</span>
@@ -452,12 +447,12 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* barcode */
 $('#barcode').innerHTML=Array.from({length:46},(_,i)=>`<i style="width:${[1,1,2,1,3,1,2][(i*7)%7]}px;opacity:${i%5?.85:.4}"></i>`).join('');
 
-/* orbit spark + pointer */
-const og=$('#orbitG');let tx=0,ty=0,cx=0,cy=0;
+/* pointer parallax */
+let tx=0,ty=0,cx=0,cy=0;
 const light=$('#light');let lx=innerWidth/2,ly=innerHeight*.3,llx=lx,lly=ly;
 addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
 function frame(){
- cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;og.style.transform=`rotateX(${cy*25}deg) rotateY(${cx*25}deg)`;
+ cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
  $('#visual .logo').style.translate=`${cx*-14}px ${cy*-14}px`;
  llx+=(lx-llx)*.1;lly+=(ly-lly)*.1;light.style.left=llx+'px';light.style.top=lly+'px';
  if(!still)requestAnimationFrame(frame)}
