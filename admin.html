@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Black Style · Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--coal:#0B0C0B;--graf:#1A1C1B;--silver:#BFB9A9;--plat:#E8E4DA;--line:rgba(191,185,169,.25);--ok:#7fbf8a;--bad:#e07a6a}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--coal);color:var(--plat);font:16px/1.5 Montserrat,sans-serif}
+body{background:var(--coal);color:var(--plat);font:16px/1.5 Oswald,sans-serif}
 header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--coal);z-index:5}
-header h1{font:600 18px Cinzel;letter-spacing:.1em}
+header h1{font:600 18px Oswald;letter-spacing:.1em}
 header .sp{margin-left:auto}
 main{max-width:1100px;margin:auto;padding:20px 16px 80px}
-button,.btn{font:500 15px Montserrat;min-height:44px;padding:0 18px;border:1px solid var(--silver);background:none;color:var(--plat);cursor:pointer}
+button,.btn{font:500 15px Oswald;min-height:44px;padding:0 18px;border:1px solid var(--silver);background:none;color:var(--plat);cursor:pointer}
 button.solid{background:var(--plat);color:var(--coal);border-color:var(--plat)}
 button.danger{border-color:var(--bad);color:var(--bad)}
 button:disabled{opacity:.4;cursor:default}
-input,select,textarea{width:100%;font:16px Montserrat;background:transparent;color:var(--plat);border:1px solid var(--line);padding:10px 12px;min-height:44px}
+input,select,textarea{width:100%;font:16px Oswald;background:transparent;color:var(--plat);border:1px solid var(--line);padding:10px 12px;min-height:44px}
 select option{background:var(--graf)}
 label{display:block;font-size:13px;color:var(--silver);margin:12px 0 4px}
 .box{border:1px solid var(--line);padding:20px;background:var(--graf);margin-bottom:20px}
@@ -51,7 +51,7 @@ dialog form{padding:20px}
  <div id="msg"></div>
 
  <section class="box" id="login">
-  <h2 style="font:600 20px Cinzel;margin-bottom:6px">Giriş</h2>
+  <h2 style="font:600 20px Oswald;margin-bottom:6px">Giriş</h2>
   <p class="help">Bu məlumatlar yalnız sənin cihazında saxlanır.</p>
   <div class="row">
    <div><label for="owner">GitHub istifadəçi adı</label><input id="owner" autocomplete="username"></div>
@@ -80,7 +80,7 @@ dialog form{padding:20px}
 
 <dialog id="dlg">
  <form method="dialog" id="pform">
-  <h2 style="font:600 20px Cinzel;margin-bottom:10px" id="dlgT">Məhsul</h2>
+  <h2 style="font:600 20px Oswald;margin-bottom:10px" id="dlgT">Məhsul</h2>
   <img class="prev" id="pImg" alt="">
   <label for="fImg">Şəkil (telefondan seç)</label><input id="fImg" type="file" accept="image/*">
   <div class="row">
