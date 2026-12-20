@@ -1,0 +1,666 @@
+{
+ "contact": {
+  "wa": "994553944114",
+  "phone": "055 394 41 14",
+  "instagram": "blackstyle.az",
+  "priceRange": "50-200 AZN"
+ },
+ "palette": [
+  "peleng",
+  "hematit",
+  "aventurin",
+  "lazurit",
+  "malaxit"
+ ],
+ "stones": {
+  "peleng": {
+   "img": "img/st/peleng.webp",
+   "alt": "img/st/peleng-mavi.webp",
+   "poster": "img/st/peleng-poster.jpg",
+   "az": {
+    "name": "PƏLƏNG GÖZÜ",
+    "sub": "Cəsarətin daşı",
+    "m": [
+     "Cəsarət və qətiyyət",
+     "Aydın düşüncə",
+     "Uğura inam"
+    ],
+    "zod": "Şir · Oğlaq"
+   },
+   "ru": {
+    "name": "ТИГРОВЫЙ ГЛАЗ",
+    "sub": "Камень смелости",
+    "m": [
+     "Смелость и решимость",
+     "Ясное мышление",
+     "Вера в успех"
+    ],
+    "zod": "Лев · Козерог"
+   }
+  },
+  "hematit": {
+   "img": "img/st/hematit.webp",
+   "alt": "",
+   "poster": "img/st/hematit-poster.jpg",
+   "az": {
+    "name": "HEMATİT",
+    "sub": "Torpağa bağlılığın daşı",
+    "m": [
+     "Möhkəmlik",
+     "Diqqət və iradə",
+     "Enerji balansı"
+    ],
+    "zod": "Qoç · Dolça"
+   },
+   "ru": {
+    "name": "ГЕМАТИТ",
+    "sub": "Камень заземления",
+    "m": [
+     "Твёрдость",
+     "Внимание и воля",
+     "Баланс энергии"
+    ],
+    "zod": "Овен · Водолей"
+   }
+  },
+  "aqat": {
+   "img": "img/st/aqat.webp",
+   "alt": "",
+   "poster": "img/st/aqat-poster.jpg",
+   "az": {
+    "name": "AQAT",
+    "sub": "Tarazlığın daşı",
+    "m": [
+     "Daxili tarazlıq",
+     "Sabitlik",
+     "Özünə güvən"
+    ],
+    "zod": "Əkizlər · Qız"
+   },
+   "ru": {
+    "name": "АГАТ",
+    "sub": "Камень равновесия",
+    "m": [
+     "Внутренний баланс",
+     "Стабильность",
+     "Уверенность в себе"
+    ],
+    "zod": "Близнецы · Дева"
+   }
+  },
+  "hiss": {
+   "img": "img/p/hiss-tesbeh.jpg",
+   "alt": "",
+   "poster": "img/full/hiss-tesbeh.jpg",
+   "az": {
+    "name": "HİSS DAŞI",
+    "sub": "İntuisiyanın daşı",
+    "m": [
+     "Daxili intuisiya",
+     "Hisslərin tarazlığı",
+     "Yenilənmə və dinclik"
+    ],
+    "zod": "Xərçəng · Balıqlar"
+   },
+   "ru": {
+    "name": "КАМЕНЬ ЧУВСТВ",
+    "sub": "Камень интуиции",
+    "m": [
+     "Внутренняя интуиция",
+     "Баланс чувств",
+     "Обновление и покой"
+    ],
+    "zod": "Рак · Рыбы"
+   }
+  },
+  "obsidian": {
+   "img": "img/st/obsidian.webp",
+   "alt": "img/st/obsidian-kristal.webp",
+   "poster": "img/st/obsidian-poster.jpg",
+   "az": {
+    "name": "OBSİDİAN",
+    "sub": "Vulkan qalxanı",
+    "m": [
+     "Qoruyucu güc",
+     "Həqiqəti görmək",
+     "Daxili aydınlıq"
+    ],
+    "zod": "Əqrəb · Oxatan"
+   },
+   "ru": {
+    "name": "ОБСИДИАН",
+    "sub": "Вулканический щит",
+    "m": [
+     "Защитная сила",
+     "Видеть правду",
+     "Внутренняя ясность"
+    ],
+    "zod": "Скорпион · Стрелец"
+   }
+  },
+  "ametist": {
+   "img": "img/st/ametist.webp",
+   "alt": "",
+   "poster": "img/st/ametist-poster.jpg",
+   "az": {
+    "name": "AMETİST",
+    "sub": "Daxili sakitliyin daşı",
+    "m": [
+     "Daxili sakitlik",
+     "Aydın fikir",
+     "Rahat axşamlar"
+    ],
+    "zod": "Balıqlar · Dolça"
+   },
+   "ru": {
+    "name": "АМЕТИСТ",
+    "sub": "Камень покоя",
+    "m": [
+     "Внутренний покой",
+     "Ясные мысли",
+     "Спокойные вечера"
+    ],
+    "zod": "Рыбы · Водолей"
+   }
+  },
+  "akvamarin": {
+   "img": "img/st/akvamarin.webp",
+   "alt": "",
+   "poster": "img/st/akvamarin-poster.jpg",
+   "az": {
+    "name": "AKVAMARİN",
+    "sub": "Dənizin sakitliyi",
+    "m": [
+     "Sakitlik və aydınlıq",
+     "Səmimi ünsiyyət",
+     "Daxili tarazlıq"
+    ],
+    "zod": "Balıqlar · Dolça"
+   },
+   "ru": {
+    "name": "АКВАМАРИН",
+    "sub": "Спокойствие моря",
+    "m": [
+     "Спокойствие и ясность",
+     "Искреннее общение",
+     "Внутренний баланс"
+    ],
+    "zod": "Рыбы · Водолей"
+   }
+  },
+  "aventurin": {
+   "img": "img/st/aventurin.webp",
+   "alt": "",
+   "poster": "img/st/aventurin-poster.jpg",
+   "az": {
+    "name": "AVENTURİN",
+    "sub": "Uğur və rifahın daşı",
+    "m": [
+     "Uğur və şans",
+     "Rifah və bolluq",
+     "Daxili harmoniya"
+    ],
+    "zod": "Buğa · Qız"
+   },
+   "ru": {
+    "name": "АВАНТЮРИН",
+    "sub": "Камень удачи и достатка",
+    "m": [
+     "Удача и шанс",
+     "Достаток и изобилие",
+     "Внутренняя гармония"
+    ],
+    "zod": "Телец · Дева"
+   }
+  },
+  "jasper": {
+   "img": "img/st/jasper.webp",
+   "alt": "",
+   "poster": "img/st/jasper-poster.jpg",
+   "az": {
+    "name": "JASPER",
+    "sub": "Güc və sabitlik daşı",
+    "m": [
+     "Torpaqlanma və sabitlik",
+     "Daxili güc və iradə",
+     "Dözümlülük"
+    ],
+    "zod": "Qoç · Qız"
+   },
+   "ru": {
+    "name": "ЯШМА",
+    "sub": "Камень силы и стабильности",
+    "m": [
+     "Заземление и стабильность",
+     "Внутренняя сила и воля",
+     "Выносливость"
+    ],
+    "zod": "Овен · Дева"
+   }
+  },
+  "sitrin": {
+   "img": "img/st/sitrin.webp",
+   "alt": "",
+   "poster": "img/st/sitrin-poster.jpg",
+   "az": {
+    "name": "SİTRİN",
+    "sub": "Bərəkət və uğur daşı",
+    "m": [
+     "Bolluq və bərəkət",
+     "Müsbət enerji",
+     "Uğur və sevinc"
+    ],
+    "zod": "Əkizlər · Şir"
+   },
+   "ru": {
+    "name": "ЦИТРИН",
+    "sub": "Камень изобилия и удачи",
+    "m": [
+     "Изобилие и достаток",
+     "Позитивная энергия",
+     "Удача и радость"
+    ],
+    "zod": "Близнецы · Лев"
+   }
+  },
+  "malaxit": {
+   "img": "img/st/malaxit.webp",
+   "alt": "",
+   "poster": "img/st/malaxit-poster.jpg",
+   "az": {
+    "name": "MALAXİT",
+    "sub": "Dəyişiklik daşı",
+    "m": [
+     "Qoruyucu güc",
+     "Daxili balans",
+     "Yenilənmə"
+    ],
+    "zod": "Əqrəb · Oğlaq"
+   },
+   "ru": {
+    "name": "МАЛАХИТ",
+    "sub": "Камень перемен",
+    "m": [
+     "Защитная сила",
+     "Внутренний баланс",
+     "Обновление"
+    ],
+    "zod": "Скорпион · Козерог"
+   }
+  },
+  "lazurit": {
+   "img": "img/st/lazurit.webp",
+   "alt": "",
+   "poster": "img/st/lazurit-poster.jpg",
+   "az": {
+    "name": "LAZURİT",
+    "sub": "Hikmət daşı",
+    "m": [
+     "Hikmət və aydınlıq",
+     "Daxili həqiqət",
+     "Səmimi ünsiyyət"
+    ],
+    "zod": "Oxatan · Dolça"
+   },
+   "ru": {
+    "name": "ЛАЗУРИТ",
+    "sub": "Камень мудрости",
+    "m": [
+     "Мудрость и ясность",
+     "Внутренняя правда",
+     "Искреннее общение"
+    ],
+    "zod": "Стрелец · Водолей"
+   }
+  }
+ },
+ "zodiac": [
+  {
+   "sym": "♈",
+   "az": "Qoç",
+   "ru": "Овен",
+   "st": [
+    "hematit",
+    "jasper"
+   ]
+  },
+  {
+   "sym": "♉",
+   "az": "Buğa",
+   "ru": "Телец",
+   "st": [
+    "aventurin"
+   ]
+  },
+  {
+   "sym": "♊",
+   "az": "Əkizlər",
+   "ru": "Близнецы",
+   "st": [
+    "aqat",
+    "sitrin"
+   ]
+  },
+  {
+   "sym": "♋",
+   "az": "Xərçəng",
+   "ru": "Рак",
+   "st": [
+    "hiss"
+   ]
+  },
+  {
+   "sym": "♌",
+   "az": "Şir",
+   "ru": "Лев",
+   "st": [
+    "peleng",
+    "sitrin"
+   ]
+  },
+  {
+   "sym": "♍",
+   "az": "Qız",
+   "ru": "Дева",
+   "st": [
+    "aqat",
+    "aventurin",
+    "jasper"
+   ]
+  },
+  {
+   "sym": "♎",
+   "az": "Tərəzi",
+   "ru": "Весы",
+   "st": []
+  },
+  {
+   "sym": "♏",
+   "az": "Əqrəb",
+   "ru": "Скорпион",
+   "st": [
+    "obsidian",
+    "malaxit"
+   ]
+  },
+  {
+   "sym": "♐",
+   "az": "Oxatan",
+   "ru": "Стрелец",
+   "st": [
+    "obsidian",
+    "lazurit"
+   ]
+  },
+  {
+   "sym": "♑",
+   "az": "Oğlaq",
+   "ru": "Козерог",
+   "st": [
+    "peleng",
+    "malaxit"
+   ]
+  },
+  {
+   "sym": "♒",
+   "az": "Dolça",
+   "ru": "Водолей",
+   "st": [
+    "hematit",
+    "akvamarin",
+    "ametist",
+    "lazurit"
+   ]
+  },
+  {
+   "sym": "♓",
+   "az": "Balıqlar",
+   "ru": "Рыбы",
+   "st": [
+    "hiss",
+    "akvamarin",
+    "ametist"
+   ]
+  }
+ ],
+ "t": {
+  "az": {
+   "nShop": "Mağaza",
+   "nStones": "Daşlar",
+   "nZod": "Bürc daşı",
+   "nCustom": "Özəl sifariş",
+   "nCont": "Əlaqə",
+   "bag": "Səbət",
+   "city": "Bakı",
+   "h1": [
+    "Xarizma.",
+    "Cəsarət.",
+    "Güc."
+   ],
+   "seoH1": "Black Style: təbii daşdan əl işi qolbaq, təsbeh və kulonlar.",
+   "seoT": "Black Style · Təbii daş qolbaq və təsbeh, Bakı",
+   "seoD": "Təbii daşdan əl işi qolbaqlar (50 AZN), təsbehlər və kulonlar, 925 gümüş. Qravirovka, özəl sifariş, Bakı metrosuna 2 günə pulsuz çatdırılma. WhatsApp ilə sifariş.",
+   "heroSub": "Təbii daş. Əl işi. Sənin tərzin.",
+   "explore": "Kolleksiyaya bax",
+   "handmade": "Əl ilə yığılır. Tək nüsxə.",
+   "part": "Kolleksiya",
+   "side": [
+    "Təbii daş.",
+    "Əl işi.",
+    "925 gümüş."
+   ],
+   "about": "Haqqımızda",
+   "aboutTx": "Biz fərqli olanlar üçün yaradırıq. Bu sadəcə aksesuar deyil: bu sənin xarakterin, sənin imzandır.",
+   "mission": "Özəl sifariş",
+   "colls": "Kolleksiyalar",
+   "viewAll": "Hamısına bax",
+   "world": "Sənin daşın",
+   "worldTx": "Bürcünü seç, sənin daşını və onun ənənəvi mənalarını göstərək.",
+   "findStone": "Daşını tap",
+   "drops": "Kolleksiya",
+   "all": "Hamısı",
+   "qolbaq": "Qolbaqlar",
+   "tesbeh": "Təsbehlər",
+   "kulon": "Kulonlar",
+   "custom": "Özəl sifariş",
+   "stonesH": "Daşlar və ənənəvi mənaları",
+   "stonesBig": "Hər daşın öz xarakteri var",
+   "stNote": "Mənalar xalq ənənəsinə əsaslanır, tibbi iddia deyil.",
+   "zH": "Bürc daşı",
+   "zBig": "Sənin daşın hansıdır?",
+   "zPick": "Bürcünü seç",
+   "cH": "Özəl sifariş",
+   "cBig": "Sənə məxsus olsun",
+   "whyH": "Niyə Black Style",
+   "engH": "Qravirovka",
+   "engTx": "Yaz və lövhədə necə görünəcəyinə bax.",
+   "formH": "Sifariş forması",
+   "engLabel": "Həkk ediləcək söz",
+   "ideaLabel": "İstədiyin dizayn",
+   "ideaPh": "Məs: qara oniks, gümüş ara hissə, 19 sm",
+   "sendWa": "WhatsApp-da göndər",
+   "howH": "Necə işləyir",
+   "palH": "Daşların rəngi",
+   "palTx": "Hər daş təbiidir, rəngi və naxışı təkrarsızdır.",
+   "delH": "Çatdırılma",
+   "days": "gün",
+   "delTx": "Bakı metro stansiyalarına pulsuz. Hər sifariş premium hədiyyə qutusunda.",
+   "slogan": "Xarizma · Cəsarət · Güc · Tərz",
+   "total": "Cəmi",
+   "name": "Ad, soyad",
+   "phone": "Telefon",
+   "addr": "Metro stansiyası və ya ünvan",
+   "note": "Qeyd (qravirovka, ölçü)",
+   "payT": "Ödəniş",
+   "payCash": "Çatdırılmada nağd və ya kartla",
+   "payCard": "Onlayn kartla: təsdiqdən sonra ödəniş linki göndərilir",
+   "order": "WhatsApp ilə sifariş et",
+   "added": "Səbətə əlavə olundu",
+   "empty": "Səbət boşdur",
+   "addCart": "Səbətə at",
+   "meanings": "Ənənəvi mənalar",
+   "zodiac": "Bürc",
+   "natural": "Təbii daş",
+   "noStone": "Bu bürc üçün daş hələ kolleksiyada yoxdur. Özəl sifarişlə sənin üçün yığa bilərik.",
+   "yourStone": "Sənin daşın",
+   "seeProd": "Məhsullara bax",
+   "customOrder": "Özəl sifariş et",
+   "opened": "WhatsApp açılır",
+   "feat": [
+    [
+     "Əl işi",
+     "Hər məhsul usta tərəfindən tək-tək yığılır"
+    ],
+    [
+     "Özəl dizayn",
+     "Daşı, ölçünü, ara hissələri sən seçirsən"
+    ],
+    [
+     "Qravirovka",
+     "Ad, tarix və ya baş hərf"
+    ],
+    [
+     "Hədiyyə qutusu",
+     "Hər sifariş premium qablaşdırmada"
+    ]
+   ],
+   "steps": [
+    "Məhsulu seç və ya özəl sifariş yaz",
+    "WhatsApp-da təsdiqləyirik",
+    "Usta əl ilə yığır və qutulayır",
+    "2 gün ərzində metroya pulsuz çatdırılır"
+   ],
+   "msgHi": "Salam! Saytdan sifariş:",
+   "msgCustom": "Salam! Özəl sifariş istəyirəm.",
+   "msgEng": "Qravirovka",
+   "msgIdea": "Dizayn",
+   "msgPay": "Ödəniş",
+   "msgCash": "Çatdırılmada",
+   "msgCard": "Onlayn kart (link göndərin)",
+   "delDays": "2",
+   "est": "Est. 2026",
+   "ogT": "Black Style · Xarizma. Cəsarət. Güc. Tərz.",
+   "ogD": "Təbii daş. Əl işi. Sənin tərzin. Qolbaq 50 AZN-dən, WhatsApp ilə sifariş.",
+   "copy": "© 2026"
+  },
+  "ru": {
+   "nShop": "Магазин",
+   "nStones": "Камни",
+   "nZod": "Камень по знаку",
+   "nCustom": "На заказ",
+   "nCont": "Контакты",
+   "bag": "Корзина",
+   "city": "Баку",
+   "h1": [
+    "Харизма.",
+    "Смелость.",
+    "Сила."
+   ],
+   "seoH1": "Black Style: браслеты, чётки и кулоны ручной работы из натурального камня.",
+   "seoT": "Black Style · Браслеты и чётки из камня, Баку",
+   "seoD": "Браслеты ручной работы из натурального камня (от 50 AZN), чётки и кулоны, серебро 925. Гравировка, заказ, бесплатная доставка к метро Баку за 2 дня. Заказ в WhatsApp.",
+   "heroSub": "Натуральный камень. Ручная работа. Твой стиль.",
+   "explore": "Смотреть коллекцию",
+   "handmade": "Собрано вручную. В одном экземпляре.",
+   "part": "Коллекция",
+   "side": [
+    "Натуральный камень.",
+    "Ручная работа.",
+    "Серебро 925."
+   ],
+   "about": "О нас",
+   "aboutTx": "Мы создаём для тех, кто не похож на других. Это не просто аксессуар: это твой характер и твоя подпись.",
+   "mission": "Индивидуальный заказ",
+   "colls": "Коллекции",
+   "viewAll": "Смотреть все",
+   "world": "Твой камень",
+   "worldTx": "Выбери знак зодиака, и мы покажем твой камень и его традиционные значения.",
+   "findStone": "Найти камень",
+   "drops": "Коллекция",
+   "all": "Все",
+   "qolbaq": "Браслеты",
+   "tesbeh": "Чётки",
+   "kulon": "Кулоны",
+   "custom": "На заказ",
+   "stonesH": "Камни и традиционные значения",
+   "stonesBig": "У каждого камня свой характер",
+   "stNote": "Значения основаны на народных традициях и не являются медицинскими утверждениями.",
+   "zH": "Камень по знаку",
+   "zBig": "Какой твой камень?",
+   "zPick": "Выбери знак",
+   "cH": "Индивидуальный заказ",
+   "cBig": "Только для тебя",
+   "whyH": "Почему Black Style",
+   "engH": "Гравировка",
+   "engTx": "Напиши и посмотри, как это будет выглядеть.",
+   "formH": "Форма заказа",
+   "engLabel": "Текст гравировки",
+   "ideaLabel": "Желаемый дизайн",
+   "ideaPh": "Напр.: чёрный оникс, серебряная вставка, 19 см",
+   "sendWa": "Отправить в WhatsApp",
+   "howH": "Как это работает",
+   "palH": "Цвета камней",
+   "palTx": "Каждый камень натуральный, его цвет и узор неповторимы.",
+   "delH": "Доставка",
+   "days": "дня",
+   "delTx": "Бесплатно к станциям метро Баку. Каждый заказ в премиальной подарочной коробке.",
+   "slogan": "Харизма · Смелость · Сила · Стиль",
+   "total": "Итого",
+   "name": "Имя, фамилия",
+   "phone": "Телефон",
+   "addr": "Станция метро или адрес",
+   "note": "Комментарий (гравировка, размер)",
+   "payT": "Оплата",
+   "payCash": "При получении наличными или картой",
+   "payCard": "Онлайн картой: ссылку на оплату пришлём после подтверждения",
+   "order": "Заказать через WhatsApp",
+   "added": "Добавлено в корзину",
+   "empty": "Корзина пуста",
+   "addCart": "В корзину",
+   "meanings": "Традиционные значения",
+   "zodiac": "Знак",
+   "natural": "Натуральный камень",
+   "noStone": "Для этого знака камня пока нет в коллекции. Можем собрать на заказ.",
+   "yourStone": "Твой камень",
+   "seeProd": "Смотреть изделия",
+   "customOrder": "Заказать",
+   "opened": "Открываем WhatsApp",
+   "feat": [
+    [
+     "Ручная работа",
+     "Каждое изделие собирается мастером вручную"
+    ],
+    [
+     "Свой дизайн",
+     "Камень, размер и вставки выбираешь ты"
+    ],
+    [
+     "Гравировка",
+     "Имя, дата или инициалы"
+    ],
+    [
+     "Подарочная коробка",
+     "Каждый заказ в премиальной упаковке"
+    ]
+   ],
+   "steps": [
+    "Выбери изделие или опиши свой заказ",
+    "Подтверждаем в WhatsApp",
+    "Мастер собирает вручную и упаковывает",
+    "Бесплатная доставка к метро за 2 дня"
+   ],
+   "msgHi": "Здравствуйте! Заказ с сайта:",
+   "msgCustom": "Здравствуйте! Хочу индивидуальный заказ.",
+   "msgEng": "Гравировка",
+   "msgIdea": "Дизайн",
+   "msgPay": "Оплата",
+   "msgCash": "При получении",
+   "msgCard": "Онлайн картой (пришлите ссылку)",
+   "delDays": "2",
+   "est": "Est. 2026",
+   "ogT": "Black Style · Харизма. Смелость. Сила. Стиль.",
+   "ogD": "Натуральный камень. Ручная работа. Твой стиль. Браслеты от 50 AZN, заказ через WhatsApp.",
+   "copy": "© 2026"
+  }
+ }
+}
