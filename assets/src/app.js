@@ -20,12 +20,9 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#barcode').innerHTML=Array.from({length:46},(_,i)=>`<i style="width:${[1,1,2,1,3,1,2][(i*7)%7]}px;opacity:${i%5?.85:.4}"></i>`).join('');
 
 /* işıq kursoru izləyir; loqo sabitdir */
-const light=$('#light');let lx=innerWidth/2,ly=innerHeight*.3,llx=lx,lly=ly;
-addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY});
-function frame(){
- llx+=(lx-llx)*.1;lly+=(ly-lly)*.1;light.style.transform=`translate3d(${llx}px,${lly}px,0)`;
- if(!still)requestAnimationFrame(frame)}
-frame();
+/* yalnız siçan hərəkət edəndə işləyir, telefonda ümumiyyətlə yox */
+const light=$('#light');if(!still&&matchMedia('(hover:hover)').matches){let x=innerWidth/2,y=innerHeight*.3,a=x,b=y,on=0;const f=()=>{a+=(x-a)*.12;b+=(y-b)*.12;light.style.transform=`translate3d(${a}px,${b}px,0)`;on=Math.abs(x-a)+Math.abs(y-b)>.5?requestAnimationFrame(f):0};f();
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!on)on=requestAnimationFrame(f)},{passive:true})}else light.remove();
 addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30)},{passive:true});
 
 
@@ -85,22 +82,28 @@ const shown=p=>filter==='all'||p.cat===filter||p.st===filter||filter[0]==='z'&&i
 const inZ=(p,i)=>!!Z[i]&&Z[i][3].includes(p.st);
 let sort=0;const sorted=()=>sort?[...P].sort((a,b)=>(price(a)-price(b))*(sort==1?1:-1)):P;
 const dsc=p=>L==='az'?p.daz:p.dru;
-const mini=p=>`<button class="mini" data-open="${esc(p.id)}"><img src="${esc(p.img)}" alt="" width="840" height="700" loading="lazy"><b>${esc(p[L])}</b><span>${from(p)}</span></button>`;
+const mini=p=>`<button class="mini" data-open="${esc(p.id)}"><img src="${esc(p.img)}"${sset(p.img,'130px')} alt="" width="840" height="700" loading="lazy"><b>${esc(p[L])}</b><span>${from(p)}</span></button>`;
+/* telefon üçün kiçik şəkil: img/m/x.webp -> img/m/s/x.webp (540 px) */
+const sset=(u,z)=>/img\/m\/[^/]+\.webp$/.test(u)?` srcset="${esc(u.replace(/([^/]+)$/,'s/$1'))} 540w,${esc(u)} 840w" sizes="${z}"`:'';
 function renderCat(){
  $('#filters').innerHTML=['all','qolbaq','tesbeh','kulon'].map(f=>`<button data-f="${f}" aria-pressed="${f===filter}">${t(f)}</button>`).join('');
  $('#sort').innerHTML=t('sortO').map((o,i)=>`<option value="${i}"${i===+sort?' selected':''}>${esc(o)}</option>`).join('');$('#sort').setAttribute('aria-label',t('sort'));
+ $('#fst').innerHTML=`<option value="">${t('stoneAll')}</option>`+Object.keys(ST).filter(k=>P.some(p=>p.st===k)).map(k=>`<option value="${esc(k)}"${k===filter?' selected':''}>${esc(ST[k][L][0])}</option>`).join('');$('#fst').setAttribute('aria-label',t('stone'));
  $('#grid').innerHTML=!P.length?'<div class="sk"></div>'.repeat(8):sorted().map((p,i)=>`<article class="card rv ${shown(p)?'':'hide'}" data-id="${esc(p.id)}" style="transition-delay:${(i%4)*.07}s" tabindex="0">
-  <div class="ph"><img src="${esc(p.img)}" alt="${esc(p[L])} · Black Style" width="840" height="700" loading="lazy" decoding="async"><button class="add" data-add="${esc(p.id)}" aria-label="${t('addCart')}">${ic('bag-plus')}</button></div>
+  <div class="ph"><img src="${esc(p.img)}"${sset(p.img,'(max-width:860px) 46vw,310px')} alt="${esc(p[L])} · Black Style" width="840" height="700" loading="lazy" decoding="async"><button class="add" data-add="${esc(p.id)}" aria-label="${t('addCart')}">${ic('bag-plus')}</button></div>
   <h3>${esc(p[L])}</h3>${dsc(p)?`<p class="ds">${esc(dsc(p))}</p>`:''}<div class="pr">${from(p)}</div></article>`).join('');
  const cnt=k=>P.filter(p=>p.cat===k).length;
  $('#colList').innerHTML=['qolbaq','tesbeh','kulon'].map(k=>`<li><a href="#katalog" data-cf="${k}"><span>${t(k)}</span><span>${String(cnt(k)).padStart(2,'0')}</span></a></li>`).join('')+`<li><a href="#ozel"><span>${t('custom')}</span><span>✦</span></a></li>`;
  $('#partN').textContent=`01/${String(P.length).padStart(2,'0')}`;
 }
-function applyFilter(){$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));$$('.card').forEach(c=>c.classList.toggle('hide',!shown(P.find(q=>q.id===c.dataset.id))))}
+function applyFilter(){$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));$$('.card').forEach(c=>c.classList.toggle('hide',!shown(P.find(q=>q.id===c.dataset.id))));$('#fst').value=ST[filter]?filter:''}
+$('#fst').addEventListener('change',e=>{filter=e.target.value||'all';applyFilter()});
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;applyFilter()}});
 $('#sort').addEventListener('change',e=>{sort=+e.target.value;renderCat();watch()});
 $('#colList').addEventListener('click',e=>{const a=e.target.closest('[data-cf]');if(a){filter=a.dataset.cf;applyFilter()}});
-$('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=P.find(q=>q.id===a.dataset.add);add(p.id);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=P.find(q=>q.id===a.dataset.add);add(p.id);return}const c=e.target.closest('.card');if(c){track('select_item',{items:[gi(P.find(q=>q.id===c.dataset.id))]});openP(c.dataset.id)}});
+/* alış yolu: kataloq göründü, səbət açıldı, çatdırılma və ödəniş seçildi */
+let lstSeen=false;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(e.isIntersecting&&P.length&&!lstSeen){lstSeen=true;track('view_item_list',{item_list_name:'katalog',items:P.map(p=>gi(p))})}},{rootMargin:'-20% 0px'}).observe($('#grid'));
 $('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))openP(e.target.dataset.id)});
 
 /* structured data: products, real prices only */
@@ -192,6 +195,8 @@ function renderCart(){if(!P.length)return;cart=cart.filter(c=>P.some(p=>p.id===c
  $('#sum').textContent=sum+' AZN';$('#orderForm').hidden=!n;$('#bagN').textContent=n?`${n} ${t('pcs')}`:'';$('#oDel').textContent=oMetro.value==='-'?t('delAsk'):`${t('delDays')} ${t('days')}, ${t('delSh')}`}
 const oMetro=$('#oMetro');
 function renderMetro(){const v=oMetro.value;oMetro.innerHTML=`<option value="" disabled${v?'':' selected'}>${t('metroPick')}</option>`+String(SITE.contact.metro||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<option>${esc(x)}</option>`).join('')+`<option value="-">${t('metroOther')}</option>`;if(v)oMetro.value=v}
+const ckt=()=>({currency:'AZN',value:total(),items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q))});let ckB=false;
+$('#orderForm').addEventListener('change',e=>{if(!ckB){ckB=true;track('begin_checkout',ckt())}if(e.target===oMetro)track('add_shipping_info',ckt());if(e.target.name==='pay')track('add_payment_info',{...ckt(),payment_type:e.target.value})});
 oMetro.addEventListener('change',()=>{const o=oMetro.value==='-';$('#oAddrW').hidden=!o;$('#oAddr').required=o;renderCart()});
 $('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q],d=+b.dataset.d;c.q+=d;if(d<0){const p=P.find(x=>x.id===c.id);track('remove_from_cart',{currency:'AZN',value:price(p),items:[gi(p)]})}save();renderCart()});
 $('#openCart').addEventListener('click',()=>{$('#done').hidden=true;renderCart();if(cart.length)track('view_cart',{currency:'AZN',value:total(),items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q))});$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
@@ -208,7 +213,7 @@ $('#orderForm').addEventListener('submit',e=>{e.preventDefault();
  wa(msg);
  const d=$('#done');d.innerHTML=`<p class="cap mid">${esc(no)}</p><h3>${t('doneH')}</h3><p class="mid">${t('doneTx')}</p><a class="pill main cap wide" href="${waUrl(msg)}" target="_blank" rel="noopener"><span>${t('doneAgain')}</span><i>${ic('whatsapp')}</i></a><button type="button" class="pill cap wide" id="doneClear"><span>${t('doneClear')}</span><i>${ic('check2')}</i></button>`;
  d.hidden=false;$('.dbody').scrollTop=0;d.focus();
- $('#doneClear').onclick=()=>{cart=[];save();renderCart();d.hidden=true;closeAll()}});
+ $('#doneClear').onclick=()=>{cart=[];ckB=false;save();renderCart();d.hidden=true;closeAll()}});
 $('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'BLACK STYLE');
 /* özəl sifariş: əsas qiymət + daş ölçüsünün fərqi = yekun qiymət */
 const CT=['qolbaq','tesbeh','kulon'];let cType=CT[0];
@@ -239,6 +244,8 @@ function route(){const on=location.hash==='#admin',was=!admv.hidden;if(on===was)
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key==='bs-admin')owner();if(e.key==='bs-saved')stale=true});
 owner();route();
+
+$('footer').addEventListener('click',e=>{const a=e.target.closest('[data-faq]');if(a){const f=$$('#faq details')[+a.dataset.faq];if(f)f.open=true}});
 
 /* menu + language */
 $('#burger').addEventListener('click',()=>$('#burger').setAttribute('aria-expanded',$('#menu').classList.toggle('open')));

@@ -107,7 +107,7 @@
             "mohs": "6,5–7"
         },
         "hiss": {
-            "img": "img/p/hiss-tesbeh.jpg",
+            "img": "img/p/hiss-tesbeh.webp",
             "alt": "",
             "poster": "img/full/hiss-tesbeh.jpg",
             "az": {
@@ -692,7 +692,10 @@
             "otherSize": "Başqa ölçü istəyirsən? Özəl sifariş et",
             "priceL": "Qiymət",
             "priceAsk": "WhatsApp-da deyirik",
-            "msgPrice": "Qiyməti bildirin, zəhmət olmasa."
+            "msgPrice": "Qiyməti bildirin, zəhmət olmasa.",
+            "fDel": "Çatdırılma və ödəniş",
+            "fPriv": "Məxfilik",
+            "stoneAll": "Bütün daşlar"
         },
         "ru": {
             "nShop": "Магазин",
@@ -920,7 +923,10 @@
             "otherSize": "Нужен другой размер? Индивидуальный заказ",
             "priceL": "Цена",
             "priceAsk": "Сообщим в WhatsApp",
-            "msgPrice": "Подскажите, пожалуйста, цену."
+            "msgPrice": "Подскажите, пожалуйста, цену.",
+            "fDel": "Доставка и оплата",
+            "fPriv": "Конфиденциальность",
+            "stoneAll": "Все камни"
         }
     }
 }

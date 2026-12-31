@@ -10,13 +10,16 @@
     const c = site.contact, ru = lang === 'ru', root = ru ? '../' : '', v = {
       wa: digits(c.wa), ig: String(c.instagram || '').replace(/[^A-Za-z0-9._]/g, ''),
       phone: h(c.phone), priceJson: js(String(c.priceRange || '')), siteJson: js(site),
-      lang, root, url: HOST + (ru ? 'ru/' : ''), loc: ru ? 'ru_RU' : 'az_AZ', loc2: ru ? 'az_AZ' : 'ru_RU'
+      lang, root, font2: ru ? 'oswald-cyr.woff2' : 'oswald-ext.woff2', url: HOST + (ru ? 'ru/' : ''), loc: ru ? 'ru_RU' : 'az_AZ', loc2: ru ? 'az_AZ' : 'ru_RU'
     };
     let out = tpl.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
       if (k.startsWith('t.')) { const x = site.t[lang][k.slice(2)]; return h(Array.isArray(x) ? x.join(' ') : x); }
       if (!(k in v)) throw new Error('Şablonda naməlum sahə: ' + k);
       return v[k];
     });
+    /* admin-dən yüklənən hero videosu və onun ilk kadrı; boşdursa, standart fayllar */
+    for (const [k, f] of [['hvM', 'img/hero-m.mp4'], ['hvD', 'img/hero.mp4'], ['hpM', 'img/hero-bg-m.webp'], ['hpD', 'img/hero-bg.webp']])
+      if (/^img\/u\/[a-z0-9\/-]+\.(mp4|jpg)$/.test(c[k] || '')) out = out.split('"' + f + '"').join('"' + c[k] + '"');
     if (root) out = out.replace(/((?:src|srcset|href|poster|data-src|data-m)="|url\()(?=(?:img|assets)\/)/g, '$1' + root);
     return out;
   };
@@ -32,6 +35,7 @@
       const ms = ((st ? st.m : p.m && p.m[l]) || []).filter(Boolean);
       const sim = [...live.filter(q => q.id !== p.id && p.st && q.st === p.st), ...live.filter(q => q.id !== p.id && q.cat === p.cat && !(p.st && q.st === p.st))].slice(0, 6);
       const full = p.full || p.img, about = [name, desc, t.natural].filter(Boolean).join('. ') + '. ' + price(p) + '. ' + t.delTx;
+      const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Black Style', HOST + (ru ? 'ru/' : '')], [t[p.cat], HOST + (ru ? 'ru/' : '') + '#katalog'], [name, url(p)]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
       const ld = { '@context': 'https://schema.org', '@type': 'Product', name, description: desc || name, sku: p.id, image: HOST + full, category: t[p.cat], brand: { '@type': 'Brand', name: 'Black Style' },
         offers: { '@type': 'Offer', price: String(p.p), priceCurrency: 'AZN', availability: 'https://schema.org/InStock', url: url(p), seller: { '@id': HOST + '#store' } } };
       const msg = t.msgAsk + '\n' + name + ', ' + p.p + ' AZN\n' + url(p);
@@ -53,10 +57,10 @@
 <meta property="og:description" content="${h([desc, price(p)].filter(Boolean).join('. '))}">
 <meta property="og:image" content="${h(HOST + full)}">
 <meta property="og:url" content="${url(p)}">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="${root}assets/fonts/oswald-latin.woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/${ver}">
 <script type="application/ld+json">${js(ld)}</script>
+<script type="application/ld+json">${js(crumb)}</script>
 </head>
 <body>
 <div class="pp">
