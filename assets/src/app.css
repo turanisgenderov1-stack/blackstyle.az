@@ -506,3 +506,6 @@ html.day :is(.globe,.zorb){-webkit-mask:radial-gradient(circle closest-side,#000
 html.lock{overflow:hidden}html.lock .wa{opacity:0;visibility:hidden}
 .mbox,.dbody{overscroll-behavior:contain}
 @media(max-width:760px){.modal.on::before{content:"";position:fixed;inset:0 0 -40vh;background:var(--panel);z-index:-1}.mbox{height:100%}.drawer{box-shadow:0 40vh 0 var(--panel)}}
+/* Haqqımızda kartı: qolbaq sağda, yazı solda */
+.grid3 .bgimg{opacity:.62}html.day .grid3 .bgimg{opacity:.4}
+@media(max-width:860px){.grid3>div:first-child p{max-width:min(52%,30ch)}.grid3 .bgimg{background-position:62% 60%;-webkit-mask:linear-gradient(90deg,transparent 32%,#000 72%);mask:linear-gradient(90deg,transparent 32%,#000 72%)}}
