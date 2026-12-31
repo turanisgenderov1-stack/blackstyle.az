@@ -214,6 +214,7 @@ img[src=""],img:not([src]){opacity:0}
     <div><label for="cIg">Instagram adı (@ olmadan)</label><input id="cIg" data-path="contact.instagram" placeholder="blackstyle.az"></div>
     <div><label for="cPr">Qiymət aralığı (Google üçün)</label><input id="cPr" data-path="contact.priceRange" placeholder="50-200 AZN"></div>
     <div><label for="cGa">Google Analytics ID (boşdursa, ölçmə yoxdur)</label><input id="cGa" data-path="contact.ga" placeholder="G-XXXXXXXXXX"></div>
+    <div><label for="cPx">Meta Pixel ID (boşdursa, ölçmə yoxdur)</label><input id="cPx" data-path="contact.px" inputmode="numeric" placeholder="123456789012345"></div>
     <div><label for="cSizes">Bilək ölçüləri, sm (vergüllə)</label><input id="cSizes" data-path="contact.sizes" placeholder="16, 17, 18, 19, 20"></div>
     <div><label for="cBeads">Təsbehlərin daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeads" data-path="contact.beads" placeholder="8, 10+3, 12+8"></div>
     <div><label for="cBeadsQ">Qolbaqların daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeadsQ" data-path="contact.beadsQ" placeholder="8, 10+3, 12+8"></div>
@@ -289,10 +290,13 @@ img[src=""],img:not([src]){opacity:0}
   <div class="row"><div><label for="sAzN">Ad</label><input id="sAzN" required placeholder="PƏLƏNG GÖZÜ"></div><div><label for="sAzS">Alt yazı</label><input id="sAzS" placeholder="Cəsarətin daşı"></div></div>
   <div class="row3"><div><label for="sAz0">Məna 1</label><input id="sAz0"></div><div><label for="sAz1">Məna 2</label><input id="sAz1"></div><div><label for="sAz2">Məna 3</label><input id="sAz2"></div></div>
   <label for="sAzZ">Bürclər (yazı)</label><input id="sAzZ" placeholder="Şir · Oğlaq">
+  <label for="sAzC">Fakt və qulluq</label><input id="sAzC">
+  <label for="sMohs">Sərtlik, Mohs (məs: 6,5–7)</label><input id="sMohs">
   <h3>Русский</h3>
   <div class="row"><div><label for="sRuN">Название</label><input id="sRuN" placeholder="ТИГРОВЫЙ ГЛАЗ"></div><div><label for="sRuS">Подзаголовок</label><input id="sRuS"></div></div>
   <div class="row3"><div><label for="sRu0">Значение 1</label><input id="sRu0"></div><div><label for="sRu1">Значение 2</label><input id="sRu1"></div><div><label for="sRu2">Значение 3</label><input id="sRu2"></div></div>
   <label for="sRuZ">Знаки</label><input id="sRuZ">
+  <label for="sRuC">Факт и уход</label><input id="sRuC">
   <p class="help" style="margin-top:8px">Yalnız ənənəvi mənalar yaz, müalicə iddiası yazma. Bürc bölməsində hansı bürcə düşdüyünü "Bürclər" bölməsində seç.</p>
   <div class="bar"><button class="solid" id="sOk" value="ok">Yadda saxla</button><button value="cancel" formnovalidate>Ləğv et</button></div>
  </form>
@@ -346,7 +350,11 @@ async function commit(msg,{products,site,files={}}){if(products)checkP(products)
   const tree=Object.entries({...pend,...files}).map(([path,sha])=>({path,mode:'100644',type:'blob',sha}));
   const text=(path,content)=>tree.push({path,mode:'100644',type:'blob',content});
   if(products)text(DF.products,JSON.stringify(products,null,4));
-  if(site){text(DF.site,JSON.stringify(site,null,4));text('index.html',renderIndex(await gh('contents/src/index.tpl.html?ref='+head,null,'GET',true),site))}
+  if(site)text(DF.site,JSON.stringify(site,null,4));
+  /* səhifələr: index.html, ru/, hər məhsulun öz səhifəsi, sitemap.xml, feed.xml */
+  if(products||site){const cur=async(v,k)=>v||JSON.parse(await gh('contents/'+DF[k]+'?ref='+head,null,'GET',true)),[tpl,s,p,all]=await Promise.all([gh('contents/src/index.tpl.html?ref='+head,null,'GET',true),cur(site,'site'),cur(products,'products'),gh('git/trees/'+head+'?recursive=1')]);
+   const pages={'index.html':renderIndex(tpl,s),'ru/index.html':renderIndex(tpl,s,'ru'),...renderPages(tpl,s,p)};for(const [f,c] of Object.entries(pages))text(f,c);
+   for(const f of all.tree)if(/^(ru\/)?mehsul\/[^/]+\/index\.html$/.test(f.path)&&!pages[f.path])tree.push({path:f.path,mode:'100644',type:'blob',sha:null})}
   const base=(await gh('git/commits/'+head)).tree.sha,t=await gh('git/trees',{base_tree:base,tree}),c=await gh('git/commits',{message:'Admin: '+msg,tree:t.sha,parents:[head]});
   try{await gh('git/refs/heads/'+BR,{sha:c.sha},'PATCH')}catch(e){if(e.code===422&&i<2)continue;throw e}
   pend={};if(products||site){const n=await dataShas(c.sha);if(products)shas.products=n[DF.products];if(site)shas.site=n[DF.site]}
@@ -588,8 +596,8 @@ $('slist').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(
 const SF=['N','S','0','1','2','Z'];
 function openS(k){sEdit=k;sNew={};const s=k?S.stones[k]:{img:'',alt:'',poster:'',az:{name:'',sub:'',m:['','',''],zod:''},ru:{name:'',sub:'',m:['','',''],zod:''}};
  $('sdlgT').textContent=k?'Daşı dəyiş':'Yeni daş';$('sKey').value=k||'';$('sKey').readOnly=!!k;$('sPal').checked=!!k&&S.palette.includes(k);$('sNoAlt').checked=false;
- for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';$('s'+L+'N').value=s[l].name||'';$('s'+L+'S').value=s[l].sub||'';$('s'+L+'Z').value=s[l].zod||'';for(let i=0;i<3;i++)$('s'+L+i).value=s[l].m?.[i]||''}
- $('sImg').src=s.img||'';$('sAlt').src=s.alt||'';$('sPos').src=s.poster||'';['fsImg','fsAlt','fsPos'].forEach(i=>$(i).value='');$('sdlg').showModal()}
+ for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';$('s'+L+'N').value=s[l].name||'';$('s'+L+'S').value=s[l].sub||'';$('s'+L+'Z').value=s[l].zod||'';$('s'+L+'C').value=s[l].care||'';for(let i=0;i<3;i++)$('s'+L+i).value=s[l].m?.[i]||''}
+ $('sMohs').value=s.mohs||'';$('sImg').src=s.img||'';$('sAlt').src=s.alt||'';$('sPos').src=s.poster||'';['fsImg','fsAlt','fsPos'].forEach(i=>$(i).value='');$('sdlg').showModal()}
 $('addStone').addEventListener('click',()=>openS(null));
 $('sAzN').addEventListener('input',()=>{if(!sEdit)$('sKey').value=slug($('sAzN').value).slice(0,30)});
 const sPick=(inp,key,W,H,mode,prev)=>$(inp).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const im=await readImg(f);sNew[key]=draw(im,W,H,mode);URL.revokeObjectURL(im.src);$(prev).src=sNew[key]}catch(err){say(err.message,'bad')}});
@@ -598,8 +606,8 @@ $('sform').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
  const k=sEdit||slug($('sKey').value).slice(0,30);if(!k){say('Daşın kodunu yaz.','bad');return}
  if(!sEdit&&S.stones[k]){say('Bu kodla daş artıq var: '+k,'bad');return}
  const old=sEdit?S.stones[k]:{};if(!sEdit&&!sNew.img){say('Yeni daş üçün kart şəkli seç.','bad');return}
- const s={img:old.img||'',alt:$('sNoAlt').checked?'':(old.alt||''),poster:old.poster||''};
- for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';s[l]={name:$('s'+L+'N').value.trim(),sub:$('s'+L+'S').value.trim(),m:[0,1,2].map(i=>$('s'+L+i).value.trim()),zod:$('s'+L+'Z').value.trim()}}
+ const s={img:old.img||'',alt:$('sNoAlt').checked?'':(old.alt||''),poster:old.poster||'',mohs:$('sMohs').value.trim()};
+ for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';s[l]={name:$('s'+L+'N').value.trim(),sub:$('s'+L+'S').value.trim(),m:[0,1,2].map(i=>$('s'+L+i).value.trim()),zod:$('s'+L+'Z').value.trim(),care:$('s'+L+'C').value.trim()}}
  if(!s.ru.name)s.ru.name=s.az.name;if(!s.az.name){say('Daşın adını yaz.','bad');return}
  const ok=$('sOk');ok.disabled=true;ok.textContent='Şəkil yüklənir…';
  try{for(const key of ['img','alt','poster'])if(sNew[key]){const r=await api('upload',{id:k+(key==='img'?'':'-'+key),kind:'st',image:sNew[key]});s[key]=r.path}}

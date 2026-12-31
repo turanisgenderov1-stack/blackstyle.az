@@ -5,6 +5,7 @@
         "instagram": "blackstyle_az",
         "priceRange": "50-400 AZN",
         "ga": "",
+        "px": "",
         "sizes": "16, 17, 18, 19, 20",
         "metro": "İçərişəhər, Sahil, 28 May, Cəfər Cabbarlı, Gənclik, Nəriman Nərimanov, Bakmil, Ulduz, Koroğlu, Qara Qarayev, Neftçilər, Xalqlar Dostluğu, Əhmədli, Həzi Aslanov, Şah İsmayıl Xətai, Nizami, Elmlər Akademiyası, İnşaatçılar, 20 Yanvar, Memar Əcəmi, Nəsimi, Azadlıq prospekti, Dərnəgül, Avtovağzal, 8 Noyabr, Xocəsən",
         "beads": "8, 10+3, 12+8",
@@ -30,7 +31,8 @@
                     "Aydın düşüncə",
                     "Uğura inam"
                 ],
-                "zod": "Şir · Oğlaq"
+                "zod": "Şir · Oğlaq",
+                "care": "Sərt kvars növüdür. Zərbədən və kimyəvi maddədən qoru."
             },
             "ru": {
                 "name": "ТИГРОВЫЙ ГЛАЗ",
@@ -40,8 +42,10 @@
                     "Ясное мышление",
                     "Вера в успех"
                 ],
-                "zod": "Лев · Козерог"
-            }
+                "zod": "Лев · Козерог",
+                "care": "Твёрдая разновидность кварца. Берегите от ударов и бытовой химии."
+            },
+            "mohs": "6,5–7"
         },
         "hematit": {
             "img": "img/st/hematit.webp",
@@ -55,7 +59,8 @@
                     "Diqqət və iradə",
                     "Enerji balansı"
                 ],
-                "zod": "Qoç · Dolça"
+                "zod": "Qoç · Dolça",
+                "care": "Dəmir oksididir, ağır və kövrəkdir. Suda saxlama, yerə salma."
             },
             "ru": {
                 "name": "ГЕМАТИТ",
@@ -65,8 +70,10 @@
                     "Внимание и воля",
                     "Баланс энергии"
                 ],
-                "zod": "Овен · Водолей"
-            }
+                "zod": "Овен · Водолей",
+                "care": "Оксид железа, тяжёлый и хрупкий. Не держите в воде и не роняйте."
+            },
+            "mohs": "5,5–6,5"
         },
         "aqat": {
             "img": "img/st/aqat.webp",
@@ -80,7 +87,8 @@
                     "Sabitlik",
                     "Özünə güvən"
                 ],
-                "zod": "Əkizlər · Qız"
+                "zod": "Əkizlər · Qız",
+                "care": "Zolaqlı kvars növüdür. Yumşaq nəm parça ilə sil."
             },
             "ru": {
                 "name": "АГАТ",
@@ -90,8 +98,10 @@
                     "Стабильность",
                     "Уверенность в себе"
                 ],
-                "zod": "Близнецы · Дева"
-            }
+                "zod": "Близнецы · Дева",
+                "care": "Слоистая разновидность кварца. Протирайте мягкой влажной тканью."
+            },
+            "mohs": "6,5–7"
         },
         "hiss": {
             "img": "img/p/hiss-tesbeh.jpg",
@@ -130,7 +140,8 @@
                     "Həqiqəti görmək",
                     "Daxili aydınlıq"
                 ],
-                "zod": "Əqrəb · Oxatan"
+                "zod": "Əqrəb · Oxatan",
+                "care": "Vulkan şüşəsidir. Zərbədən və sərt səthə sürtünmədən qoru."
             },
             "ru": {
                 "name": "ОБСИДИАН",
@@ -140,8 +151,10 @@
                     "Видеть правду",
                     "Внутренняя ясность"
                 ],
-                "zod": "Скорпион · Стрелец"
-            }
+                "zod": "Скорпион · Стрелец",
+                "care": "Вулканическое стекло. Берегите от ударов и трения о твёрдое."
+            },
+            "mohs": "5–5,5"
         },
         "ametist": {
             "img": "img/st/ametist.webp",
@@ -155,7 +168,8 @@
                     "Aydın fikir",
                     "Rahat axşamlar"
                 ],
-                "zod": "Balıqlar · Dolça"
+                "zod": "Balıqlar · Dolça",
+                "care": "Bənövşəyi kvarsdır. Uzun müddət günəş altında rəngi sola bilər."
             },
             "ru": {
                 "name": "АМЕТИСТ",
@@ -165,8 +179,10 @@
                     "Ясные мысли",
                     "Спокойные вечера"
                 ],
-                "zod": "Рыбы · Водолей"
-            }
+                "zod": "Рыбы · Водолей",
+                "care": "Фиолетовый кварц. При долгом солнце цвет может поблёкнуть."
+            },
+            "mohs": "7"
         },
         "akvamarin": {
             "img": "img/st/akvamarin.webp",
@@ -180,7 +196,8 @@
                     "Səmimi ünsiyyət",
                     "Daxili tarazlıq"
                 ],
-                "zod": "Balıqlar · Dolça"
+                "zod": "Balıqlar · Dolça",
+                "care": "Mavi berildir. İstidən və kəskin temperatur dəyişməsindən qoru."
             },
             "ru": {
                 "name": "АКВАМАРИН",
@@ -190,8 +207,10 @@
                     "Искреннее общение",
                     "Внутренний баланс"
                 ],
-                "zod": "Рыбы · Водолей"
-            }
+                "zod": "Рыбы · Водолей",
+                "care": "Голубой берилл. Берегите от жара и резких перепадов температуры."
+            },
+            "mohs": "7,5–8"
         },
         "aventurin": {
             "img": "img/st/aventurin.webp",
@@ -205,7 +224,8 @@
                     "Rifah və bolluq",
                     "Daxili harmoniya"
                 ],
-                "zod": "Buğa · Qız"
+                "zod": "Buğa · Qız",
+                "care": "İçində parıltılı zərrəciklər olan kvarsdır. Kimyəvi maddədən qoru."
             },
             "ru": {
                 "name": "АВАНТЮРИН",
@@ -215,8 +235,10 @@
                     "Достаток и изобилие",
                     "Внутренняя гармония"
                 ],
-                "zod": "Телец · Дева"
-            }
+                "zod": "Телец · Дева",
+                "care": "Кварц с блестящими включениями. Берегите от бытовой химии."
+            },
+            "mohs": "6,5–7"
         },
         "jasper": {
             "img": "img/st/jasper.webp",
@@ -230,7 +252,8 @@
                     "Daxili güc və iradə",
                     "Dözümlülük"
                 ],
-                "zod": "Qoç · Qız"
+                "zod": "Qoç · Qız",
+                "care": "Qeyri-şəffaf kvars növüdür. Yumşaq nəm parça ilə sil."
             },
             "ru": {
                 "name": "ЯШМА",
@@ -240,8 +263,10 @@
                     "Внутренняя сила и воля",
                     "Выносливость"
                 ],
-                "zod": "Овен · Дева"
-            }
+                "zod": "Овен · Дева",
+                "care": "Непрозрачная разновидность кварца. Протирайте мягкой влажной тканью."
+            },
+            "mohs": "6,5–7"
         },
         "sitrin": {
             "img": "img/st/sitrin.webp",
@@ -255,7 +280,8 @@
                     "Müsbət enerji",
                     "Uğur və sevinc"
                 ],
-                "zod": "Əkizlər · Şir"
+                "zod": "Əkizlər · Şir",
+                "care": "Sarı kvarsdır. Uzun müddət günəş və isti altında saxlama."
             },
             "ru": {
                 "name": "ЦИТРИН",
@@ -265,8 +291,10 @@
                     "Позитивная энергия",
                     "Удача и радость"
                 ],
-                "zod": "Близнецы · Лев"
-            }
+                "zod": "Близнецы · Лев",
+                "care": "Жёлтый кварц. Не держите долго на солнце и в жаре."
+            },
+            "mohs": "7"
         },
         "malaxit": {
             "img": "img/st/malaxit.webp",
@@ -280,7 +308,8 @@
                     "Daxili balans",
                     "Yenilənmə"
                 ],
-                "zod": "Əqrəb · Oğlaq"
+                "zod": "Əqrəb · Oğlaq",
+                "care": "Yumşaq daşdır, tez cızılır. Sudan, turşudan və ətirdən qoru."
             },
             "ru": {
                 "name": "МАЛАХИТ",
@@ -290,8 +319,10 @@
                     "Внутренний баланс",
                     "Обновление"
                 ],
-                "zod": "Скорпион · Козерог"
-            }
+                "zod": "Скорпион · Козерог",
+                "care": "Мягкий камень, легко царапается. Берегите от воды, кислот и духов."
+            },
+            "mohs": "3,5–4"
         },
         "lazurit": {
             "img": "img/st/lazurit.webp",
@@ -305,7 +336,8 @@
                     "Daxili həqiqət",
                     "Səmimi ünsiyyət"
                 ],
-                "zod": "Oxatan · Dolça"
+                "zod": "Oxatan · Dolça",
+                "care": "Məsaməli daşdır. Suda saxlama, ətir və kremdən qoru."
             },
             "ru": {
                 "name": "ЛАЗУРИТ",
@@ -315,8 +347,10 @@
                     "Внутренняя правда",
                     "Искреннее общение"
                 ],
-                "zod": "Стрелец · Водолей"
-            }
+                "zod": "Стрелец · Водолей",
+                "care": "Пористый камень. Не держите в воде, берегите от духов и кремов."
+            },
+            "mohs": "5–5,5"
         }
     },
     "zodiac": [
@@ -601,7 +635,59 @@
             "doneH": "Sifarişin hazırdır",
             "doneTx": "WhatsApp açıldı. Sifarişi göndərmək üçün orada “Göndər” düyməsinə bas, sonra sənə cavab yazıb təsdiqləyəcəyik.",
             "doneAgain": "WhatsApp-ı yenidən aç",
-            "doneClear": "Göndərdim, səbəti təmizlə"
+            "doneClear": "Göndərdim, səbəti təmizlə",
+            "sort": "Sırala",
+            "sortO": [
+                "Əvvəlki sıra",
+                "Ucuzdan bahaya",
+                "Bahadan ucuza"
+            ],
+            "similar": "Oxşar məhsullar",
+            "mohs": "Sərtlik (Mohs)",
+            "zProd": "Bu bürcün məhsulları",
+            "faqH": "Ölçü və suallar",
+            "faqBig": "Sifarişdən əvvəl bilməli olduqların.",
+            "guideH": "Bilək ölçüsünü necə ölçüm",
+            "guide": [
+                "Lenti və ya ipi biləyinə sıx olmadan dola.",
+                "Uclar görüşən yeri işarələ.",
+                "Lenti düz qoy və xətkeşlə ölç. Çıxan rəqəm sənin bilək ölçündür."
+            ],
+            "beadH": "Daş ölçülərinin müqayisəsi",
+            "beadTx": "Rəqəm bir daşın diametridir. Şəkil müqayisə üçündür, real ölçüdə deyil.",
+            "faq": [
+                [
+                    "Necə sifariş verim?",
+                    "Məhsulu seç, ölçünü qeyd et və səbətə at. Səbətdə metro stansiyasını və ödənişi seçib WhatsApp-a göndər. Orada cavab yazıb təsdiqləyirik."
+                ],
+                [
+                    "Daş ölçüsü qiymətə təsir edirmi?",
+                    "Bəli. Daş böyüdükcə qiymət bir az artır. Fərq ölçü düyməsinin üstündə yazılır."
+                ],
+                [
+                    "Çatdırılma necə olur?",
+                    "Bakı metro stansiyalarına 2 gün ərzində, pulsuz. Başqa ünvan üçün şərtləri WhatsApp-da dəqiqləşdiririk."
+                ],
+                [
+                    "Necə ödəyim?",
+                    "Çatdırılmada nağd və ya kartla. İstəsən, sifariş təsdiqlənəndən sonra onlayn ödəniş linki göndəririk."
+                ],
+                [
+                    "Ad və ya tarix yazdıra bilərəm?",
+                    "Bəli. Özəl sifariş bölməsində mətni yaz, lövhədə necə görünəcəyinə bax və bizə göndər."
+                ],
+                [
+                    "Daşa necə qulluq edim?",
+                    "Ətir, krem və məişət kimyasından uzaq saxla, yumşaq parça ilə sil, ayrıca qutuda saxla. Hər daşın öz qaydası məhsulun içində yazılıb."
+                ],
+                [
+                    "Məlumatlarım harada saxlanılır?",
+                    "Səbətin yalnız öz brauzerində qalır. Sifariş isə sənin WhatsApp mesajın kimi bizə gəlir."
+                ]
+            ],
+            "ppBuy": "Ölçünü seç və sifariş et",
+            "ppBack": "Bütün məhsullar",
+            "home": "Ana səhifə"
         },
         "ru": {
             "nShop": "Магазин",
@@ -775,7 +861,59 @@
             "doneH": "Заказ готов",
             "doneTx": "WhatsApp открыт. Чтобы отправить заказ, нажмите там «Отправить». Мы ответим и подтвердим его.",
             "doneAgain": "Открыть WhatsApp ещё раз",
-            "doneClear": "Отправил(а), очистить корзину"
+            "doneClear": "Отправил(а), очистить корзину",
+            "sort": "Сортировка",
+            "sortO": [
+                "Обычный порядок",
+                "Сначала дешевле",
+                "Сначала дороже"
+            ],
+            "similar": "Похожие товары",
+            "mohs": "Твёрдость (Моос)",
+            "zProd": "Товары для этого знака",
+            "faqH": "Размер и вопросы",
+            "faqBig": "Что важно знать до заказа.",
+            "guideH": "Как измерить запястье",
+            "guide": [
+                "Оберните запястье лентой или нитью, не затягивая.",
+                "Отметьте место, где концы встречаются.",
+                "Выпрямите ленту и измерьте линейкой. Это и есть ваш размер."
+            ],
+            "beadH": "Сравнение размеров камня",
+            "beadTx": "Число означает диаметр одного камня. Рисунок для сравнения, не в натуральную величину.",
+            "faq": [
+                [
+                    "Как сделать заказ?",
+                    "Выберите товар и размер, добавьте в корзину. В корзине укажите станцию метро и оплату и отправьте в WhatsApp. Там мы ответим и подтвердим."
+                ],
+                [
+                    "Размер камня влияет на цену?",
+                    "Да. Чем крупнее камень, тем цена немного выше. Разница указана на кнопке размера."
+                ],
+                [
+                    "Как проходит доставка?",
+                    "К станциям метро Баку в течение 2 дней, бесплатно. Условия для других адресов уточняем в WhatsApp."
+                ],
+                [
+                    "Как оплатить?",
+                    "При получении наличными или картой. По желанию пришлём ссылку на онлайн-оплату после подтверждения."
+                ],
+                [
+                    "Можно сделать гравировку имени или даты?",
+                    "Да. В разделе индивидуального заказа напишите текст, посмотрите его на пластине и отправьте нам."
+                ],
+                [
+                    "Как ухаживать за камнем?",
+                    "Берегите от духов, крема и бытовой химии, протирайте мягкой тканью, храните отдельно. Правила для каждого камня указаны внутри товара."
+                ],
+                [
+                    "Где хранятся мои данные?",
+                    "Корзина остаётся только в вашем браузере. Заказ приходит к нам как ваше сообщение в WhatsApp."
+                ]
+            ],
+            "ppBuy": "Выбрать размер и заказать",
+            "ppBack": "Все товары",
+            "home": "Главная"
         }
     }
 }

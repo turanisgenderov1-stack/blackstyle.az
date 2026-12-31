@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="{{lang}}" data-root="{{root}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,25 +8,28 @@
 <meta name="theme-color" content="#080808">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.jpg">
-<link rel="canonical" href="https://blackstyle.az/">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="az" href="https://blackstyle.az/">
+<link rel="alternate" hreflang="ru" href="https://blackstyle.az/ru/">
+<link rel="alternate" hreflang="x-default" href="https://blackstyle.az/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Black Style">
-<meta property="og:locale" content="az_AZ">
-<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale" content="{{loc}}">
+<meta property="og:locale:alternate" content="{{loc2}}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Black Style loqosu">
 <meta property="og:title" content="{{t.ogT}}">
 <meta property="og:description" content="{{t.ogD}}">
 <meta property="og:image" content="https://blackstyle.az/img/og.jpg">
-<meta property="og:url" content="https://blackstyle.az/">
+<meta property="og:url" content="{{url}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/hero-poster.webp" fetchpriority="high">
 <meta name="claude:search" content="Black Style online store for natural stone bracelets, tasbih prayer beads and pendants. Monochrome editorial black design with thin line grid, catalog, zodiac stone finder, cart and WhatsApp ordering, Azerbaijani and Russian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.min.css?v=d6979caa">
+<link rel="stylesheet" href="assets/app.min.css?v=e2830926">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://blackstyle.az/#store", "name": "Black Style", "url": "https://blackstyle.az/", "logo": "https://blackstyle.az/img/logo.jpg", "image": "https://blackstyle.az/img/og.jpg", "description": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Bakı.", "slogan": "Xarizma. Cəsarət. Güc. Tərz.", "telephone": "+{{wa}}", "priceRange": {{priceJson}}, "currenciesAccepted": "AZN", "paymentAccepted": "Cash, Credit Card", "address": {"@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ"}, "areaServed": {"@type": "City", "name": "Bakı"}, "sameAs": ["https://instagram.com/{{ig}}"], "contactPoint": {"@type": "ContactPoint", "telephone": "+{{wa}}", "contactType": "sales", "availableLanguage": ["az", "ru"]}}</script>
 <script>try{if(sessionStorage.getItem("bs-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("bs-seen","1")}catch(e){}</script>
 </head>
@@ -99,7 +102,7 @@
 </div>
 
 <section class="sec" id="katalog"><div class="wrap">
- <div class="sech lineIn rv"><h2><svg class="bi" aria-hidden="true"><use href="#i-grid-3x3-gap"/></svg><span data-t="drops">{{t.drops}}</span></h2><div class="tabs cap" id="filters"></div></div>
+ <div class="sech lineIn rv"><h2><svg class="bi" aria-hidden="true"><use href="#i-grid-3x3-gap"/></svg><span data-t="drops">{{t.drops}}</span></h2><div class="ctl"><div class="tabs cap" id="filters"></div><select id="sort" class="sort" aria-label="{{t.sort}}"></select></div></div>
  <div class="drops" id="grid"></div>
 </div></section>
 
@@ -135,6 +138,15 @@
    <button class="pill main cap wide" data-t2="sendWa"><span data-t="sendWa">{{t.sendWa}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
    <p class="priv" data-t="privNote">{{t.privNote}}</p>
   </form>
+ </div>
+</div></section>
+
+<section class="sec" id="suallar"><div class="wrap">
+ <div class="sech lineIn rv"><h2><svg class="bi" aria-hidden="true"><use href="#i-info-circle"/></svg><span data-t="faqH">{{t.faqH}}</span></h2></div>
+ <p class="big rv" data-t="faqBig">{{t.faqBig}}</p>
+ <div class="qa rv">
+  <div><h3 data-t="guideH">{{t.guideH}}</h3><ol class="guide" id="guide"></ol><h3 data-t="beadH">{{t.beadH}}</h3><div class="mmrow" id="mmrow"></div><p class="hint" data-t="beadTx">{{t.beadTx}}</p></div>
+  <div class="acc" id="faq"></div>
  </div>
 </div></section>
 
@@ -180,7 +192,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.SITE={{siteJson}};</script>
-<script src="assets/app.min.js?v=622eb652"></script>
+<script src="assets/app.min.js?v=6a2ab3a3"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#oName,#oPhone,#oAddr,#oNote,#engr,#cIdea,#payCash,#payCard').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
