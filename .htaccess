@@ -46,7 +46,7 @@ RewriteRule ^admin/?$ /#admin [R=302,NE,L]
   <FilesMatch "\.json$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "^(admin|api)\.php$">
+  <FilesMatch "^(admin|api|update)\.php$">
     Header set Cache-Control "no-store"
   </FilesMatch>
 </IfModule>

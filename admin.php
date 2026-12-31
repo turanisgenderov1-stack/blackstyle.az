@@ -164,6 +164,9 @@ img[src=""],img:not([src]){opacity:0}
   <div class="ords" id="hNew"></div>
   <h2>Sürətli keçid</h2>
   <div class="bar"><button data-go="add">+ Yeni məhsul</button><button data-go="bulk">Toplu yükləmə</button><button data-go="text">Sayt mətnləri</button><button data-go="contact">Əlaqə və SEO</button></div>
+  <h2>Saytın kodu</h2>
+  <p class="help" id="upInfo">Claude-un hazırladığı yeniliklər bu düymə ilə sayta düşür. Məhsulların, qiymətlərin və sifarişlərin yerində qalır.</p>
+  <div class="bar"><button id="upGo">Saytı yenilə</button></div>
  </section>
 
  <!-- SİFARİŞLƏR -->
@@ -622,6 +625,13 @@ bindDrop($('dropM'),$('fMedia'),async files=>{files=files.filter(f=>/^image\//.t
  $('mProg').hidden=false;let ok=0,fail=[];for(let i=0;i<files.length;i++){$('mTxt').textContent=`${i+1} / ${files.length}: ${files[i].name}`;$('mBar').value=i/files.length;
   try{const im=await readImg(files[i]);const d=draw(im,1600,1600,'fit',.86);URL.revokeObjectURL(im.src);await api('upload',{id:slug(baseName(files[i].name))||'sekil',kind:'lib',image:d});ok++}catch(e){fail.push(files[i].name+': '+e.message)}}
  $('mProg').hidden=true;say(`${ok} şəkil yükləndi.`+(fail.length?'\nAlınmayanlar:\n'+fail.join('\n'):''),fail.length?'bad':'ok');loadMedia()});
+
+/* ---------- SAYTIN KODU ---------- */
+$('upGo').addEventListener('click',async()=>{if(dirtyP||dirtyS){say('Əvvəl dəyişikliklərini "Sayta göndər" ilə yadda saxla, sonra saytı yenilə.','bad');return}
+ const b=$('upGo');b.disabled=true;b.textContent='Yenilənir…';
+ try{const r=await fetch('update.php',{method:'POST'}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Xəta '+r.status));
+  if(j.updated){flag('bs-saved',String(Date.now()));await load();showTab('home');say('Sayt yeniləndi. Yeni admin görünüşü üçün səhifəni təzələ.','ok')}else say('Yenilik yoxdur, sayt ən son versiyadadır.','ok')}
+ catch(e){say('Yenilənmədi: '+e.message,'bad')}b.disabled=false;b.textContent='Saytı yenilə'});
 
 /* ---------- YEDƏKLƏR ---------- */
 const fmtD=d=>`${d.slice(6,8)}.${d.slice(4,6)}.${d.slice(0,4)} ${d.slice(8,10)}:${d.slice(10,12)}`;
