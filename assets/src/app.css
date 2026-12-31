@@ -498,3 +498,11 @@ html.day .hero h1{text-shadow:none}
 @media(min-width:761px){.mbox{border-radius:22px}.drawer{border-radius:22px 0 0 22px;overflow:hidden}}
 html.day :is(.globe,.zorb){-webkit-mask:radial-gradient(circle closest-side,#000 97%,transparent);mask:radial-gradient(circle closest-side,#000 97%,transparent)}
 @media(max-width:560px){.zorb{width:52%;top:120px;right:-34px}}
+/* telefonda karusel yalnız sağa-sola sürüşür, kartlar şaquli tərpənmir */
+@media(max-width:760px){.stones{overflow-y:hidden}.stones .stone,.stones .stone:hover{transform:none;box-shadow:none}}
+.minis{overflow-y:hidden}
+@media(hover:none){.stone:hover{transform:none;box-shadow:none}.stone:hover .simg img{transform:none}}
+/* pəncərə və ya səbət açıq olanda arxadakı səhifə dayanır və görünmür */
+html.lock{overflow:hidden}html.lock .wa{opacity:0;visibility:hidden}
+.mbox,.dbody{overscroll-behavior:contain}
+@media(max-width:760px){.modal.on::before{content:"";position:fixed;inset:0 0 -40vh;background:var(--panel);z-index:-1}.mbox{height:100%}.drawer{box-shadow:0 40vh 0 var(--panel)}}
