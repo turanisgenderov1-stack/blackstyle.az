@@ -429,3 +429,4 @@ select:focus{outline:none;border-color:var(--ink)}
 #customForm #cSizes{margin:10px 0}#customForm .wide3 label{max-width:none;flex:1}
 .est{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.est[hidden]{display:none}.est b{font:600 24px Oswald}
 #customForm legend{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+#cSizes{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#cBeads{display:grid;grid-template-columns:repeat(4,1fr)}#customForm #cSizes button,#customForm #cBeads label{max-width:none;min-width:0;padding:0}

@@ -6,10 +6,10 @@
         "priceRange": "50-400 AZN",
         "ga": "",
         "px": "",
-        "sizes": "16, 17, 18, 19, 20",
+        "sizes": "18, 19, 20, 21, 22, 23, 24",
         "metro": "İçərişəhər, Sahil, 28 May, Cəfər Cabbarlı, Gənclik, Nəriman Nərimanov, Bakmil, Ulduz, Koroğlu, Qara Qarayev, Neftçilər, Xalqlar Dostluğu, Əhmədli, Həzi Aslanov, Şah İsmayıl Xətai, Nizami, Elmlər Akademiyası, İnşaatçılar, 20 Yanvar, Memar Əcəmi, Nəsimi, Azadlıq prospekti, Dərnəgül, Avtovağzal, 8 Noyabr, Xocəsən",
-        "beads": "8, 10+3, 12+8",
-        "beadsQ": "8, 10+3, 12+8"
+        "beads": "6+3, 8+4, 10+5, 12+8",
+        "beadsQ": "6+3, 8+4, 10+5, 12+8"
     },
     "palette": [
         "peleng",
@@ -617,7 +617,7 @@
             "msgSize": "Bilək ölçüsü",
             "stoneAny": "Hələ bilmirəm, məsləhət verin",
             "engPh": "Məs: ad, tarix. İstəmirsənsə, boş saxla",
-            "priceNote": "Dəqiq qiyməti və hazırlanma müddətini WhatsApp-da təsdiqləyirik.",
+            "priceNote": "Sifarişi və hazırlanma müddətini WhatsApp-da təsdiqləyirik.",
             "delRow": "Çatdırılma (metro)",
             "free": "Pulsuz",
             "delOther": "Başqa ünvan üçün şərtləri WhatsApp-da dəqiqləşdiririk.",
@@ -685,7 +685,7 @@
                 "Təsbeh",
                 "Kulon"
             ],
-            "estP": "Təxmini qiymət",
+            "estP": "Yekun qiymət",
             "otherSize": "Başqa ölçü istəyirsən? Özəl sifariş et"
         },
         "ru": {
@@ -842,7 +842,7 @@
             "msgSize": "Обхват запястья",
             "stoneAny": "Пока не знаю, посоветуйте",
             "engPh": "Напр.: имя, дата. Если не нужна, оставьте пустым",
-            "priceNote": "Точную цену и срок изготовления подтверждаем в WhatsApp.",
+            "priceNote": "Заказ и срок изготовления подтверждаем в WhatsApp.",
             "delRow": "Доставка (метро)",
             "free": "Бесплатно",
             "delOther": "Условия для других адресов уточняем в WhatsApp.",
@@ -910,7 +910,7 @@
                 "Чётки",
                 "Кулон"
             ],
-            "estP": "Примерная цена",
+            "estP": "Итоговая цена",
             "otherSize": "Нужен другой размер? Индивидуальный заказ"
         }
     }

@@ -151,9 +151,9 @@ function renderMisc(){
 const modal=$('#modal'),veil=$('#veil');
 const num=v=>String(v||'').replace(',','.').replace(/[^\d.]/g,'').slice(0,5);
 const pUrl=id=>'https://blackstyle.az/'+(L==='ru'?'ru/':'')+'mehsul/'+id+'/';
-const sizes=()=>String(SITE.contact.sizes||'16, 17, 18, 19, 20').split(/[,;\s]+/).filter(Boolean);
+const sizes=()=>String(SITE.contact.sizes||'18, 19, 20, 21, 22, 23, 24').split(/[,;\s]+/).filter(Boolean);
 /* kataloq standartdır: sabit qiymət, ölçü seçimi yoxdur. Bilək və daş ölçüsü, qiymət fərqi yalnız özəl sifarişdədir.
-   contact.beads (təsbeh) və contact.beadsQ (qolbaq): "8, 10+3, 12+8" = 8 mm əsas qiymətə, 10 mm +3 AZN, 12 mm +8 AZN */
+   contact.beads (təsbeh) və contact.beadsQ (qolbaq): "6+3, 8+4, 10+5, 12+8" = 6 mm +3 AZN ... 12 mm +8 AZN; fərq düymədə yazılmır, yalnız yekun qiymətə əlavə olunur */
 const beadO=k=>String({tesbeh:SITE.contact.beads,qolbaq:SITE.contact.beadsQ}[k]||'').replace(/\s*\+\s*/g,'+').split(/[,;\s]+/).map(x=>{const[a,b]=x.split('+');return[num(a),+num(b)||0]}).filter(x=>x[0]);
 const price=p=>+p.p;
 const from=p=>price(p)+' AZN';
@@ -210,15 +210,15 @@ $('#orderForm').addEventListener('submit',e=>{e.preventDefault();
  d.hidden=false;$('.dbody').scrollTop=0;d.focus();
  $('#doneClear').onclick=()=>{cart=[];save();renderCart();d.hidden=true;closeAll()}});
 $('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'BLACK STYLE');
-/* özəl sifariş: növ + daş = kataloqdakı ən aşağı qiymət, üstünə daş ölçüsünün fərqi gəlir (təxmini) */
+/* özəl sifariş: növ + daş = kataloqdakı ən aşağı qiymət, üstünə daş ölçüsünün fərqi gəlir */
 const CT=['qolbaq','tesbeh','kulon'];let cType=CT[0];
 function renderCustom(){const v=$('#customForm input[name=cMm]:checked')?.value,k=cType,o=beadO(k);
  $('#cType').innerHTML=CT.map((x,i)=>`<label><input type="radio" name="cT" value="${x}"${x===k?' checked':''}><span>${esc(t('one')[i])}</span></label>`).join('');
  $('#cSizeW').hidden=k!=='qolbaq';$('#cBeadW').hidden=!o.length;
  $('#cSizes').innerHTML=sizes().map(z=>`<button type="button" data-z="${esc(z)}" aria-pressed="${num($('#cSize').value)===z}">${esc(z)}</button>`).join('');
- $('#cBeads').innerHTML=o.map(([z,d])=>`<label><input type="radio" name="cMm" value="${esc(z)}"${z===v?' checked':''}><span>${esc(z)}${d?`<small>+${d} AZN</small>`:''}</span></label>`).join('');cPrice()}
+ $('#cBeads').innerHTML=o.map(([z])=>`<label><input type="radio" name="cMm" value="${esc(z)}"${z===v?' checked':''}><span>${esc(z)}</span></label>`).join('');cPrice()}
 const cSum=()=>{const A=P.filter(p=>p.cat===cType),st=$('#cStone').value,S=A.filter(p=>st&&p.st===st),l=(S.length?S:A).map(price);if(!l.length)return 0;const m=$('#customForm input[name=cMm]:checked')?.value;return Math.min(...l)+((beadO(cType).find(x=>x[0]===m)||[0,0])[1])};
-const cTxt=()=>{const n=cSum();return n?(L==='az'?n+' AZN-dən':'от '+n+' AZN'):''};
+const cTxt=()=>{const n=cSum();if(n&&(!beadO(cType).length||$('#customForm input[name=cMm]:checked')))return n+' AZN';return n?(L==='az'?n+' AZN-dən':'от '+n+' AZN'):''};
 function cPrice(){$('#cP').textContent=cTxt();$('#cPW').hidden=!cSum()}
 $('#customForm').addEventListener('change',e=>{if(e.target.name==='cT'){cType=e.target.value;renderCustom();$(`#cType input[value=${cType}]`).focus({preventScroll:true})}else cPrice()});
 $('#cSizes').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;$('#cSize').value=b.dataset.z;$('#cSize').dispatchEvent(new Event('input'))});
