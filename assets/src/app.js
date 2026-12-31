@@ -19,21 +19,16 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* barcode */
 $('#barcode').innerHTML=Array.from({length:46},(_,i)=>`<i style="width:${[1,1,2,1,3,1,2][(i*7)%7]}px;opacity:${i%5?.85:.4}"></i>`).join('');
 
-/* pointer parallax */
-let tx=0,ty=0,cx=0,cy=0;
+/* işıq kursoru izləyir; loqo sabitdir */
 const light=$('#light');let lx=innerWidth/2,ly=innerHeight*.3,llx=lx,lly=ly;
-addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY});
 function frame(){
- cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
- $('#visual .logo').style.translate=`${cx*-14}px ${cy*-14}px`;
  llx+=(lx-llx)*.1;lly+=(ly-lly)*.1;light.style.transform=`translate3d(${llx}px,${lly}px,0)`;
  if(!still)requestAnimationFrame(frame)}
 frame();
-addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);$('#visual').style.transform=`translate3d(0,${Math.min(scrollY,1000)*.15}px,0)`},{passive:true});
+addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30)},{passive:true});
 
 
-/* hero logo: pause offscreen, resume on return */
-if('IntersectionObserver' in window){const hl=$('#visual .logo');new IntersectionObserver(([e])=>{hl.style.animationPlayState=e.isIntersecting?'running':'paused'}).observe($('.hero'))}
 
 /* hero fon videosu: səhifə açılandan sonra yüklənir; qənaət rejimində və hərəkət azaldılanda yalnız şəkil qalır */
 (()=>{const v=$('#hv');if(!v||still||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return;
