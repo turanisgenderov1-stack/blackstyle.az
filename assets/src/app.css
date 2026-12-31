@@ -344,20 +344,16 @@ html.adm header{background:var(--bg);border-color:var(--line)}
 .hint{font-size:13.5px;line-height:1.5;color:var(--mid);margin-top:8px}
 select{width:100%;background:var(--bg);border:0;border-bottom:1px solid var(--line);color:var(--ink);font:16px Oswald,sans-serif;padding:10px 0;min-height:44px;border-radius:0}
 select:focus{outline:none;border-color:var(--ink)}
-.spec{margin:18px 0 0;border-top:1px solid var(--line)}
-.spec div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.spec dt{color:var(--mid)}
 .buy{position:sticky;bottom:0;z-index:2;margin:22px -30px -34px;padding:14px 30px 18px;display:flex;align-items:center;gap:18px;background:#0e0e0e;border-top:1px solid var(--line)}
 .buy b{font:600 22px Oswald;white-space:nowrap}
 .buy .pill{flex:1;margin:0;gap:12px}
-.ask{color:var(--ink);margin-top:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .item label{margin:8px 0 0}.item .sz{padding:4px 0}
 .item>label{grid-column:1/-1;margin-top:0}
 .srow{display:flex;justify-content:space-between;padding:18px 0 0;font-size:15px}
 .plist{list-style:none;color:var(--mid);font-size:14.5px}.plist li{padding:4px 0}
 .done{padding:34px 0}.done:focus{outline:none}
 .done h3{font:600 28px/1.15 Oswald;margin:8px 0 12px}
-@media(max-width:760px){.buy{margin:20px -20px -24px;padding:12px 20px 14px}.hint,.plist,.trust{font-size:15px}#ret p.mid:not(.cap){font-size:16px!important}}
+@media(max-width:760px){.hint,.plist,.trust{font-size:15px}#ret p.mid:not(.cap){font-size:16px!important}}
 @media(max-width:400px){.trust{gap:4px 16px}}
 /* hero: video fon, üstündə loqo */
 .visual{align-self:stretch;height:auto;min-height:640px;margin:-90px 0 -50px}
@@ -368,3 +364,24 @@ select:focus{outline:none;border-color:var(--ink)}
 @media(max-width:560px){.cta .pill{flex:1 1 auto;gap:10px;padding:0 16px;letter-spacing:.12em}}
 @media(min-width:761px){.mzoom{aspect-ratio:auto;height:100%;min-height:480px;max-height:92vh;position:sticky;top:0}}
 .done:not([hidden])~*{display:none}
+
+/* məhsul pəncərəsi */
+.mbox:focus{outline:none}.mbox .mtext{display:flex;flex-direction:column}.mbox .buy{margin-top:auto}
+.sizes{border:0;margin:20px 0 0;padding:0;min-width:0}.sizes legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips label{flex:1 1 44px;max-width:74px;margin:0;position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.chips span{display:grid;place-items:center;height:46px;border:1px solid #57544a;border-radius:23px;font:500 16px Oswald;letter-spacing:0;color:var(--ink);transition:.2s}
+.chips input:checked+span{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.need .chips span{border-color:var(--ink)}.sizes .hint:empty{display:none}.need .hint{color:var(--ink)}
+.acc{margin:16px 0 24px}.acc .row{border-bottom:1px solid var(--line);color:var(--ink);font-size:16px}
+.acc summary,.acc a.row{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none}.acc summary::-webkit-details-marker{display:none}
+.acc summary>span,.acc a.row>span{flex:1}.acc em{font-style:normal;font-weight:300;color:var(--mid);text-align:right}
+.acc .row{scroll-margin-bottom:100px}.acc .bi{flex:none;font-size:15px;transition:transform .25s}.acc [open] summary .bi{transform:rotate(45deg)}
+.acc details>div{padding:0 0 16px;color:var(--mid);line-height:1.5}.acc details>div .cap{margin-top:14px}.acc ul{margin:4px 0 12px}
+@media(max-width:760px){
+.modal{padding:0;place-items:stretch}.mbox{width:100%;height:100dvh;max-height:none;border:0;background:#0c0c0c;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:column}
+.mzoom{flex:none;height:max(37dvh,270px)}.mzoom img{object-position:50% 74%}.mbox.tesbeh .mzoom{height:52dvh}.mbox.tesbeh .mzoom img{object-position:50% 92%}.mbox.kulon .mzoom{height:50dvh}.mbox.kulon .mzoom img{object-position:50% 45%}
+.mbox .mtext{flex:1 0 auto;padding:18px 20px 0}.mbox .mtext h3{font-size:26px;margin:0 0 2px}.mbox .mtext .sub{font-size:17px}.mtext>.cap:first-child{display:none}
+.sizes{margin-top:16px}.acc{margin:10px 0 20px}
+.buy{margin:0 -20px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:#0c0c0c}.mbox .x{position:fixed;top:12px;right:12px;z-index:3}
+}
