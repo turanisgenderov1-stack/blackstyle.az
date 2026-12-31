@@ -28,13 +28,6 @@ img{display:block;max-width:100%}
 #light{position:fixed;left:-350px;top:-350px;width:700px;height:700px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(var(--gl),.05),transparent 60%);will-change:transform}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* intro */
-.intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;animation:out .4s .7s forwards}
-.intro div{width:min(300px,60vw);aspect-ratio:1;position:relative;overflow:hidden;opacity:0;filter:brightness(.2) blur(8px);animation:emb .6s forwards;-webkit-mask:radial-gradient(circle,#000 55%,transparent 70%);mask:radial-gradient(circle,#000 55%,transparent 70%)}
-.intro div::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);background-size:300% 100%;background-position:120% 0;animation:shine .7s .25s forwards}
-@keyframes emb{to{opacity:1;filter:none}}
-@keyframes shine{to{background-position:-120% 0}}
-@keyframes out{to{opacity:0;visibility:hidden}}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:40;transition:background .25s,border-color .4s;border-bottom:1px solid transparent}
@@ -102,11 +95,10 @@ header.solid{background:var(--hdr);backdrop-filter:blur(10px);border-color:var(-
 .hero .txt{padding-left:max(24px,calc((100vw - 1280px)/2 + 24px));position:relative;z-index:3}
 .hero h1{font:600 clamp(40px,6vw,88px)/1.02 Oswald;letter-spacing:.02em;margin:26px 0 18px;color:var(--ink);text-transform:uppercase;text-shadow:0 0 40px rgba(var(--gl),.08)}
 .hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln span{display:inline-block;transform:translateY(110%);animation:rise .8s calc(var(--d) + var(--i,0s)) cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln span{display:inline-block;}
 @keyframes rise{to{transform:none}}
 .hero .sub{font:400 19px/1.5 Oswald;color:var(--soft);max-width:34ch}
-:root{--d:.8s}.seen{--d:0s}.seen .intro{display:none}
-.fade{opacity:0;animation:fin .8s calc(var(--d) + var(--i,0s)) forwards}
+
 @keyframes fin{to{opacity:1}}
 .barcode{display:flex;align-items:flex-end;gap:2px;height:30px;margin:46px 0 8px}
 .barcode i{background:var(--ink);opacity:.8;height:100%}
@@ -303,7 +295,7 @@ footer{padding:34px 0 50px}
 .wa::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(var(--gl),.4);animation:ping 2.6s infinite}
 @keyframes ping{to{transform:scale(1.6);opacity:0}}
 .wa svg{width:24px;fill:var(--ink)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.hero h1 .ln span{transform:none}.orbit{stroke-dashoffset:0}.intro{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.hero h1 .ln span{transform:none}.orbit{stroke-dashoffset:0}}
 @media(max-width:760px){body{font-size:16px;font-weight:400}.feat li span,.steps li,.mtext li,.pay label,.card .pr,.grid3 p:not(.cap),.band p.mid,.custom p.mid:not(.cap){font-size:16px!important}.note{font-size:14.5px}}
 .links a{display:inline-flex;align-items:center;min-height:44px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -330,7 +322,7 @@ footer{padding:34px 0 50px}
 .admv{position:fixed;inset:70px 0 0;z-index:35;background:var(--bg)}
 .admv iframe{display:block;width:100%;height:100%;border:0}
 html.adm{overflow:hidden}
-html.adm .intro,html.adm .wa{display:none}
+html.adm .wa{display:none}
 html.adm header{background:var(--bg);border-color:var(--line)}
 .priv{margin-top:12px;font-size:13px;line-height:1.5;color:var(--mid)}
 .hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;opacity:0}
@@ -472,7 +464,6 @@ html.day .hbg{opacity:.5}html.day .hbg :is(img,video){filter:brightness(1.7) con
 html.day .visual .logo{filter:brightness(.62) contrast(1.25) drop-shadow(0 0 16px rgba(239,236,229,.9))}
 html.day .grid3 .bgimg{opacity:.32;filter:brightness(1.6) contrast(.8)}html.day .grid3>div:hover .bgimg{opacity:.45}
 html.day .veil{background:rgba(40,38,32,.35)}html.day .lb{background:rgba(239,236,229,.97)}
-html.day .intro div{filter:brightness(.6)}html.day .intro div{animation-name:embD}@keyframes embD{to{opacity:1;filter:brightness(.62) contrast(1.25)}}
 /* rejim düyməsi */
 .thb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);font-size:18px;flex:none}.thb:hover{background:var(--glass)}
 .thb .sun,.day .thb .moon{display:none}.day .thb .sun{display:block}.thb svg{transition:transform .25s}.thb:hover svg{transform:rotate(18deg)}
