@@ -271,3 +271,5 @@ document.addEventListener('click',e=>{if(!e.target.closest('#lang'))lOpen(false)
 setLang(L);
 fetch(ROOT+'data/products.json?'+Date.now()).then(r=>r.json()).then(d=>{P=d.filter(p=>p.active!==false);P.forEach(p=>{p.img=at(p.img);p.full=at(p.full)});productLD();renderCat();renderStones();if(zSel>=0)showZ(zSel,false);renderCart();cPrice();watch();if(location.hash.startsWith('#mehsul-'))openP(location.hash.slice(8));try{if(sessionStorage.getItem('bs-go')){sessionStorage.removeItem('bs-go');goHash()}}catch(e){}}).catch(()=>{$('#grid').innerHTML=`<p class="mid" style="grid-column:1/-1;padding:40px 0">${L==='az'?'Məhsullar yüklənmədi. Səhifəni yenilə və ya WhatsApp-a yaz: '+SITE.contact.phone+'':'Не удалось загрузить товары. Обновите страницу или напишите в WhatsApp: '+SITE.contact.phone+''}</p>`});
 }
+/* telefonda WhatsApp düyməsi başlıqdakı düymələrin üstünə düşməsin */
+{const c=document.querySelector('.hero .cta'),w=document.querySelector('.wa');if(c&&w&&window.IntersectionObserver)new IntersectionObserver(e=>w.classList.toggle('off',e.at(-1).isIntersecting)).observe(c)}
