@@ -688,7 +688,7 @@
                 "Təsbeh",
                 "Kulon"
             ],
-            "estP": "Minimal qiymət",
+            "estP": "Qiymət",
             "otherSize": "Başqa ölçü istəyirsən? Özəl sifariş et",
             "priceL": "Qiymət",
             "priceAsk": "WhatsApp-da deyirik",
@@ -916,7 +916,7 @@
                 "Чётки",
                 "Кулон"
             ],
-            "estP": "Минимальная цена",
+            "estP": "Цена",
             "otherSize": "Нужен другой размер? Индивидуальный заказ",
             "priceL": "Цена",
             "priceAsk": "Сообщим в WhatsApp",
