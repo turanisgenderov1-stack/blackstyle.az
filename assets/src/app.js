@@ -1,0 +1,182 @@
+/* Black Style · sayt skripti. Məlumat window.SITE-dan (index.php yazır). Dəyişəndən sonra: npx esbuild assets/src/app.js --minify --outfile=assets/app.min.js */
+{
+const SITE=window.SITE;
+const WA=String(SITE.contact.wa||'').replace(/\D/g,'');
+const ST={};for(const [k,s] of Object.entries(SITE.stones||{}))ST[k]={img:s.img,alt:s.alt,poster:s.poster,az:[s.az.name,s.az.sub,(s.az.m||[]).filter(Boolean),s.az.zod],ru:[s.ru.name,s.ru.sub,(s.ru.m||[]).filter(Boolean),s.ru.zod]};
+let P=[];
+const Z=(SITE.zodiac||[]).map(z=>[z.sym,z.az,z.ru,(z.st||[]).filter(k=>ST[k])]);
+const T=SITE.t;
+let L='az',cart=[],filter='all',zSel=-1,firstRun=true;
+try{L=localStorage.getItem('bs-lang')||'az';cart=JSON.parse(localStorage.getItem('bs-cart')||'[]')}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],t=k=>T[L][k];
+const ic=(n,c='')=>`<svg class="bi${c?' '+c:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const grad=c=>`radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 55%,${c[2]})`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* barcode */
+$('#barcode').innerHTML=Array.from({length:46},(_,i)=>`<i style="width:${[1,1,2,1,3,1,2][(i*7)%7]}px;opacity:${i%5?.85:.4}"></i>`).join('');
+
+/* pointer parallax */
+let tx=0,ty=0,cx=0,cy=0;
+const light=$('#light');let lx=innerWidth/2,ly=innerHeight*.3,llx=lx,lly=ly;
+addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+function frame(){
+ cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+ $('#visual .logo').style.translate=`${cx*-14}px ${cy*-14}px`;
+ llx+=(lx-llx)*.1;lly+=(ly-lly)*.1;light.style.transform=`translate3d(${llx}px,${lly}px,0)`;
+ if(!still)requestAnimationFrame(frame)}
+frame();
+addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);$('#visual').style.transform=`translate3d(0,${Math.min(scrollY,1000)*.15}px,0)`},{passive:true});
+
+
+/* hero logo: pause offscreen, resume on return */
+if('IntersectionObserver' in window){const hl=$('#visual .logo');new IntersectionObserver(([e])=>{hl.style.animationPlayState=e.isIntersecting?'running':'paused'}).observe($('.hero'))}
+
+/* smoke */
+(()=>{const cv=$('#smoke'),hero=$('.hero');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');
+ const mob=matchMedia('(max-width:760px)').matches,N=mob?14:26,dpr=.5;
+ // soft puff sprites, drawn once
+ const sprite=(sz,seed)=>{const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<40;i++){const x=sz/2+(rnd()-.5)*sz*.55,y=sz/2+(rnd()-.5)*sz*.3,rad=sz*(.06+rnd()*.16),gr=g.createRadialGradient(x,y,0,x,y,rad);
+   gr.addColorStop(0,'rgba(232,228,218,.10)');gr.addColorStop(1,'rgba(232,228,218,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}return c};
+ const SP=[sprite(256,7),sprite(256,31),sprite(256,77)];
+ let W=0,H=0,P=[],run=false,raf=0,last=0;
+ const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+ const spawn=(p,init)=>{p.x=W*(mob?.05+Math.random()*.9:.2+Math.random()*.8);p.s0=(mob?110:170)+Math.random()*(mob?110:200);p.y=init?Math.random()*H:H+p.s0*.2;
+  p.vy=-H/((mob?13:16)+Math.random()*8);p.vx=(Math.random()-.5)*10;p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*.12;p.life=Math.random()*20;p.img=SP[(Math.random()*3)|0];p.ph=Math.random()*6.28;return p};
+ const init=()=>{size();P=Array.from({length:N},()=>spawn({},true))};
+ const draw=dt=>{cx.clearRect(0,0,W,H);
+  for(const p of P){p.life+=dt;p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(p.life*.5+p.ph)*7)*dt;p.r+=p.vr*dt;
+   const g=Math.min(1,Math.max(0,(H-p.y)/H));p.s=p.s0*(1+g*1.3);p.a=Math.min(1,g/.06+.15)*Math.min(1,Math.max(0,(1-g)/.1+.05));if(p.y<-p.s*.25)spawn(p,false);
+   cx.save();cx.globalAlpha=p.a*(mob?.18:.22);cx.translate(p.x,p.y);cx.rotate(p.r);cx.drawImage(p.img,-p.s/2,-p.s/2,p.s,p.s);cx.restore()}
+  };
+ const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;draw(dt);if(run)raf=requestAnimationFrame(loop)};
+ const start=()=>{if(run||still)return;run=true;last=performance.now();raf=requestAnimationFrame(loop)},stop=()=>{run=false;cancelAnimationFrame(raf)};
+ init();if(still){for(let i=0;i<60;i++)draw(.1)}else draw(0);
+ setTimeout(()=>cv.classList.add('on'),still?0:2600);
+ start();
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=innerWidth,h=innerHeight;if(w!==W||Math.abs(h-H)>80)init()},200)});
+})();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+
+/* catalog */
+const shown=p=>filter==='all'||p.cat===filter||p.st===filter;
+function renderCat(){
+ $('#filters').innerHTML=['all','qolbaq','tesbeh','kulon'].map(f=>`<button data-f="${f}" aria-pressed="${f===filter}">${t(f)}</button>`).join('');
+ $('#grid').innerHTML=!P.length?'<div class="sk"></div>'.repeat(8):P.map((p,i)=>`<article class="card rv ${shown(p)?'':'hide'}" data-id="${esc(p.id)}" style="transition-delay:${(i%5)*.07}s" tabindex="0">
+  <div class="ph"><img src="${esc(p.img)}" alt="${esc(p[L])} · Black Style" width="840" height="700" loading="lazy" decoding="async"><button class="add" data-add="${esc(p.id)}" aria-label="${t('addCart')}">${ic('bag-plus')}</button></div>
+  <h3>${esc(p[L])}</h3><div class="pr">${esc(p.p)} AZN</div></article>`).join('');
+ const cnt=k=>P.filter(p=>p.cat===k).length;
+ $('#colList').innerHTML=['qolbaq','tesbeh','kulon'].map(k=>`<li><a href="#katalog" data-cf="${k}"><span>${t(k)}</span><span>${String(cnt(k)).padStart(2,'0')}</span></a></li>`).join('')+`<li><a href="#ozel"><span>${t('custom')}</span><span>✦</span></a></li>`;
+ $('#partN').textContent=`01/${String(P.length).padStart(2,'0')}`;
+}
+function applyFilter(){$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));$$('.card').forEach(c=>c.classList.toggle('hide',!shown(P.find(q=>q.id===c.dataset.id))))}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;applyFilter()}});
+$('#colList').addEventListener('click',e=>{const a=e.target.closest('[data-cf]');if(a){filter=a.dataset.cf;applyFilter()}});
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))openP(e.target.dataset.id)});
+
+/* structured data: products, real prices only */
+function productLD(){const base=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''),el=document.createElement('script');el.type='application/ld+json';
+ el.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','itemListElement':P.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:p.az,description:p.daz||p.az,image:new URL(p.full||p.img,base).href,brand:{'@type':'Brand',name:'Black Style'},category:p.cat,
+ offers:{'@type':'Offer',price:String(p.p),priceCurrency:'AZN',availability:'https://schema.org/InStock',url:base+'#katalog',seller:{'@id':base+'#store'}}}}))});document.head.appendChild(el)}
+
+/* stones */
+const poster=k=>ST[k].poster||ST[k].img;
+function renderStones(){const keys=Object.keys(ST),mh=L==='az'?'ƏNƏNƏVİ MƏNALAR':'ТРАДИЦИОННЫЕ ЗНАЧЕНИЯ';
+ $('#slist').innerHTML=keys.map((k,i)=>{const s=ST[k][L],has=P.some(p=>p.st===k);return `<article class="stone rv${has?' has':''}" data-sf="${k}"${has?' tabindex="0" role="link"':''} style="transition-delay:${(i%4)*.07}s"><div class="simg" data-zoom="${poster(k)}" role="button" tabindex="0" aria-label="${s[0]}: ${L==='az'?'posteri aç':'открыть постер'}"><img src="${ST[k].img}" alt="${s[0]} təbii daş" width="720" height="600" loading="lazy" decoding="async">${ST[k].alt?`<img class="alt" src="${ST[k].alt}" alt="" loading="lazy">`:''}</div><h3>${s[0]}</h3><em>${s[1]}</em><div class="orn"><span>◆</span></div><p class="mh">${mh}</p><ul>${s[2].map(m=>`<li>${m}</li>`).join('')}</ul><div class="sfoot"><span>${t('natural')}</span><i></i><span>${t('zodiac')}: ${s[3]}</span></div></article>`}).join('');
+ $('#sw').innerHTML=(SITE.palette||[]).filter(k=>ST[k]).map(k=>`<div><img src="${ST[k].img}" alt="" loading="lazy"><small>${ST[k][L][0]}</small></div>`).join('');
+ watch();
+}
+const goStone=c=>{if(c){filter=c.dataset.sf;applyFilter();$('#katalog').scrollIntoView({behavior:still?'auto':'smooth'})}};
+$('#slist').addEventListener('click',e=>{if(e.target.closest('[data-zoom]'))return;goStone(e.target.closest('.stone.has'))});
+$('#slist').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.stone.has');if(c){e.preventDefault();goStone(c)}}});
+$('#sPrev').onclick=()=>$('#slist').scrollBy({left:-$('#slist').clientWidth*.8,behavior:'smooth'});
+$('#sNext').onclick=()=>$('#slist').scrollBy({left:$('#slist').clientWidth*.8,behavior:'smooth'});
+
+/* zodiac */
+function renderZ(){$('#zgrid').innerHTML=Z.map((z,i)=>`<button data-z="${i}" aria-pressed="${i===zSel}"><span>${z[0]}&#xFE0E;</span><small>${L==='az'?z[1]:z[2]}</small></button>`).join('');if(zSel>=0)showZ(zSel,false)}
+function showZ(i,anim=true){zSel=i;const z=Z[i],box=$('#zres'),nm=`${z[0]}&#xFE0E; ${L==='az'?z[1]:z[2]}`,k=z[3][0];
+ $$('#zgrid button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===i));
+ if(!k){$('#zorb').style.backgroundImage='radial-gradient(circle at 35% 30%,#555,#0a0a0a)';$('#zt').innerHTML=`<p class="cap mid">${nm}</p><h3>BLACK STYLE</h3><ul><li>${t('noStone')}</li></ul><a class="arrow cap" href="#ozel">${t('customOrder')}</a>`}
+ else{const s=ST[k][L],more=z[3].slice(1).map(o=>ST[o][L][0]);$('#zorb').style.backgroundImage=`url(${ST[k].img})`;
+  $('#zt').innerHTML=`<p class="cap mid">${nm} · ${t('yourStone')}</p><h3>${s[0]}</h3><ul>${s[2].map(m=>`<li>✦ ${m}</li>`).join('')}${more.length?`<li style="margin-top:8px">+ ${more.join(', ')}</li>`:''}</ul>`+
+  (P.some(p=>p.st===k)?`<a class="arrow cap" href="#katalog" data-zf="${k}">${t('seeProd')}</a>`:`<a class="arrow cap" href="#ozel">${t('customOrder')}</a>`)}
+ if(anim){box.classList.remove('go');void box.offsetWidth;box.classList.add('go')}}
+$('#zgrid').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)showZ(+b.dataset.z)});
+$('#zres').addEventListener('click',e=>{const a=e.target.closest('[data-zf]');if(a){filter=a.dataset.zf;applyFilter()}});
+
+function renderMisc(){
+ $('#feat').innerHTML=t('feat').map((f,i)=>`<li><i>${ic(['hand-index-thumb','palette','pen','gift'][i])}</i><div><b>${f[0]}</b><span>${f[1]}</span></div></li>`).join('');
+ $('#steps').innerHTML=t('steps').map((s,i)=>`<li>${ic(['hand-index-thumb','whatsapp','tools','truck'][i])}<span>${s}</span></li>`).join('');
+ $('#sideList').innerHTML=t('side').join('<br>');
+ $('#h1').innerHTML=`<span class="sr">${t('seoH1')} </span>`+t('h1').map((w,i)=>`<span class="ln"><span style="animation-delay:${firstRun?2.9+i*.15:i*.1}s">${w}</span></span>`).join('');
+}
+
+/* modal */
+const modal=$('#modal'),veil=$('#veil');
+function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const s=p.st&&ST[p.st]?ST[p.st][L]:null,ms=s?s[2]:((p.m&&p.m[L])||[]).filter(Boolean);
+ $('#mbox').innerHTML=`<button class="mzoom" data-zoom="${esc(p.full||p.img)}" aria-label="${L==='az'?'Şəkli tam aç':'Открыть фото'}"><img src="${esc(p.full||p.img)}" alt="${esc(p[L])}"><span class="zi">${ic('arrows-fullscreen')}</span></button><div class="mtext"><p class="cap mid">${t(p.cat)}</p><h3>${esc(p[L])}</h3><p class="sub">${s?s[0]+' · '+s[1]:esc(L==='az'?p.daz:p.dru)}</p>
+ ${ms.length?`<p class="cap mid" style="margin-top:22px">${t('meanings')}</p><ul>${ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
+ ${s?`<p class="cap mid" style="font-size:10px">${t('natural')} · ${t('zodiac')}: ${s[3]}</p>`:''}
+ <div class="total"><span>${esc(p.p)} AZN</span></div><button class="pill cap wide" data-add="${esc(p.id)}"><span>${t('addCart')}</span><i>${ic('bag-plus')}</i></button></div><button class="x" data-close aria-label="${L==='az'?'Bağla':'Закрыть'}">${ic('x-lg')}</button>`;
+ modal.classList.add('on');veil.classList.add('on');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+$('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);closeAll()}});
+function closeAll(){modal.classList.remove('on');$('#drawer').classList.remove('on');veil.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===veil||e.target===modal)closeAll()});
+/* lightbox */
+const lb=$('#lb'),lbs=$('#lbs'),lbimg=$('#lbimg');let lbFrom=null;
+function openLB(src,alt){lbFrom=document.activeElement;lbimg.src=src;lbimg.alt=alt||'';lbs.classList.remove('z');$('#lbh').textContent=L==='az'?'Böyütmək üçün toxun və ya iki barmaqla aç':'Нажмите или раздвиньте двумя пальцами для увеличения';lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'));document.body.style.overflow='hidden';$('#lbx').focus()}
+function closeLB(){lb.classList.remove('on');setTimeout(()=>{lb.hidden=true;lbimg.removeAttribute('src')},250);if(!modal.classList.contains('on')&&!$('#drawer').classList.contains('on'))document.body.style.overflow='';lbFrom&&lbFrom.focus&&lbFrom.focus()}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){e.preventDefault();e.stopPropagation();const im=z.querySelector('img');openLB(z.dataset.zoom,im?im.alt:'')}},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.simg[data-zoom]')){e.preventDefault();e.target.click()}});
+$('#lbx').addEventListener('click',closeLB);
+lbs.addEventListener('click',e=>{if(e.target===lbimg){const z=!lbs.classList.contains('z');lbs.classList.toggle('z',z);if(z){const r=lbimg.getBoundingClientRect();lbs.scrollLeft=(r.width-lbs.clientWidth)*((e.clientX)/innerWidth);lbs.scrollTop=(r.height-lbs.clientHeight)*((e.clientY)/innerHeight)}}else closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!lb.hidden){closeLB();return}closeAll()}});
+
+/* cart */
+const save=()=>{try{localStorage.setItem('bs-cart',JSON.stringify(cart))}catch(e){}};
+function toast(m){const el=$('#toast');el.innerHTML=ic('check2')+'<span>'+esc(m)+'</span>';el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)}
+function add(id){const it=cart.find(c=>c.id===id);it?it.q++:cart.push({id,q:1});save();renderCart();const b=$('#cnt');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast(t('added'))}
+function renderCart(){if(!P.length)return;cart=cart.filter(c=>P.some(p=>p.id===c.id)&&c.q>0);
+ const n=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+c.q*P.find(p=>p.id===c.id).p,0);$('#cnt').textContent=n;
+ $('#items').innerHTML=n?cart.map(c=>{const p=P.find(q=>q.id===c.id);return `<div class="item"><img src="${esc(p.img)}" alt=""><div><h4>${esc(p[L])}</h4><small class="mid">${esc(p.p)} AZN</small></div><div class="qty"><button data-q="${esc(p.id)}" data-d="-1" aria-label="${L==='az'?'Azalt':'Меньше'}">${ic('dash')}</button><span>${c.q}</span><button data-q="${esc(p.id)}" data-d="1" aria-label="${L==='az'?'Artır':'Больше'}">${ic('plus-lg')}</button></div></div>`}).join(''):`<p class="empty cap">${ic('bag','big')}<br>${t('empty')}</p>`;
+ $('#sum').textContent=sum+' AZN';$('#orderForm').hidden=!n}
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart.find(x=>x.id===b.dataset.q);c.q+=+b.dataset.d;save();renderCart()});
+$('#openCart').addEventListener('click',()=>{renderCart();$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
+function wa(text){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(t('opened'))}
+$('#orderForm').addEventListener('submit',e=>{e.preventDefault();
+ const lines=cart.map(c=>{const p=P.find(q=>q.id===c.id);return `• ${p[L]} × ${c.q} = ${p.p*c.q} AZN`});
+ wa([t('msgHi'),...lines,`${t('total')}: ${$('#sum').textContent}`,'',`${t('name')}: ${$('#oName').value}`,`${t('phone')}: ${$('#oPhone').value}`,`${t('addr')}: ${$('#oAddr').value}`,$('#oNote').value?`${t('note')}: ${$('#oNote').value}`:'',`${t('msgPay')}: ${$('#payCard').checked?t('msgCard'):t('msgCash')}`].filter(Boolean).join('\n'));
+ closeAll()});
+$('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'—');
+$('#customForm').addEventListener('submit',e=>{e.preventDefault();wa(`${t('msgCustom')}\n${t('msgEng')}: ${$('#engr').value}\n${t('msgIdea')}: ${$('#cIdea').value}`)});
+
+/* menu + language */
+$('#burger').addEventListener('click',()=>$('#burger').setAttribute('aria-expanded',$('#menu').classList.toggle('open')));
+$('#menu').addEventListener('click',e=>{if(e.target.closest('a')){$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
+function setLang(l){L=l;document.title=T[l].seoT;$('meta[name=description]').content=T[l].seoD;$('meta[property="og:locale"]').content=l==='az'?'az_AZ':'ru_RU';$('#toast').classList.remove('on');try{localStorage.setItem('bs-lang',l)}catch(e){}document.documentElement.lang=l;
+ $$('#lmenu li').forEach(o=>o.setAttribute('aria-selected',o.dataset.l===l));$('#lflag').innerHTML=$(`#lmenu li[data-l=${l}] .flag`).innerHTML;$('#lcode').textContent=l.toUpperCase();
+ $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});
+ $$('[data-tp]').forEach(el=>el.placeholder=T[l][el.dataset.tp]);
+ renderCat();renderStones();renderZ();renderMisc();renderCart();
+ if(!firstRun)$$('.rv').forEach(el=>el.getBoundingClientRect().top<innerHeight&&el.classList.add('in'));
+ watch();firstRun=false}
+/* language dropdown */
+const lbtn=$('#lbtn'),lmenu=$('#lmenu');
+const lOpen=o=>{lmenu.classList.toggle('on',o);lbtn.setAttribute('aria-expanded',o);if(o)(lmenu.querySelector('[aria-selected=true]')||lmenu.firstElementChild).focus()};
+lbtn.addEventListener('click',e=>{e.stopPropagation();lOpen(!lmenu.classList.contains('on'))});
+lmenu.addEventListener('click',e=>{const o=e.target.closest('[data-l]');if(o){setLang(o.dataset.l);lOpen(false);lbtn.focus()}});
+lmenu.addEventListener('keydown',e=>{const items=[...lmenu.children],i=items.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();items[(i+(e.key==='ArrowDown'?1:items.length-1))%items.length].focus()}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();document.activeElement.click()}
+ else if(e.key==='Escape'||e.key==='Tab'){lOpen(false);lbtn.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#lang'))lOpen(false)});
+setLang(L);
+fetch('data/products.json?'+Date.now()).then(r=>r.json()).then(d=>{P=d.filter(p=>p.active!==false);productLD();renderCat();renderStones();if(zSel>=0)showZ(zSel,false);renderCart();watch()}).catch(()=>{$('#grid').innerHTML=`<p class="mid" style="grid-column:1/-1;padding:40px 0">${L==='az'?'Məhsullar yüklənmədi. Səhifəni yenilə və ya WhatsApp-a yaz: '+SITE.contact.phone+'':'Не удалось загрузить товары. Обновите страницу или напишите в WhatsApp: '+SITE.contact.phone+''}</p>`});
+}
