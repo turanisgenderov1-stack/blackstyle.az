@@ -355,13 +355,14 @@ select:focus{outline:none;border-color:var(--ink)}
 .done h3{font:600 28px/1.15 Oswald;margin:8px 0 12px}
 @media(max-width:760px){.hint,.plist,.trust{font-size:15px}#ret p.mid:not(.cap){font-size:16px!important}}
 @media(max-width:400px){.trust{gap:4px 16px}}
-/* hero: video fon, üstündə loqo */
-.visual{align-self:stretch;height:auto;min-height:640px;margin:-90px 0 -50px}
-.visual video{position:absolute;top:0;left:5%;width:90%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 8%,#000 20% 80%,rgba(0,0,0,.35) 92%,transparent),linear-gradient(#000 84%,rgba(0,0,0,.4) 93.6%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 8%,#000 20% 80%,rgba(0,0,0,.35) 92%,transparent) intersect,linear-gradient(#000 84%,rgba(0,0,0,.4) 93.6%,transparent)}
-.visual .logo{--lg:min(320px,50%);inset:48px auto auto 50%;width:var(--lg);height:auto;aspect-ratio:1;margin-left:calc(var(--lg)/-2);mix-blend-mode:screen;filter:brightness(1.18);-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
-@media(max-width:860px){.hero{padding-top:0}.visual{min-height:0;height:73svh;margin:0;width:100%}.visual video{left:0;width:100%;object-position:50% 0;-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 5.2%,#000 13% 87%,rgba(0,0,0,.35) 94.8%,transparent),linear-gradient(#000 82%,rgba(0,0,0,.4) 92.8%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 5.2%,#000 13% 87%,rgba(0,0,0,.35) 94.8%,transparent) intersect,linear-gradient(#000 82%,rgba(0,0,0,.4) 92.8%,transparent)}.visual .logo{--lg:min(27svh,240px);inset:42px auto auto 50%}.hero .txt{margin-top:-26px}}
-@media(max-width:860px) and (max-height:770px){.visual{height:70svh}.visual video{left:4%;width:92%;object-position:50% 20%}.visual .logo{--lg:min(25svh,180px);top:38px}.hero h1{margin:6px 0 8px}.hero .sub{font-size:16px}.cta{margin-top:14px}}
-@media(max-width:560px){.hero h1{font-size:min(7.9vw,40px);display:flex;flex-wrap:wrap;column-gap:.22em}.hero h1 .ln{padding-top:.14em}.cta{gap:8px}.cta .pill{flex:1 1 auto;gap:8px;padding:0 12px;letter-spacing:.06em}}
+/* hero: şəffaf şəkil fonu, üstündə loqo və yazılar */
+.hbg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hbg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5;-webkit-mask:linear-gradient(transparent,#000 24% 66%,transparent),radial-gradient(75% 85% at 58% 52%,#000 30%,rgba(0,0,0,.15));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 24% 66%,transparent) intersect,radial-gradient(75% 85% at 58% 52%,#000 30%,rgba(0,0,0,.15))}
+.visual .logo{inset:6%;width:88%;height:88%;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
+.hero .txt{text-shadow:0 1px 14px rgba(0,0,0,.75)}.hero .cta{text-shadow:none}
+@media(max-width:860px){.hero{padding-top:62px}.hbg{inset:62px 0 auto;aspect-ratio:900/1267}.hbg img{opacity:.6;-webkit-mask:linear-gradient(transparent,#000 24% 74%,transparent),radial-gradient(85% 65% at 50% 52%,#000 40%,rgba(0,0,0,.2));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 24% 74%,transparent) intersect,radial-gradient(85% 65% at 50% 52%,#000 40%,rgba(0,0,0,.2))}.visual{height:auto;aspect-ratio:1;margin:0 auto -22px;width:min(100% - 20px,460px)}}
+@media(max-width:860px) and (max-height:770px){.visual{width:min(100% - 20px,48svh)}.hero h1{margin:6px 0 8px;font-size:36px}.hero .sub{font-size:16px}.cta{margin-top:14px}}
+@media(max-width:560px){.cta{gap:8px}.cta .pill{flex:1 1 auto;gap:8px;padding:0 12px;letter-spacing:.06em}}
 @media(min-width:761px){.mzoom{aspect-ratio:auto;height:100%;min-height:480px;max-height:92vh;position:sticky;top:0}}
 .done:not([hidden])~*{display:none!important}
 
