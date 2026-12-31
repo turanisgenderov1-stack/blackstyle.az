@@ -11,6 +11,9 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# blackstyle.az/admin -> saytın içindəki panel
+RewriteRule ^admin/?$ /#admin [R=302,NE,L]
+
 # Gizli fayllar
 <FilesMatch "^(config\.php|.*\.md|.*\.txt\.bak)$">
   Require all denied

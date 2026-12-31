@@ -1,4 +1,4 @@
-<?php header('Cache-Control: no-store'); header('X-Robots-Tag: noindex'); ?><!DOCTYPE html>
+<?php header('Cache-Control: no-store'); header('X-Robots-Tag: noindex'); header('X-Frame-Options: SAMEORIGIN'); ?><!DOCTYPE html>
 <html lang="az">
 <head>
 <meta charset="utf-8">
@@ -110,12 +110,35 @@ progress{width:100%;height:10px;accent-color:var(--plat)}
 [hidden]{display:none!important}
 img[src=""],img:not([src]){opacity:0}
 .savebar button{white-space:nowrap}
+/* saytın içində açılanda (#admin) */
+.emb header h1,.emb #site{display:none}
+.emb .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line)}
+.emb .tabs{grid-area:1/1;border:0}
+.emb header{grid-area:1/2;border:0;padding:0 14px 0 8px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+@media(max-width:640px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi button{display:block;text-align:left;padding:14px 16px;border-color:var(--line);background:var(--graf);font-size:14px;color:var(--silver);line-height:1.35}
+.kpi button b{display:block;font:600 28px/1.2 Oswald;color:var(--plat)}
+.kpi button.hot{border-color:var(--warn)}.kpi button.hot b{color:var(--warn)}
+.ord{border:1px solid var(--line);background:var(--graf);padding:14px;margin-bottom:8px}
+.ord.new{border-left:3px solid var(--warn)}
+.ord .hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ord .hd b{font-size:17px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.ord .hd .sm{flex:none;font-weight:500}
+.ord p{white-space:pre-line;overflow-wrap:anywhere;margin-top:6px}
+.ord .late{color:var(--warn)}
+.ord .ft{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:10px;margin-top:12px;align-items:center}
+@media(max-width:640px){.ord .ft{grid-template-columns:1fr}.ord .ft .acts{justify-content:flex-start}}
+.tabs .n{background:var(--warn);color:var(--coal);border-radius:10px;padding:0 7px;font-size:12px;line-height:19px}
+.kpi+h2,.ords+h2{margin-top:22px}
 </style>
 </head>
 <body>
-<div class="top" id="top"><header><h1>BLACK STYLE · ADMIN</h1><span class="sp"></span><a class="btn sm" href="./" target="_blank" rel="noopener">Sayta bax</a><button class="sm" id="logout" hidden>Çıxış</button></header>
+<div class="top" id="top"><header><h1>BLACK STYLE · ADMIN</h1><span class="sp"></span><a class="btn sm" id="site" href="./" target="_blank" rel="noopener">Sayta bax</a><button class="sm" id="logout" hidden>Çıxış</button></header>
 <nav class="tabs" id="tabs" role="tablist" hidden>
- <button role="tab" data-tab="prod" aria-selected="true">Məhsullar</button>
+ <button role="tab" data-tab="home">İcmal</button>
+ <button role="tab" data-tab="orders">Sifarişlər <span class="n" id="nNew" hidden></span></button>
+ <button role="tab" data-tab="prod">Məhsullar</button>
  <button role="tab" data-tab="bulk">Toplu yükləmə</button>
  <button role="tab" data-tab="text">Bölmələr və mətnlər</button>
  <button role="tab" data-tab="stones">Daşlar</button>
@@ -130,7 +153,26 @@ img[src=""],img:not([src]){opacity:0}
  <section class="box" id="login">
   <h2>Giriş</h2>
   <label for="pw">Parol</label><input id="pw" type="password" autocomplete="current-password">
+  <label class="chk"><input type="checkbox" id="rem" checked> Bu cihazda 30 gün yadda saxla</label>
   <div class="bar"><button class="solid" id="connect">Daxil ol</button></div>
+ </section>
+
+ <!-- İCMAL -->
+ <section id="t-home" class="tab" hidden>
+  <div class="kpi" id="kpi"></div>
+  <h2>Yeni sifarişlər</h2>
+  <div class="ords" id="hNew"></div>
+  <h2>Sürətli keçid</h2>
+  <div class="bar"><button data-go="add">+ Yeni məhsul</button><button data-go="bulk">Toplu yükləmə</button><button data-go="text">Sayt mətnləri</button><button data-go="contact">Əlaqə və SEO</button></div>
+ </section>
+
+ <!-- SİFARİŞLƏR -->
+ <section id="t-orders" class="tab" hidden>
+  <div class="bar"><button class="solid" id="oAdd">+ Sifarişi əl ilə yaz</button><button id="oCsv">Excel üçün endir (CSV)</button></div>
+  <p class="help" style="margin-bottom:12px">Saytdan verilən sifarişlər bura özü düşür. Nömrə (№) WhatsApp mesajındakı nömrə ilə eynidir. Instagram və ya zənglə gələni əl ilə yaz.</p>
+  <input id="oSearch" type="search" placeholder="Axtar: ad, telefon, №, məhsul" aria-label="Axtar">
+  <div class="chips" id="oChips" style="margin-bottom:14px"></div>
+  <div id="olist"></div>
  </section>
 
  <!-- MƏHSULLAR -->
@@ -244,6 +286,28 @@ img[src=""],img:not([src]){opacity:0}
  </form>
 </dialog>
 
+<dialog id="odlg">
+ <form method="dialog" id="oform">
+  <h2 id="odlgT">Sifariş</h2>
+  <div class="row">
+   <div><label for="oName">Müştərinin adı</label><input id="oName" data-o="name" required maxlength="80"></div>
+   <div><label for="oPhone">Telefon</label><input id="oPhone" data-o="phone" type="tel" maxlength="40"></div>
+  </div>
+  <label for="oWhat">Nə sifariş edib</label><textarea id="oWhat" data-o="what" rows="3" maxlength="2000"></textarea>
+  <div class="row">
+   <div><label for="oSum">Məbləğ (₼)</label><input id="oSum" data-o="sum" type="number" min="0" step="0.01" inputmode="decimal"></div>
+   <div><label for="oPay">Ödəniş</label><select id="oPay" data-o="pay"><option value="">Seçilməyib</option><option value="cash">Nağd</option><option value="card">Onlayn kart</option></select></div>
+   <div><label for="oNext">Nə vaxt əlaqə saxlamalı</label><input id="oNext" data-o="next" type="date"></div>
+   <div><label for="oSrc">Haradan gəlib</label><select id="oSrc" data-o="src"><option value="wa">WhatsApp</option><option value="ig">Instagram</option><option value="tel">Zəng</option><option value="site">Sayt</option><option value="other">Başqa</option></select></div>
+  </div>
+  <label for="oAddr">Ünvan</label><input id="oAddr" data-o="addr" maxlength="200">
+  <label for="oNote">Müştərinin qeydi</label><input id="oNote" data-o="note" maxlength="500">
+  <label for="oMemo">Sənin qeydin (müştəri görmür)</label><textarea id="oMemo" data-o="memo" rows="2" maxlength="1000"></textarea>
+  <p class="msg bad" id="oErr" style="margin:12px 0 0" hidden></p>
+  <div class="bar"><button class="solid" id="oOk" value="ok">Yadda saxla</button><button value="cancel" formnovalidate>Ləğv et</button></div>
+ </form>
+</dialog>
+
 <dialog id="sdlg">
  <form method="dialog" id="sform">
   <h2 id="sdlgT">Daş</h2>
@@ -291,11 +355,14 @@ const GROUPS=[
  ['WhatsApp mesaj şablonları',[['msgHi','Səbət sifarişinin ilk sətri'],['msgCustom','Özəl sifarişin ilk sətri'],['msgEng','"Qravirovka" sözü'],['msgIdea','"Dizayn" sözü'],['msgPay','"Ödəniş" sözü'],['msgCash','Nağd'],['msgCard','Onlayn kart']]],
  ['Footer (aşağı hissə)',[['slogan','Şüar'],['copy','Müəllif hüququ sətri']]]
 ];
+/* saytın menyusundakı "Admin" linki bu qeydə baxır (yalnız görünüş üçündür, icazə serverdə yoxlanır) */
+const flag=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+const EMB=self!==top;document.body.classList.toggle('emb',EMB);
 let P=[],S=null,csrf='',dirtyP=false,dirtyS=false,edit=null,newImg=null,sEdit=null,sNew={},queue=[],sel=new Set(),media=[];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function say(t,k){const m=$('msg');m.className='msg '+(k||'');m.textContent=t;m.hidden=!t;if(t)scrollTo({top:0,behavior:'smooth'})}
-async function api(a,body){const r=await fetch('api.php?a='+a,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF':csrf},body:body===undefined?undefined:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Xəta '+r.status));return j}
+async function api(a,body){const r=await fetch('api.php?a='+a,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF':csrf},body:body===undefined?undefined:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(r.status===401&&a!=='login'&&csrf){flag('bs-admin','');$('login').hidden=false}if(!r.ok)throw new Error(j.error||('Xəta '+r.status));return j}
 const slug=s=>(s||'').toLowerCase().replace(/ə/g,'e').replace(/ı/g,'i').replace(/İ/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const uid=()=>Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,5);
 const cap=s=>{s=String(s||'').toLocaleLowerCase('az');return s.charAt(0).toLocaleUpperCase('az')+s.slice(1)};
@@ -307,7 +374,7 @@ function updBar(){const d=dirtyP||dirtyS,b=$('savebar');b.classList.toggle('dirt
  $('dirty').textContent=d?'Göndərilməmiş dəyişiklik var'+(dirtyP&&dirtyS?' (məhsullar və mətnlər)':dirtyP?' (məhsullar)':' (sayt mətnləri)'):'Bütün dəyişikliklər saytdadır'}
 async function saveAll(){const b=$('saveAll');b.disabled=true;b.textContent='Göndərilir…';const body={};
  if(dirtyP)body.products=P.map(({_prev,...p})=>p);if(dirtyS)body.site=S;
- try{await api('save',body);dirtyP=dirtyS=false;say('Göndərildi! Sayt artıq yenidir.','ok')}
+ try{await api('save',body);dirtyP=dirtyS=false;flag('bs-saved',String(Date.now()));say('Göndərildi! Sayt artıq yenidir.','ok')}
  catch(e){say('Göndərmək alınmadı: '+e.message,'bad')}
  b.textContent='Sayta göndər';updBar()}
 $('saveAll').addEventListener('click',saveAll);
@@ -319,21 +386,21 @@ async function load(){say('Yüklənir…');
   [P,S]=await Promise.all([fetch('data/products.json'+q,nc).then(r=>{if(!r.ok)throw new Error('products.json '+r.status);return r.json()}),fetch('data/site.json'+q,nc).then(r=>{if(!r.ok)throw new Error('site.json '+r.status);return r.json()})]);
   if(Array.isArray(S.stones))S.stones={};S.palette=S.palette||[];S.zodiac=S.zodiac||[];
   $('login').hidden=true;$('tabs').hidden=false;$('savebar').hidden=false;$('logout').hidden=false;say('');
-  dirtyP=dirtyS=false;updBar();renderAll();showTab(location.hash.slice(1)||'prod')}
+  dirtyP=dirtyS=false;updBar();renderAll();showTab(location.hash.slice(1)||'home');flag('bs-admin','1');loadOrders()}
  catch(e){say('Məlumat oxunmadı: '+e.message,'bad')}}
 async function login(){const pw=$('pw').value;if(!pw){say('Parolu yaz.','bad');return}
  $('connect').disabled=true;say('Yoxlanılır…');
- try{const r=await api('login',{password:pw});csrf=r.csrf;$('pw').value='';await load()}
+ try{const r=await api('login',{password:pw,remember:$('rem').checked});csrf=r.csrf;$('pw').value='';if(S){$('login').hidden=true;flag('bs-admin','1');say('Yenidən daxil oldun. Göndərilməmiş dəyişikliklər yerindədir.','ok');loadOrders()}else await load()}
  catch(e){say('Daxil olmaq alınmadı: '+e.message,'bad')}
  $('connect').disabled=false}
 $('connect').addEventListener('click',login);
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-$('logout').addEventListener('click',async()=>{if((dirtyP||dirtyS)&&!confirm('Göndərilməmiş dəyişikliklər itəcək. Çıxılsın?'))return;dirtyP=dirtyS=false;await api('logout',{}).catch(()=>{});location.reload()});
-api('status').then(r=>{if(r.ok){csrf=r.csrf;load()}}).catch(()=>{});
+$('logout').addEventListener('click',async()=>{if((dirtyP||dirtyS)&&!confirm('Göndərilməmiş dəyişikliklər itəcək. Çıxılsın?'))return;dirtyP=dirtyS=false;try{await api('logout',{})}catch(e){say('Çıxış alınmadı: '+e.message,'bad');return}flag('bs-admin','');history.replaceState(null,'',location.pathname+location.search);location.reload()});
+api('status').then(r=>{if(r.ok){csrf=r.csrf;load()}else flag('bs-admin','')}).catch(()=>{});
 
 /* ---------- tablar ---------- */
-function showTab(t){if(!$('t-'+t))t='prod';document.querySelectorAll('.tab').forEach(s=>s.hidden=s.id!=='t-'+t);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
- history.replaceState(null,'','#'+t);if(t==='media')loadMedia();if(t==='backup')loadBackups();
+function showTab(t){if(!$('t-'+t))t='home';document.querySelectorAll('.tab').forEach(s=>s.hidden=s.id!=='t-'+t);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+ history.replaceState(null,'','#'+t);if(t==='home'||t==='orders'){renderOrders();if(csrf)loadOrders()}if(t==='media')loadMedia();if(t==='backup')loadBackups();
  const b=document.querySelector(`#tabs [data-tab="${t}"]`);b&&b.scrollIntoView({block:'nearest',inline:'center'})}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);say('')}});
 const topH=()=>document.documentElement.style.setProperty('--topH',$('top').offsetHeight+'px');addEventListener('resize',topH);
@@ -562,8 +629,57 @@ async function loadBackups(){try{const items=(await api('backups')).items;
  $('blist').innerHTML=items.map(b=>`<div class="bk"><div><b>${b.kind==='products'?'Məhsullar':'Sayt mətnləri, daşlar, əlaqə'}</b><br><small class="help">${fmtD(b.date)} · ${Math.round(b.size/1024)} KB</small></div><button class="sm" data-rest="${esc(b.name)}">Geri qaytar</button></div>`).join('')||'<p class="help">Hələ yedək yoxdur. İlk "Sayta göndər"dən sonra yaranacaq.</p>'}
  catch(e){say('Yedəklər oxunmadı: '+e.message,'bad')}}
 $('blist').addEventListener('click',async e=>{const b=e.target.closest('[data-rest]');if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent='Əminsən? Bir də bas';return}
- b.disabled=true;try{await api('restore',{name:b.dataset.rest});say('Geri qaytarıldı. Sayt həmin vəziyyətdədir.','ok');await load();showTab('backup')}catch(err){say('Alınmadı: '+err.message,'bad');b.disabled=false}});
+ b.disabled=true;try{await api('restore',{name:b.dataset.rest});flag('bs-saved',String(Date.now()));say('Geri qaytarıldı. Sayt həmin vəziyyətdədir.','ok');await load();showTab('backup')}catch(err){say('Alınmadı: '+err.message,'bad');b.disabled=false}});
 $('dlNow').addEventListener('click',()=>{const d=new Date().toISOString().slice(0,10);download(`black-style-products-${d}.json`,JSON.stringify(P.map(({_prev,...p})=>p),null,1),'application/json');setTimeout(()=>download(`black-style-site-${d}.json`,JSON.stringify(S,null,1),'application/json'),400)});
+
+/* ---------- SİFARİŞLƏR ---------- */
+const OST=[['new','Yeni'],['ok','Təsdiqləndi'],['sent','Göndərildi'],['done','Çatdırıldı'],['no','Ləğv olundu']],OSR={site:'Sayt',wa:'WhatsApp',ig:'Instagram',tel:'Zəng',other:'Başqa'};
+let O=null,oErr='',oFil='all',oQ='',oEdit=null;
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,when=s=>{const d=new Date(s*1000);return `${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const telN=p=>{const n=String(p||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0(?=\d{9}$)/,'994').replace(/^(?=\d{9}$)/,'994');return /^\d{10,15}$/.test(n)?n:''};
+const late=o=>o.next&&o.next<=ymd(new Date())&&(o.st==='new'||o.st==='ok');
+const live=()=>(O||[]).filter(o=>!o.del);
+async function loadOrders(){try{O=(await api('orders')).items;oErr=''}catch(e){oErr=e.message}renderOrders()}
+function card(o){const n=telN(o.phone),d=when(o.at);
+ return `<article class="ord ${o.del?'':o.st}" data-code="${esc(o.code)}"><div class="hd"><b>${esc(o.name||(o.kind==='custom'?'Özəl sifariş (ad WhatsApp mesajında)':'Adsız'))}</b><span class="sm">${o.sum?esc(o.sum)+' ₼':''}</span></div>
+ <small class="help">№ ${esc(o.code)} · ${d} · ${OSR[o.src]||''}${o.pay?' · '+(o.pay==='card'?'Onlayn kart':'Nağd'):''}</small>
+ ${o.what?`<p>${esc(o.what)}</p>`:''}${o.phone||o.addr?`<p class="help">${esc([o.phone,o.addr].filter(Boolean).join('\n'))}</p>`:''}${o.note?`<p class="help">Müştərinin qeydi: ${esc(o.note)}</p>`:''}${o.memo?`<p class="help">Sənin qeydin: ${esc(o.memo)}</p>`:''}${o.next?`<p class="${late(o)?'late':'help'}">Əlaqə: ${esc(o.next.split('-').reverse().join('.'))}</p>`:''}
+ <div class="ft">${o.del?`<span class="help">${Math.max(0,Math.ceil((o.del+30*86400-Date.now()/1000)/86400))} gündən sonra silinəcək</span><div class="acts"><button class="sm" data-op="back">Bərpa et</button><button class="sm danger" data-op="purge">Birdəfəlik sil</button></div>`
+ :`<select data-st aria-label="Vəziyyət">${OST.map(([k,v])=>`<option value="${k}"${o.st===k?' selected':''}>${v}</option>`).join('')}</select><div class="acts">${n?`<a class="btn" href="https://wa.me/${n}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button data-op="edit">Dəyiş</button><button class="danger" data-op="trash">Sil</button></div>`}</div></article>`}
+function renderOrders(){const L=live(),n=k=>L.filter(o=>o.st===k).length,nw=n('new'),lt=L.filter(late).length,mon=ymd(new Date()).slice(0,7);
+ $('nNew').hidden=!nw;$('nNew').textContent=nw;
+ const sold=L.filter(o=>['ok','sent','done'].includes(o.st)&&ymd(new Date(o.at*1000)).slice(0,7)===mon).reduce((a,o)=>a+(+o.sum||0),0),v=x=>O?x:oErr?'–':'…';
+ $('kpi').innerHTML=[[v(nw),'Yeni sifariş','o:new',nw],[v(lt),'Əlaqə vaxtı çatıb','o:late',lt],[v(n('ok')+n('sent')),'Yoldadır və ya hazırlanır','o:ok'],[v(Math.round(sold*100)/100+' ₼'),'Bu ayın satışı','o:all'],[P.filter(p=>p.active!==false).length,'Saytda məhsul','prod'],[P.filter(p=>p.active===false).length,'Gizlədilən məhsul','off']].map(([a,b,g,hot])=>`<button data-go="${g}" class="${hot?'hot':''}"><b>${a}</b>${b}</button>`).join('');
+ const err=oErr?`<p class="msg bad">Sifarişlər oxunmadı: ${esc(oErr)}</p>`:'';
+ $('hNew').innerHTML=err||(!O?'<p class="help">Yüklənir…</p>':L.filter(o=>o.st==='new').slice(0,5).map(card).join('')||'<p class="help">Yeni sifariş yoxdur.</p>');
+ const F=[['all','Hamısı',()=>1],['late','Əlaqə vaxtı',late],...OST.map(([k,t])=>[k,t,o=>o.st===k])],T=(O||[]).filter(o=>o.del);
+ $('oChips').innerHTML=F.map(([k,t,f])=>`<button type="button" data-f="${k}" aria-pressed="${oFil===k}">${t} ${L.filter(f).length}</button>`).join('')+`<button type="button" data-f="del" aria-pressed="${oFil==='del'}">Səbət ${T.length}</button>`;
+ const q=oQ.toLocaleLowerCase('az'),qd=q.replace(/\D/g,''),src=oFil==='del'?T:L.filter((F.find(f=>f[0]===oFil)||F[0])[2]);
+ const R=src.filter(o=>!q||[o.name,o.phone,o.code,o.what,o.addr,o.note,o.memo].join(' ').toLocaleLowerCase('az').includes(q)||(qd.length>3&&String(o.phone).replace(/\D/g,'').includes(qd)));
+ $('olist').innerHTML=(oFil==='del'?'<p class="help" style="margin-bottom:10px">Silinən sifarişlər burada 30 gün qalır.</p>':'')+(err||(!O?'<p class="help">Yüklənir…</p>':R.map(card).join('')||`<p class="help">${src.length?'Heç nə tapılmadı.':'Burada sifariş yoxdur.'}</p>`))}
+$('oSearch').addEventListener('input',e=>{oQ=e.target.value.trim();renderOrders()});
+$('oChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){oFil=b.dataset.f;renderOrders()}});
+$('t-home').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;say('');
+ if(g.startsWith('o:')){oFil=g.slice(2);oQ=$('oSearch').value='';showTab('orders')}
+ else if(g==='add'){showTab('prod');$('addNew').click()}
+ else if(g==='off'||g==='prod'){showTab('prod');$('pCat').value=g==='off'?'off':'';$('pCat').dispatchEvent(new Event('input',{bubbles:true}));$('pCat').dispatchEvent(new Event('change',{bubbles:true}))}
+ else showTab(g)});
+const oFail=e=>{say('Alınmadı: '+e.message,'bad');loadOrders()};
+for(const id of ['hNew','olist']){
+ $(id).addEventListener('change',async e=>{const s=e.target.closest('[data-st]');if(!s)return;s.disabled=true;try{await api('order_save',{code:s.closest('.ord').dataset.code,st:s.value});await loadOrders()}catch(x){oFail(x)}});
+ $(id).addEventListener('click',async e=>{const b=e.target.closest('[data-op]');if(!b)return;const code=b.closest('.ord').dataset.code,op=b.dataset.op;
+  if(op==='edit'){openO(O.find(o=>o.code===code));return}
+  if(op!=='back'&&!b.dataset.c){b.dataset.c=1;b.textContent=op==='purge'?'Tam silinsin?':'Əminsən?';return}
+  b.disabled=true;try{await api('order_move',{code,op});await loadOrders()}catch(x){oFail(x)}})}
+function openO(o){oEdit=o;$('odlgT').textContent=o?'Sifariş № '+o.code:'Yeni sifariş';$('oErr').hidden=true;document.querySelectorAll('[data-o]').forEach(i=>i.value=o?.[i.dataset.o]??(i.dataset.o==='src'?'wa':''));$('odlg').showModal()}
+$('oAdd').addEventListener('click',()=>openO(null));
+$('oform').addEventListener('submit',async e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();const b={code:oEdit?.code||''};document.querySelectorAll('[data-o]').forEach(i=>b[i.dataset.o]=i.dataset.o==='sum'?Number(i.value||0):i.value.trim());
+ $('oOk').disabled=true;try{await api('order_save',b);$('odlg').close();await loadOrders()}catch(x){$('oErr').textContent=x.message;$('oErr').hidden=false}$('oOk').disabled=false});
+/* = + - @ ilə başlayan mətn Excel-də düstur kimi işləməsin */
+$('oCsv').addEventListener('click',()=>{const c=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ download(`sifarisler-${ymd(new Date())}.csv`,'\ufeff'+[['№','Tarix','Ad','Telefon','Ünvan','Sifariş','Məbləğ','Ödəniş','Vəziyyət','Mənbə','Müştərinin qeydi','Qeyd'],...live().map(o=>[o.code,when(o.at),o.name,o.phone,o.addr,o.what,o.sum,o.pay==='card'?'Kart':o.pay==='cash'?'Nağd':'',OST.find(x=>x[0]===o.st)?.[1],OSR[o.src],o.note,o.memo])].map(r=>r.map(c).join(';')).join('\r\n'),'text/csv')});
+/* panel açıq qalanda yeni sifariş özü görünür; dialoq və ya yarımçıq təsdiq varsa gözləyir */
+setInterval(()=>{if(!document.hidden&&innerHeight&&csrf&&O&&!document.querySelector('dialog[open],.ord [data-c]')&&!document.activeElement?.closest?.('.ord'))loadOrders()},60000);
 
 }
 </script>

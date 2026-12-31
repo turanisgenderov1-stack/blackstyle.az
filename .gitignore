@@ -2,3 +2,5 @@ config.php
 data/backup/*.json
 img/u/**/*.jpg
 img/u/*.jpg
+data/private/*
+!data/private/.htaccess

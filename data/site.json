@@ -506,6 +506,7 @@
    "seeProd": "Məhsullara bax",
    "customOrder": "Özəl sifariş et",
    "opened": "WhatsApp açılır",
+   "privNote": "Yazdığın məlumat yalnız sifarişin üçün saxlanılır.",
    "feat": [
     [
      "Əl işi",
@@ -625,6 +626,7 @@
    "seeProd": "Смотреть изделия",
    "customOrder": "Заказать",
    "opened": "Открываем WhatsApp",
+   "privNote": "Данные сохраняются только для вашего заказа.",
    "feat": [
     [
      "Ручная работа",
