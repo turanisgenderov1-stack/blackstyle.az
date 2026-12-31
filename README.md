@@ -1,22 +1,12 @@
-# Black Style sayt
+# Black Style sayt · https://blackstyle.az
 
-- `index.html` – sayt (AZ/RU, səbət, WhatsApp sifarişi)
-- `admin.html` – admin panel (məhsul, şəkil, qiymət)
-- `data/products.json` – məhsullar (admin panel bunu dəyişir)
-- `img/` – şəkillər
+GitHub Pages, `main` budağı. `main`-ə düşən dəyişiklik 1-2 dəqiqəyə saytdadır. Server və PHP yoxdur, sifarişlər WhatsApp-a gedir.
 
-## PHP versiyası (blackstyle.az serveri)
-- `index.php` saytın bütün yazılarını `data/site.json`-dan, məhsulları `data/products.json`-dan oxuyur.
-- `admin.php` + `api.php`: parol ilə admin panel (məhsullar, toplu yükləmə, bütün bölmələrin mətnləri AZ+RU, daşlar, bürclər, əlaqə/SEO, şəkil kitabxanası, yedəklər). GitHub tokeni lazım deyil.
-- `config.php` repoda yoxdur: `config.sample.php`-ni kopyala və parol hash-ini yaz.
-- `index.html` + `admin.html` köhnə GitHub Pages versiyasıdır.
-- Admin saytın içindədir: `/#admin` (iframe-də `admin.php`). Menyudakı "Admin" linki yalnız giriş etmiş brauzerdə görünür.
-- Sifarişlər: `api.php?a=order` (girişsiz, limitli) → `data/private/orders.php` (brauzerdən açılmır, repoya düşmür).
+- `data/products.json` – məhsullar, `data/site.json` – bütün mətnlər (AZ+RU), daşlar, bürclər, əlaqə, SEO
+- `src/index.tpl.html` – səhifənin şablonu; `assets/src/` – CSS və JS mənbəyi
+- `index.html` və `assets/app.min.*` yığılır, əl ilə dəyişmə: `node tools/build.js --min` (yalnız mətn dəyişibsə `node tools/build.js`)
+- `admin.html` – admin panel, saytda `/#admin`. Giriş yalnız bu repoya "Contents: Read and write" icazəsi olan GitHub açarı ilədir, açar brauzerdə qalır. Hər "Sayta göndər" bir commit-dir.
+- `tesbehmen/` – köhnə ünvandan Tesbehmen saytına yönləndirmə
+- Repo açıqdır: parol, açar və müştəri məlumatı bura yazılmır.
 
-## Repodan yenilənmə (`update.php`)
-- `main`-ə merge olunan kod serverə `POST https://blackstyle.az/update.php` ilə (və ya admin → İcmal → "Saytı yenilə") düşür. `GET` son qurulan versiyanı göstərir.
-- Serverdəki `data/*.json`, `data/private/`, `img/u/`, `config.php` və `tesbehmen/` dəyişmir. Repodakı `data/*.json` yalnız ilk quraşdırma üçündür.
-- Məhsul və ya mətn dəyişmək üçün `deploy/patches/NNNN-ad.json` əlavə et, hər fayl bir dəfə tətbiq olunur və əvvəlki vəziyyət "Yedəklər"ə düşür:
-  `{"products":{"set":{"id":{"p":55}},"add":[{...}],"remove":["id"]},"site":{"contact.wa":"994..."}}`
-- Geri qaytarmaq: PR-ı revert et və yenidən yenilə. Əvvəlki kod həm də `data/private/code-*.zip`-dədir.
-- Repo açıqdır: parol, token və müştəri məlumatı bura yazılmır. `main`-ə düşən kod serverdə işləyir.
+Köhnə PHP versiyası git tarixçəsindədir (355ea65).

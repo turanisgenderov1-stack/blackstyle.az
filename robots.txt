@@ -1,9 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.php
-Disallow: /api.php
-Disallow: /update.php
-Disallow: /tesbehmen/admin.php
-Disallow: /tesbehmen/api.php
+Disallow: /admin.html
 
 Sitemap: https://blackstyle.az/sitemap.xml
