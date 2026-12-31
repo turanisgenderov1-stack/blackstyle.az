@@ -3,7 +3,8 @@
         "wa": "994553944114",
         "phone": "055 394 41 14",
         "instagram": "blackstyle_az",
-        "priceRange": "50-400 AZN"
+        "priceRange": "50-400 AZN",
+        "ga": ""
     },
     "palette": [
         "peleng",
@@ -440,7 +441,7 @@
             "seoH1": "Black Style: təbii daşdan əl işi qolbaq, təsbeh və kulonlar.",
             "seoT": "Black Style · Təbii daş qolbaq və təsbeh, Bakı",
             "seoD": "Təbii daşdan əl işi qolbaqlar (50 AZN), təsbehlər və kulonlar, 925 gümüş. Qravirovka, özəl sifariş, Bakı metrosuna 2 günə pulsuz çatdırılma. WhatsApp ilə sifariş.",
-            "heroSub": "Təbii daş. Əl işi. Sənin tərzin.",
+            "heroSub": "Kişilər üçün təbii daşdan əl işi qolbaq, təsbeh və kulonlar.",
             "explore": "Kolleksiyaya bax",
             "handmade": "Əl ilə yığılır. Tək nüsxə.",
             "part": "Kolleksiya",
@@ -542,7 +543,33 @@
             "ogT": "Black Style · Xarizma. Cəsarət. Güc. Tərz.",
             "ogD": "Təbii daş. Əl işi. Sənin tərzin. Qolbaq 50 AZN-dən, WhatsApp ilə sifariş.",
             "copy": "© 2026",
-            "privNote": "Yazdığın məlumat yalnız sifarişin üçün saxlanılır."
+            "privNote": "Yazdığın məlumat yalnız sifarişin üçün saxlanılır.",
+            "heroCustom": "Özəl sifariş et",
+            "trust": [
+                "Metroya pulsuz çatdırılma",
+                "2 gün ərzində",
+                "Hədiyyə qutusunda"
+            ],
+            "stone": "Daş",
+            "details": "Təsvir",
+            "askWa": "WhatsApp-da soruş",
+            "msgAsk": "Salam! Bu məhsul haqqında soruşmaq istəyirəm:",
+            "size": "Bilək ölçüsü, sm",
+            "sizePh": "Məs: 18. Bilmirsənsə, boş saxla",
+            "sizeHow": "Lenti və ya ipi biləyinə sıx olmadan dola və uzunluğunu xətkeşlə ölç.",
+            "msgSize": "Bilək ölçüsü",
+            "stoneAny": "Hələ bilmirəm, məsləhət verin",
+            "engPh": "Məs: ad, tarix. İstəmirsənsə, boş saxla",
+            "priceNote": "Qiyməti və hazırlanma müddətini WhatsApp-da səninlə təsdiqləyirik.",
+            "delRow": "Çatdırılma (metro)",
+            "free": "Pulsuz",
+            "delOther": "Başqa ünvan üçün şərtləri WhatsApp-da dəqiqləşdiririk.",
+            "retH": "Dəyişdirmə və qaytarma",
+            "retTx": "",
+            "doneH": "Sifarişin hazırdır",
+            "doneTx": "WhatsApp açıldı. Sifarişi göndərmək üçün orada “Göndər” düyməsinə bas, sonra sənə cavab yazıb təsdiqləyəcəyik.",
+            "doneAgain": "WhatsApp-ı yenidən aç",
+            "doneClear": "Göndərdim, səbəti təmizlə"
         },
         "ru": {
             "nShop": "Магазин",
@@ -560,7 +587,7 @@
             "seoH1": "Black Style: браслеты, чётки и кулоны ручной работы из натурального камня.",
             "seoT": "Black Style · Браслеты и чётки из камня, Баку",
             "seoD": "Браслеты ручной работы из натурального камня (от 50 AZN), чётки и кулоны, серебро 925. Гравировка, заказ, бесплатная доставка к метро Баку за 2 дня. Заказ в WhatsApp.",
-            "heroSub": "Натуральный камень. Ручная работа. Твой стиль.",
+            "heroSub": "Мужские браслеты, чётки и кулоны ручной работы из натурального камня.",
             "explore": "Смотреть коллекцию",
             "handmade": "Собрано вручную. В одном экземпляре.",
             "part": "Коллекция",
@@ -662,7 +689,33 @@
             "ogT": "Black Style · Харизма. Смелость. Сила. Стиль.",
             "ogD": "Натуральный камень. Ручная работа. Твой стиль. Браслеты от 50 AZN, заказ через WhatsApp.",
             "copy": "© 2026",
-            "privNote": "Данные сохраняются только для вашего заказа."
+            "privNote": "Данные сохраняются только для вашего заказа.",
+            "heroCustom": "Сделать на заказ",
+            "trust": [
+                "Бесплатная доставка к метро",
+                "В течение 2 дней",
+                "В подарочной коробке"
+            ],
+            "stone": "Камень",
+            "details": "Описание",
+            "askWa": "Спросить в WhatsApp",
+            "msgAsk": "Здравствуйте! Хочу спросить об этом изделии:",
+            "size": "Обхват запястья, см",
+            "sizePh": "Напр.: 18. Если не знаете, оставьте пустым",
+            "sizeHow": "Оберните запястье лентой или нитью, не затягивая, и измерьте длину линейкой.",
+            "msgSize": "Обхват запястья",
+            "stoneAny": "Пока не знаю, посоветуйте",
+            "engPh": "Напр.: имя, дата. Если не нужна, оставьте пустым",
+            "priceNote": "Цену и срок изготовления подтверждаем с вами в WhatsApp.",
+            "delRow": "Доставка (метро)",
+            "free": "Бесплатно",
+            "delOther": "Условия для других адресов уточняем в WhatsApp.",
+            "retH": "Обмен и возврат",
+            "retTx": "",
+            "doneH": "Заказ готов",
+            "doneTx": "WhatsApp открыт. Чтобы отправить заказ, нажмите там «Отправить». Мы ответим и подтвердим его.",
+            "doneAgain": "Открыть WhatsApp ещё раз",
+            "doneClear": "Отправил(а), очистить корзину"
         }
     }
 }

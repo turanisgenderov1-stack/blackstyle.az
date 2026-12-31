@@ -213,6 +213,7 @@ img[src=""],img:not([src]){opacity:0}
     <div><label for="cPh">Saytda görünən telefon</label><input id="cPh" data-path="contact.phone" placeholder="055 394 41 14"></div>
     <div><label for="cIg">Instagram adı (@ olmadan)</label><input id="cIg" data-path="contact.instagram" placeholder="blackstyle.az"></div>
     <div><label for="cPr">Qiymət aralığı (Google üçün)</label><input id="cPr" data-path="contact.priceRange" placeholder="50-200 AZN"></div>
+    <div><label for="cGa">Google Analytics ID (boşdursa, ölçmə yoxdur)</label><input id="cGa" data-path="contact.ga" placeholder="G-XXXXXXXXXX"></div>
    </div>
    <p class="help" style="margin-top:10px">Sifarişlər bu WhatsApp nömrəsinə gedir. Səhv yazılsa, sayt göndərməyə icazə verməyəcək.</p>
   </div>
@@ -302,13 +303,13 @@ const CAT_AZ={qolbaq:'qolbaq',tesbeh:'təsbeh',kulon:'kulon'};
 const SEO=[['seoT','Səhifə başlığı (Google-da görünən)',60],['seoD','Təsvir (Google-da başlığın altında)',160],['seoH1','Gizli əsas başlıq (H1, Google üçün)',90],['ogT','Paylaşım başlığı (WhatsApp, Facebook)',70],['ogD','Paylaşım təsviri',160]];
 const GROUPS=[
  ['Menyu və yuxarı zolaq',[['nShop','Menyu: Mağaza'],['nStones','Menyu: Daşlar'],['nZod','Menyu: Bürc daşı'],['nCustom','Menyu: Özəl sifariş'],['nCont','Menyu: Əlaqə'],['bag','Səbət düyməsi'],['city','Şəhər'],['est','Hero üstündəki il yazısı']]],
- ['Hero (giriş ekranı)',[['h1','Böyük başlıq (sətir-sətir)'],['heroSub','Alt yazı'],['explore','Düymə'],['handmade','Barkod altındakı yazı'],['part','Sağda: "Kolleksiya" sözü'],['side','Sağdakı siyahı']]],
+ ['Hero (giriş ekranı)',[['h1','Böyük başlıq (sətir-sətir)'],['heroSub','Alt yazı'],['explore','Düymə'],['heroCustom','İkinci düymə'],['trust','Etibar sətri (3 qısa yazı)'],['handmade','Barkod altındakı yazı'],['part','Sağda: "Kolleksiya" sözü'],['side','Sağdakı siyahı']]],
  ['Haqqımızda və 3 blok',[['about','Haqqımızda başlığı'],['aboutTx','Haqqımızda mətni'],['mission','Haqqımızda linki'],['colls','Kolleksiyalar başlığı'],['viewAll','Kolleksiyalar linki'],['world','3-cü blok başlığı'],['worldTx','3-cü blok mətni'],['findStone','3-cü blok linki']]],
  ['Kataloq və məhsul pəncərəsi',[['drops','Bölmə başlığı'],['all','Filtr: Hamısı'],['qolbaq','Kateqoriya: qolbaqlar'],['tesbeh','Kateqoriya: təsbehlər'],['kulon','Kateqoriya: kulonlar'],['custom','Kolleksiya siyahısında "özəl sifariş"'],['addCart','"Səbətə at" düyməsi'],['added','Səbətə əlavə bildirişi'],['meanings','Məhsul pəncərəsi: mənalar başlığı'],['natural','Məhsul pəncərəsi: "Təbii daş"'],['zodiac','Məhsul pəncərəsi: "Bürc"']]],
  ['Daşlar bölməsi (başlıqlar)',[['stonesH','Başlıq'],['stonesBig','Böyük yazı'],['stNote','Alt qeyd']]],
  ['Bürc bölməsi (başlıqlar)',[['zH','Başlıq'],['zBig','Böyük yazı'],['zPick','"Bürcünü seç"'],['yourStone','"Sənin daşın"'],['noStone','Daşı olmayan bürc üçün mətn'],['seeProd','"Məhsullara bax" linki'],['customOrder','"Özəl sifariş et" linki']]],
  ['Özəl sifariş və qravirovka',[['cH','Başlıq'],['cBig','Böyük yazı'],['whyH','"Niyə Black Style" başlığı'],['feat','Üstünlüklər (başlıq + mətn)'],['engH','Qravirovka başlığı'],['engTx','Qravirovka mətni'],['formH','Forma başlığı'],['engLabel','Qravirovka sahəsinin adı'],['ideaLabel','Dizayn sahəsinin adı'],['ideaPh','Dizayn sahəsində nümunə'],['sendWa','Göndər düyməsi']]],
- ['Necə işləyir, rənglər, çatdırılma',[['howH','"Necə işləyir" başlığı'],['steps','Addımlar'],['palH','"Daşların rəngi" başlığı'],['palTx','Rənglər mətni'],['delH','Çatdırılma başlığı'],['delDays','Çatdırılma müddəti (rəqəm)'],['days','"gün" sözü'],['delTx','Çatdırılma mətni']]],
+ ['Necə işləyir, rənglər, çatdırılma',[['howH','"Necə işləyir" başlığı'],['steps','Addımlar'],['palH','"Daşların rəngi" başlığı'],['palTx','Rənglər mətni'],['delH','Çatdırılma başlığı'],['delDays','Çatdırılma müddəti (rəqəm)'],['days','"gün" sözü'],['delTx','Çatdırılma mətni'],['delOther','Metrodan kənar ünvanlar'],['retH','Qaytarma başlığı'],['retTx','Qaytarma şərtləri (boşdursa, saytda görünmür)']]],
  ['Səbət və sifariş forması',[['total','Cəmi'],['name','Ad sahəsi'],['phone','Telefon sahəsi'],['addr','Ünvan sahəsi'],['note','Qeyd sahəsi'],['payT','Ödəniş başlığı'],['payCash','Nağd ödəniş'],['payCard','Kartla ödəniş'],['order','Sifariş düyməsi'],['empty','Boş səbət'],['opened','"WhatsApp açılır" bildirişi']]],
  ['WhatsApp mesaj şablonları',[['msgHi','Səbət sifarişinin ilk sətri'],['msgCustom','Özəl sifarişin ilk sətri'],['msgEng','"Qravirovka" sözü'],['msgIdea','"Dizayn" sözü'],['msgPay','"Ödəniş" sözü'],['msgCash','Nağd'],['msgCard','Onlayn kart']]],
  ['Footer (aşağı hissə)',[['slogan','Şüar'],['copy','Müəllif hüququ sətri']]]

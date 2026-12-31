@@ -22,12 +22,13 @@
 <meta property="og:url" content="https://blackstyle.az/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/logo-hero.webp">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <meta name="claude:search" content="Black Style online store for natural stone bracelets, tasbih prayer beads and pendants. Monochrome editorial black design with thin line grid, catalog, zodiac stone finder, cart and WhatsApp ordering, Azerbaijani and Russian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.min.css?v=244275b3">
+<link rel="stylesheet" href="assets/app.min.css?v=d36b42e5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://blackstyle.az/#store", "name": "Black Style", "url": "https://blackstyle.az/", "logo": "https://blackstyle.az/img/logo.jpg", "image": "https://blackstyle.az/img/og.jpg", "description": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Bakı.", "slogan": "Xarizma. Cəsarət. Güc. Tərz.", "telephone": "+{{wa}}", "priceRange": {{priceJson}}, "currenciesAccepted": "AZN", "paymentAccepted": "Cash, Credit Card", "address": {"@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ"}, "areaServed": {"@type": "City", "name": "Bakı"}, "sameAs": ["https://instagram.com/{{ig}}"], "contactPoint": {"@type": "ContactPoint", "telephone": "+{{wa}}", "contactType": "sales", "availableLanguage": ["az", "ru"]}}</script>
+<script>try{if(sessionStorage.getItem("bs-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("bs-seen","1")}catch(e){}</script>
 </head>
 <body>
 <!-- Bootstrap Icons v1.13.2, MIT License, https://icons.getbootstrap.com -->
@@ -65,14 +66,15 @@
 
 <section class="hero" id="top">
  <div class="txt">
-  <p class="cap mid fade" style="animation-delay:2.9s">Black Style · <span data-t="city">{{t.city}}</span> · <span data-t="est">{{t.est}}</span></p>
+  <p class="cap mid fade" style="--i:0s">Black Style · <span data-t="city">{{t.city}}</span> · <span data-t="est">{{t.est}}</span></p>
   <h1 id="h1">{{t.seoH1}}</h1>
-  <p class="sub fade" style="animation-delay:3.6s" data-t="heroSub">{{t.heroSub}}</p>
-  <div class="fade" style="animation-delay:3.8s;margin-top:38px"><a class="pill cap" href="#katalog"><span data-t="explore">{{t.explore}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></a></div>
-  <div class="fade" style="animation-delay:4s"><div class="barcode" id="barcode" aria-hidden="true"></div><p class="cap mid" style="font-size:11.5px" data-t="handmade">{{t.handmade}}</p></div>
+  <p class="sub fade" style="--i:.3s" data-t="heroSub">{{t.heroSub}}</p>
+  <div class="fade cta" style="--i:.4s"><a class="pill main cap" href="#katalog"><span data-t="explore">{{t.explore}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></a><a class="pill cap" href="#ozel"><span data-t="heroCustom">{{t.heroCustom}}</span></a></div>
+  <ul class="trust fade" id="trust" style="--i:.5s"></ul>
+  <div class="fade bcw" style="--i:.6s"><div class="barcode" id="barcode" aria-hidden="true"></div><p class="cap mid" style="font-size:11.5px" data-t="handmade">{{t.handmade}}</p></div>
  </div>
  <div class="visual" id="visual">
-  <img class="logo" src="img/logo-hero.webp" alt="Black Style loqosu" width="900" height="900" fetchpriority="high">
+  <img class="logo" src="img/hero.webp" alt="Pələng gözü qolbaq və Black Style loqosu" width="900" height="1140" fetchpriority="high">
  </div>
  <div class="side cap mid">
   <span><span data-t="part">{{t.part}}</span> <b id="partN" style="font-weight:500;color:var(--ink)">01/13</b></span>
@@ -124,9 +126,12 @@
   <div><p class="cap mid" style="margin-bottom:8px" ><svg class="bi" aria-hidden="true"><use href="#i-gem"/></svg><span data-t="whyH">{{t.whyH}}</span></p><ul class="feat" id="feat"></ul></div>
   <div><p class="cap mid" style="margin-bottom:14px" ><svg class="bi" aria-hidden="true"><use href="#i-pen"/></svg><span data-t="engH">{{t.engH}}</span></p><div class="plate"><b id="engrOut">BLACK STYLE</b></div><p class="mid" style="font-size:14.5px" data-t="engTx">{{t.engTx}}</p></div>
   <form id="customForm"><p class="cap mid" ><svg class="bi" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-t="formH">{{t.formH}}</span></p>
-   <label for="engr" data-t="engLabel">{{t.engLabel}}</label><input id="engr" maxlength="18" value="BLACK STYLE">
+   <label for="cStone" data-t="stone">{{t.stone}}</label><select id="cStone"></select>
+   <label for="cSize" data-t="size">{{t.size}}</label><input id="cSize" inputmode="decimal" maxlength="5" autocomplete="off" data-tp="sizePh" placeholder="{{t.sizePh}}"><p class="hint" data-t="sizeHow">{{t.sizeHow}}</p>
+   <label for="engr" data-t="engLabel">{{t.engLabel}}</label><input id="engr" maxlength="18" data-tp="engPh" placeholder="{{t.engPh}}">
    <label for="cIdea" data-t="ideaLabel">{{t.ideaLabel}}</label><textarea id="cIdea" rows="2" data-tp="ideaPh" placeholder="{{t.ideaPh}}"></textarea>
-   <button class="pill cap wide" data-t2="sendWa"><span data-t="sendWa">{{t.sendWa}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
+   <p class="hint" data-t="priceNote">{{t.priceNote}}</p>
+   <button class="pill main cap wide" data-t2="sendWa"><span data-t="sendWa">{{t.sendWa}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
    <p class="priv" data-t="privNote">{{t.privNote}}</p>
   </form>
  </div>
@@ -135,7 +140,7 @@
 <div class="band" id="catdirilma">
  <div class="rv"><div class="ttl cap"><span class="tl"><svg class="bi" aria-hidden="true"><use href="#i-list-check"/></svg><span data-t="howH">{{t.howH}}</span></span></div><ol class="steps" id="steps"></ol></div>
  <div class="rv" style="transition-delay:.12s"><div class="ttl cap"><span class="tl"><svg class="bi" aria-hidden="true"><use href="#i-palette2"/></svg><span data-t="palH">{{t.palH}}</span></span></div><div class="sw" id="sw"></div><p class="mid" style="margin-top:18px;font-size:13px" data-t="palTx">{{t.palTx}}</p></div>
- <div class="rv" style="transition-delay:.24s"><div class="ttl cap"><span class="tl"><svg class="bi" aria-hidden="true"><use href="#i-truck"/></svg><span data-t="delH">{{t.delH}}</span></span></div><p class="big" style="font-size:clamp(26px,3vw,38px);margin:0 0 8px"><span data-t="delDays">{{t.delDays}}</span> <span data-t="days">{{t.days}}</span></p><p class="mid" style="font-size:14.5px" data-t="delTx">{{t.delTx}}</p></div>
+ <div class="rv" style="transition-delay:.24s"><div class="ttl cap"><span class="tl"><svg class="bi" aria-hidden="true"><use href="#i-truck"/></svg><span data-t="delH">{{t.delH}}</span></span></div><p class="big" style="font-size:clamp(26px,3vw,38px);margin:0 0 8px"><span data-t="delDays">{{t.delDays}}</span> <span data-t="days">{{t.days}}</span></p><p class="mid" style="font-size:14.5px" data-t="delTx">{{t.delTx}}</p><p class="mid" style="font-size:14.5px;margin-top:8px" data-t="delOther">{{t.delOther}}</p><p class="cap mid" style="margin-top:20px" data-t="payT">{{t.payT}}</p><ul class="plist"><li data-t="payCash">{{t.payCash}}</li><li data-t="payCard">{{t.payCard}}</li></ul><div id="ret" hidden><p class="cap mid" style="margin-top:20px" data-t="retH">{{t.retH}}</p><p class="mid" style="font-size:14.5px" data-t="retTx">{{t.retTx}}</p></div></div>
 </div>
 
 <footer id="elaqe"><div class="wrap foot">
@@ -153,8 +158,10 @@
 <aside class="drawer" id="drawer" aria-label="Səbət">
  <div class="dh"><span class="cap tl"><svg class="bi" aria-hidden="true"><use href="#i-bag"/></svg><span data-t="bag">{{t.bag}}</span></span><button class="x" data-close aria-label="Bağla"><svg class="bi" aria-hidden="true"><use href="#i-x-lg"/></svg></button></div>
  <div class="dbody">
+  <div id="done" class="done" hidden tabindex="-1"></div>
   <div id="items"></div>
   <form id="orderForm" hidden>
+   <div class="srow"><span data-t="delRow">{{t.delRow}}</span><span data-t="free">{{t.free}}</span></div><p class="hint" data-t="delOther">{{t.delOther}}</p>
    <div class="total"><span class="cap" data-t="total">{{t.total}}</span><span id="sum">0 ₼</span></div>
    <label for="oName" data-t="name">{{t.name}}</label><input id="oName" required autocomplete="name">
    <label for="oPhone" data-t="phone">{{t.phone}}</label><input id="oPhone" required type="tel" autocomplete="tel" placeholder="050 000 00 00">
@@ -165,7 +172,7 @@
     <label><input type="radio" name="pay" id="payCash" value="cash" checked><svg class="bi" aria-hidden="true"><use href="#i-cash-coin"/></svg><span data-t="payCash">{{t.payCash}}</span></label>
     <label><input type="radio" name="pay" id="payCard" value="card"><svg class="bi" aria-hidden="true"><use href="#i-credit-card"/></svg><span data-t="payCard">{{t.payCard}}</span></label>
    </div>
-   <button class="pill cap wide"><span data-t="order">{{t.order}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
+   <button class="pill main cap wide"><span data-t="order">{{t.order}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
    <p class="priv" data-t="privNote">{{t.privNote}}</p>
   </form>
  </div>
@@ -175,7 +182,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.SITE={{siteJson}};</script>
-<script src="assets/app.min.js?v=a12be351"></script>
+<script src="assets/app.min.js?v=c056d439"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#oName,#oPhone,#oAddr,#oNote,#engr,#cIdea,#payCash,#payCard').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

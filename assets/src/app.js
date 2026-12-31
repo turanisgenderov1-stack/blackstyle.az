@@ -54,11 +54,20 @@ if('IntersectionObserver' in window){const hl=$('#visual .logo');new Intersectio
  const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;draw(dt);if(run)raf=requestAnimationFrame(loop)};
  const start=()=>{if(run||still)return;run=true;last=performance.now();raf=requestAnimationFrame(loop)},stop=()=>{run=false;cancelAnimationFrame(raf)};
  init();if(still){for(let i=0;i<60;i++)draw(.1)}else draw(0);
- setTimeout(()=>cv.classList.add('on'),still?0:2600);
+ setTimeout(()=>cv.classList.add('on'),still?0:900);
  start();
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=innerWidth,h=innerHeight;if(w!==W||Math.abs(h-H)>80)init()},200)});
 })();
+
+/* Google Analytics 4: yalnız admin-də "Google Analytics ID" yazılanda yüklənir, admin brauzeri sayılmır */
+const GA=String(SITE.contact.ga||'').trim();
+let gaOn=/^G-[A-Z0-9]{4,}$/.test(GA)&&location.hash!=='#admin';try{if(localStorage.getItem('bs-admin'))gaOn=false}catch(e){}
+const track=(n,o)=>{if(gaOn)gtag('event',n,o)};
+const gi=(p,q=1)=>({item_id:p.id,item_name:p.az,item_category:p.cat,price:p.p,quantity:q});
+function gtag(){dataLayer.push(arguments)}
+if(gaOn){window.dataLayer=window.dataLayer||[];gtag('js',new Date());gtag('config',GA);addEventListener('load',()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(s)})}
+document.addEventListener('click',e=>{const a=e.target.closest('.wa,.links a[href*="wa.me"],[data-wa]');if(a)track('whatsapp_click',{place:a.dataset.wa||(a.classList.contains('wa')?'float':'footer')})});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
@@ -115,19 +124,28 @@ function renderMisc(){
  $('#feat').innerHTML=t('feat').map((f,i)=>`<li><i>${ic(['hand-index-thumb','palette','pen','gift'][i])}</i><div><b>${f[0]}</b><span>${f[1]}</span></div></li>`).join('');
  $('#steps').innerHTML=t('steps').map((s,i)=>`<li>${ic(['hand-index-thumb','whatsapp','tools','truck'][i])}<span>${s}</span></li>`).join('');
  $('#sideList').innerHTML=t('side').join('<br>');
- $('#h1').innerHTML=`<span class="sr">${t('seoH1')} </span>`+t('h1').map((w,i)=>`<span class="ln"><span style="animation-delay:${firstRun?2.9+i*.15:i*.1}s">${w}</span></span>`).join('');
+ $('#trust').innerHTML=t('trust').map(x=>`<li>${ic('check2')}${esc(x)}</li>`).join('');
+ $('#ret').hidden=!t('retTx');
+ const cs=$('#cStone'),sv=cs.value;cs.innerHTML=[['',t('stoneAny')],...Object.keys(ST).map(k=>[k,ST[k][L][0]])].map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');cs.value=sv;
+ $('#h1').innerHTML=`<span class="sr">${t('seoH1')} </span>`+t('h1').map((w,i)=>`<span class="ln"><span style="${firstRun?`--i:${i*.1}s`:`animation-delay:${i*.1}s`}">${w}</span></span>`).join('');
 }
 
 /* modal */
 const modal=$('#modal'),veil=$('#veil');
-function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const s=p.st&&ST[p.st]?ST[p.st][L]:null,ms=s?s[2]:((p.m&&p.m[L])||[]).filter(Boolean);
- $('#mbox').innerHTML=`<button class="mzoom" data-zoom="${esc(p.full||p.img)}" aria-label="${L==='az'?'Şəkli tam aç':'Открыть фото'}"><img src="${esc(p.full||p.img)}" alt="${esc(p[L])}"><span class="zi">${ic('arrows-fullscreen')}</span></button><div class="mtext"><p class="cap mid">${t(p.cat)}</p><h3>${esc(p[L])}</h3><p class="sub">${s?s[0]+' · '+s[1]:esc(L==='az'?p.daz:p.dru)}</p>
+const sized=p=>p.cat==='qolbaq'||/biləklik/i.test(p.az);
+const num=v=>String(v||'').replace(',','.').replace(/[^\d.]/g,'').slice(0,5);
+const pUrl=id=>'https://blackstyle.az/#mehsul-'+id;
+function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const dsc=L==='az'?p.daz:p.dru;history.replaceState(null,'','#mehsul-'+id);track('view_item',{currency:'AZN',value:p.p,items:[gi(p)]});const s=p.st&&ST[p.st]?ST[p.st][L]:null,ms=s?s[2]:((p.m&&p.m[L])||[]).filter(Boolean);
+ $('#mbox').innerHTML=`<button class="mzoom" data-zoom="${esc(p.full||p.img)}" aria-label="${L==='az'?'Şəkli tam aç':'Открыть фото'}"><img src="${esc(p.full||p.img)}" alt="${esc(p[L])}"><span class="zi">${ic('arrows-fullscreen')}</span></button><div class="mtext"><p class="cap mid">${t(p.cat)}</p><h3>${esc(p[L])}</h3>${dsc?`<p class="sub">${esc(dsc)}</p>`:''}
+ <dl class="spec">${s?`<div><dt>${t('stone')}</dt><dd>${esc(s[0])} · ${esc(s[1])}</dd></div>`:''}<div><dt>${t('delH')}</dt><dd>${esc(t('delDays'))} ${esc(t('days'))}. ${esc(t('delTx'))}</dd></div>${t('retTx')?`<div><dt>${t('retH')}</dt><dd>${esc(t('retTx'))}</dd></div>`:''}</dl>
+ ${sized(p)?`<label for="mSize">${t('size')}</label><input id="mSize" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="${esc(t('sizePh'))}"><p class="hint">${t('sizeHow')}</p>`:''}
+ <a class="ask cap" href="${waUrl(`${t('msgAsk')}\n${p[L]}, ${p.p} AZN\n${pUrl(p.id)}`)}" target="_blank" rel="noopener" data-wa="product">${ic('whatsapp')}<span>${t('askWa')}</span></a>
  ${ms.length?`<p class="cap mid" style="margin-top:22px">${t('meanings')}</p><ul>${ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
  ${s?`<p class="cap mid" style="font-size:10px">${t('natural')} · ${t('zodiac')}: ${s[3]}</p>`:''}
- <div class="total"><span>${esc(p.p)} AZN</span></div><button class="pill cap wide" data-add="${esc(p.id)}"><span>${t('addCart')}</span><i>${ic('bag-plus')}</i></button></div><button class="x" data-close aria-label="${L==='az'?'Bağla':'Закрыть'}">${ic('x-lg')}</button>`;
- modal.classList.add('on');veil.classList.add('on');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-$('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);closeAll()}});
-function closeAll(){modal.classList.remove('on');$('#drawer').classList.remove('on');veil.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
+ <div class="buy"><b>${esc(p.p)} AZN</b><button class="pill main cap" data-add="${esc(p.id)}"><span>${t('addCart')}</span><i>${ic('bag-plus')}</i></button></div></div><button class="x" data-close aria-label="${L==='az'?'Bağla':'Закрыть'}">${ic('x-lg')}</button>`;
+ modal.classList.add('on');veil.classList.add('on');$('#mbox').scrollTop=0;modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+$('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add,num($('#mSize')?.value));closeAll()}});
+function closeAll(){if(location.hash.startsWith('#mehsul-'))history.replaceState(null,'',location.pathname+location.search);modal.classList.remove('on');$('#drawer').classList.remove('on');veil.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===veil||e.target===modal)closeAll()});
 /* lightbox */
 const lb=$('#lb'),lbs=$('#lbs'),lbimg=$('#lbimg');let lbFrom=null;
@@ -142,23 +160,31 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!lb.hidden){closeLB();ret
 /* cart */
 const save=()=>{try{localStorage.setItem('bs-cart',JSON.stringify(cart))}catch(e){}};
 function toast(m){const el=$('#toast');el.innerHTML=ic('check2')+'<span>'+esc(m)+'</span>';el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)}
-function add(id){const it=cart.find(c=>c.id===id);it?it.q++:cart.push({id,q:1});save();renderCart();const b=$('#cnt');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast(t('added'))}
+function add(id,s=''){const p=P.find(x=>x.id===id),it=cart.find(c=>c.id===id&&(c.s||'')===s);it?it.q++:cart.push({id,q:1,s});save();$('#done').hidden=true;track('add_to_cart',{currency:'AZN',value:p.p,items:[gi(p)]});renderCart();const b=$('#cnt');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast(t('added'))}
 function renderCart(){if(!P.length)return;cart=cart.filter(c=>P.some(p=>p.id===c.id)&&c.q>0);
  const n=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+c.q*P.find(p=>p.id===c.id).p,0);$('#cnt').textContent=n;
- $('#items').innerHTML=n?cart.map(c=>{const p=P.find(q=>q.id===c.id);return `<div class="item"><img src="${esc(p.img)}" alt=""><div><h4>${esc(p[L])}</h4><small class="mid">${esc(p.p)} AZN</small></div><div class="qty"><button data-q="${esc(p.id)}" data-d="-1" aria-label="${L==='az'?'Azalt':'Меньше'}">${ic('dash')}</button><span>${c.q}</span><button data-q="${esc(p.id)}" data-d="1" aria-label="${L==='az'?'Artır':'Больше'}">${ic('plus-lg')}</button></div></div>`}).join(''):`<p class="empty cap">${ic('bag','big')}<br>${t('empty')}</p>`;
+ $('#items').innerHTML=n?cart.map((c,i)=>{const p=P.find(q=>q.id===c.id);return `<div class="item"><img src="${esc(p.img)}" alt=""><div><h4>${esc(p[L])}</h4><small class="mid">${esc(p.p)} AZN</small></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="${L==='az'?'Azalt':'Меньше'}">${ic('dash')}</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="${L==='az'?'Artır':'Больше'}">${ic('plus-lg')}</button></div>${sized(p)?`<label>${t('size')}<input class="sz" data-sz="${i}" inputmode="decimal" maxlength="5" autocomplete="off" value="${esc(c.s||'')}" placeholder="${esc(t('sizePh'))}"></label>`:''}</div>`}).join(''):`<p class="empty cap">${ic('bag','big')}<br>${t('empty')}</p>`;
  $('#sum').textContent=sum+' AZN';$('#orderForm').hidden=!n}
-$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart.find(x=>x.id===b.dataset.q);c.q+=+b.dataset.d;save();renderCart()});
-$('#openCart').addEventListener('click',()=>{renderCart();$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
-function wa(text){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(t('opened'))}
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q],d=+b.dataset.d;c.q+=d;if(d<0){const p=P.find(x=>x.id===c.id);track('remove_from_cart',{currency:'AZN',value:p.p,items:[gi(p)]})}save();renderCart()});
+$('#items').addEventListener('input',e=>{const f=e.target.closest('[data-sz]');if(f){cart[+f.dataset.sz].s=num(f.value);save()}});
+$('#openCart').addEventListener('click',()=>{$('#done').hidden=true;renderCart();if(cart.length)track('view_cart',{currency:'AZN',value:total(),items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q))});$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
+const waUrl=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
+const total=()=>cart.reduce((a,c)=>a+c.q*P.find(p=>p.id===c.id).p,0);
+function wa(text){const a=document.createElement('a');a.href=waUrl(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(t('opened'))}
 /* sifariş yalnız WhatsApp mesajı kimi gedir; nömrə mesajları ayırmaq üçündür */
 const newCode=()=>'№ '+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 $('#orderForm').addEventListener('submit',e=>{e.preventDefault();
  const no=newCode();
- const lines=cart.map(c=>{const p=P.find(q=>q.id===c.id);return `• ${p[L]} × ${c.q} = ${p.p*c.q} AZN`});
- wa([t('msgHi'),no,...lines,`${t('total')}: ${$('#sum').textContent}`,'',`${t('name')}: ${$('#oName').value}`,`${t('phone')}: ${$('#oPhone').value}`,`${t('addr')}: ${$('#oAddr').value}`,$('#oNote').value?`${t('note')}: ${$('#oNote').value}`:'',`${t('msgPay')}: ${$('#payCard').checked?t('msgCard'):t('msgCash')}`].filter(Boolean).join('\n'));
- closeAll()});
-$('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'—');
-$('#customForm').addEventListener('submit',e=>{e.preventDefault();const no=newCode();wa(`${t('msgCustom')}\n${no}\n${t('msgEng')}: ${$('#engr').value}\n${t('msgIdea')}: ${$('#cIdea').value}`)});
+ const lines=cart.map(c=>{const p=P.find(q=>q.id===c.id);return `• ${p[L]} × ${c.q} = ${p.p*c.q} AZN${c.s&&sized(p)?` (${t('msgSize')}: ${c.s} ${L==='az'?'sm':'см'})`:''}`});
+ const msg=[t('msgHi'),no,...lines,`${t('total')}: ${$('#sum').textContent}`,'',`${t('name')}: ${$('#oName').value}`,`${t('phone')}: ${$('#oPhone').value}`,`${t('addr')}: ${$('#oAddr').value}`,$('#oNote').value?`${t('note')}: ${$('#oNote').value}`:'',`${t('msgPay')}: ${$('#payCard').checked?t('msgCard'):t('msgCash')}`].filter(Boolean).join('\n');
+ track('order_whatsapp',{currency:'AZN',value:total(),payment_type:$('#payCard').checked?'card_link':'on_delivery',items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q))});
+ wa(msg);
+ const d=$('#done');d.innerHTML=`<p class="cap mid">${esc(no)}</p><h3>${t('doneH')}</h3><p class="mid">${t('doneTx')}</p><a class="pill main cap wide" href="${waUrl(msg)}" target="_blank" rel="noopener"><span>${t('doneAgain')}</span><i>${ic('whatsapp')}</i></a><button type="button" class="pill cap wide" id="doneClear"><span>${t('doneClear')}</span><i>${ic('check2')}</i></button>`;
+ d.hidden=false;$('.dbody').scrollTop=0;d.focus();
+ $('#doneClear').onclick=()=>{cart=[];save();renderCart();d.hidden=true;closeAll()}});
+$('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'BLACK STYLE');
+$('#customForm').addEventListener('submit',e=>{e.preventDefault();const no=newCode();const st=$('#cStone'),sz=num($('#cSize').value),en=$('#engr').value.trim(),id=$('#cIdea').value.trim();track('custom_order_whatsapp',{stone:st.value||'advice'});
+ wa([t('msgCustom'),no,`${t('stone')}: ${st.selectedOptions[0].textContent}`,sz&&`${t('msgSize')}: ${sz} ${L==='az'?'sm':'см'}`,en&&`${t('msgEng')}: ${en}`,id&&`${t('msgIdea')}: ${id}`].filter(Boolean).join('\n'))});
 
 /* admin: #admin panelni saytın içində açır. "Admin" linki yalnız giriş etmiş brauzerdə görünür (admin.html yazır: bs-admin, bs-saved) */
 const admv=$('#admv');let stale=false;
@@ -194,5 +220,5 @@ lmenu.addEventListener('keydown',e=>{const items=[...lmenu.children],i=items.ind
  else if(e.key==='Escape'||e.key==='Tab'){lOpen(false);lbtn.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#lang'))lOpen(false)});
 setLang(L);
-fetch('data/products.json?'+Date.now()).then(r=>r.json()).then(d=>{P=d.filter(p=>p.active!==false);productLD();renderCat();renderStones();if(zSel>=0)showZ(zSel,false);renderCart();watch();try{if(sessionStorage.getItem('bs-go')){sessionStorage.removeItem('bs-go');goHash()}}catch(e){}}).catch(()=>{$('#grid').innerHTML=`<p class="mid" style="grid-column:1/-1;padding:40px 0">${L==='az'?'Məhsullar yüklənmədi. Səhifəni yenilə və ya WhatsApp-a yaz: '+SITE.contact.phone+'':'Не удалось загрузить товары. Обновите страницу или напишите в WhatsApp: '+SITE.contact.phone+''}</p>`});
+fetch('data/products.json?'+Date.now()).then(r=>r.json()).then(d=>{P=d.filter(p=>p.active!==false);productLD();renderCat();renderStones();if(zSel>=0)showZ(zSel,false);renderCart();watch();if(location.hash.startsWith('#mehsul-'))openP(location.hash.slice(8));try{if(sessionStorage.getItem('bs-go')){sessionStorage.removeItem('bs-go');goHash()}}catch(e){}}).catch(()=>{$('#grid').innerHTML=`<p class="mid" style="grid-column:1/-1;padding:40px 0">${L==='az'?'Məhsullar yüklənmədi. Səhifəni yenilə və ya WhatsApp-a yaz: '+SITE.contact.phone+'':'Не удалось загрузить товары. Обновите страницу или напишите в WhatsApp: '+SITE.contact.phone+''}</p>`});
 }
