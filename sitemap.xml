@@ -15,6 +15,34 @@
     <image:image><image:loc>https://blackstyle.az/img/og.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://blackstyle.az/kolleksiya/qolbaq/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="az" href="https://blackstyle.az/kolleksiya/qolbaq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://blackstyle.az/ru/kolleksiya/qolbaq/"/>
+    <image:image><image:loc>https://blackstyle.az/img/m/full/lazurit-qolbaq.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://blackstyle.az/ru/kolleksiya/qolbaq/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="az" href="https://blackstyle.az/kolleksiya/qolbaq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://blackstyle.az/ru/kolleksiya/qolbaq/"/>
+    <image:image><image:loc>https://blackstyle.az/img/m/full/lazurit-qolbaq.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://blackstyle.az/kolleksiya/tesbeh/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="az" href="https://blackstyle.az/kolleksiya/tesbeh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://blackstyle.az/ru/kolleksiya/tesbeh/"/>
+    <image:image><image:loc>https://blackstyle.az/img/m/full/aqat-dzi-qolbaq.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://blackstyle.az/ru/kolleksiya/tesbeh/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="az" href="https://blackstyle.az/kolleksiya/tesbeh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://blackstyle.az/ru/kolleksiya/tesbeh/"/>
+    <image:image><image:loc>https://blackstyle.az/img/m/full/aqat-dzi-qolbaq.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://blackstyle.az/mehsul/aqat-dzi-qolbaq/</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="az" href="https://blackstyle.az/mehsul/aqat-dzi-qolbaq/"/>

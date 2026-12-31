@@ -480,7 +480,7 @@
                 "Güc."
             ],
             "seoH1": "Black Style: təbii daşdan əl işi qolbaq, təsbeh və kulonlar.",
-            "seoT": "Black Style · Təbii daş qolbaq və təsbeh, Bakı",
+            "seoT": "Təbii daş qolbaq və təsbeh, Bakı | Black Style",
             "seoD": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Qutuda qravirovka, özəl sifariş, Bakı metrosuna 2 günə pulsuz çatdırılma. WhatsApp ilə sifariş.",
             "heroSub": "Kişilər üçün təbii daşdan əl işi qolbaq, təsbeh və kulonlar.",
             "explore": "Kolleksiyaya bax",
@@ -693,9 +693,24 @@
             "priceL": "Qiymət",
             "priceAsk": "WhatsApp-da deyirik",
             "msgPrice": "Qiyməti bildirin, zəhmət olmasa.",
+            "theme": "Gecə / gündüz rejimi",
             "fDel": "Çatdırılma və ödəniş",
             "fPriv": "Məxfilik",
-            "stoneAll": "Bütün daşlar"
+            "stoneAll": "Bütün daşlar",
+            "kat": [
+                [
+                    "Təbii daş qolbaqlar",
+                    "Təbii daşdan əl ilə yığılan kişi qolbaqları. Qutuda qravirovka qiymətə daxildir. Bakı metro stansiyalarına 2 günə pulsuz çatdırılma, sifariş WhatsApp ilə."
+                ],
+                [
+                    "Təbii daş təsbehlər",
+                    "Təbii daşdan əl işi təsbehlər. Premium hədiyyə qutusu və qutuda qravirovka qiymətə daxildir. Bakı metro stansiyalarına 2 günə pulsuz çatdırılma, sifariş WhatsApp ilə."
+                ],
+                [
+                    "Kulonlar",
+                    "Əl işi kişi kulonları, hədiyyə qutusunda. Bakı metro stansiyalarına 2 günə pulsuz çatdırılma, sifariş WhatsApp ilə."
+                ]
+            ]
         },
         "ru": {
             "nShop": "Магазин",
@@ -711,7 +726,7 @@
                 "Сила."
             ],
             "seoH1": "Black Style: браслеты, чётки и кулоны ручной работы из натурального камня.",
-            "seoT": "Black Style · Браслеты и чётки из камня, Баку",
+            "seoT": "Браслеты и чётки из натурального камня, Баку | Black Style",
             "seoD": "Браслеты ручной работы из натурального камня, чётки и кулоны, серебро 925. Гравировка на коробке, заказ, бесплатная доставка к метро Баку за 2 дня. Заказ в WhatsApp.",
             "heroSub": "Мужские браслеты, чётки и кулоны ручной работы из натурального камня.",
             "explore": "Смотреть коллекцию",
@@ -924,9 +939,24 @@
             "priceL": "Цена",
             "priceAsk": "Сообщим в WhatsApp",
             "msgPrice": "Подскажите, пожалуйста, цену.",
+            "theme": "Тёмная / светлая тема",
             "fDel": "Доставка и оплата",
             "fPriv": "Конфиденциальность",
-            "stoneAll": "Все камни"
+            "stoneAll": "Все камни",
+            "kat": [
+                [
+                    "Браслеты из натурального камня",
+                    "Мужские браслеты ручной сборки из натурального камня. Гравировка на коробке входит в цену. Бесплатная доставка к станциям метро Баку за 2 дня, заказ через WhatsApp."
+                ],
+                [
+                    "Чётки из натурального камня",
+                    "Чётки ручной работы из натурального камня. Подарочная коробка и гравировка на ней входят в цену. Бесплатная доставка к станциям метро Баку за 2 дня, заказ через WhatsApp."
+                ],
+                [
+                    "Кулоны",
+                    "Мужские кулоны ручной работы в подарочной коробке. Бесплатная доставка к станциям метро Баку за 2 дня, заказ через WhatsApp."
+                ]
+            ]
         }
     }
 }

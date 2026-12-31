@@ -214,6 +214,7 @@ img[src=""],img:not([src]){opacity:0}
     <div><label for="cIg">Instagram adı (@ olmadan)</label><input id="cIg" data-path="contact.instagram" placeholder="blackstyle.az"></div>
     <div><label for="cPr">Qiymət aralığı (Google üçün)</label><input id="cPr" data-path="contact.priceRange" placeholder="50-200 AZN"></div>
     <div><label for="cGa">Google Analytics ID (boşdursa, ölçmə yoxdur)</label><input id="cGa" data-path="contact.ga" placeholder="G-XXXXXXXXXX"></div>
+    <div><label for="cGsc">Google Search Console təsdiq kodu (boş ola bilər)</label><input id="cGsc" data-path="contact.gsc" placeholder="google-site-verification kodu"></div>
     <div><label for="cPx">Meta Pixel ID (boşdursa, ölçmə yoxdur)</label><input id="cPx" data-path="contact.px" inputmode="numeric" placeholder="123456789012345"></div>
     <div><label for="cMetro">Səbətdəki metro stansiyaları (vergüllə)</label><textarea id="cMetro" data-path="contact.metro" rows="3"></textarea></div>
    </div>
@@ -337,7 +338,7 @@ const GROUPS=[
  ['Necə işləyir, rənglər, çatdırılma',[['howH','"Necə işləyir" başlığı'],['steps','Addımlar'],['palH','"Daşların rəngi" başlığı'],['palTx','Rənglər mətni'],['delH','Çatdırılma başlığı'],['delDays','Çatdırılma müddəti (rəqəm)'],['days','"gün" sözü'],['delTx','Çatdırılma mətni'],['delOther','Metrodan kənar ünvanlar'],['retH','Qaytarma başlığı'],['retTx','Qaytarma şərtləri (boşdursa, saytda görünmür)']]],
  ['Səbət və sifariş forması',[['total','Cəmi'],['name','Ad sahəsi'],['phone','Telefon sahəsi'],['addr','Ünvan sahəsi'],['note','Qeyd sahəsi'],['payT','Ödəniş başlığı'],['payCash','Nağd ödəniş'],['payCard','Kartla ödəniş'],['order','Sifariş düyməsi'],['empty','Boş səbət'],['opened','"WhatsApp açılır" bildirişi']]],
  ['WhatsApp mesaj şablonları',[['msgHi','Səbət sifarişinin ilk sətri'],['msgCustom','Özəl sifarişin ilk sətri'],['msgEng','"Qravirovka" sözü'],['msgIdea','"Dizayn" sözü'],['msgPay','"Ödəniş" sözü'],['msgCash','Nağd'],['msgCard','Onlayn kart']]],
- ['Footer (aşağı hissə)',[['slogan','Şüar'],['copy','Müəllif hüququ sətri'],['fDel','Link: çatdırılma və ödəniş'],['fPriv','Link: məxfilik']]]
+ ['Footer (aşağı hissə)',[['slogan','Şüar'],['copy','Müəllif hüququ sətri'],['fDel','Link: çatdırılma və ödəniş'],['theme','Gecə / gündüz düyməsinin adı'],['kat','Kateqoriya səhifələri (1 qolbaq, 2 təsbeh, 3 kulon): başlıq və mətn'],['fPriv','Link: məxfilik']]]
 ];
 /* saytın menyusundakı "Admin" linki bu qeydə baxır (yalnız görünüş üçündür, icazəni GitHub yoxlayır) */
 const flag=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
@@ -370,7 +371,7 @@ async function commit(msg,{products,site,files={}}){if(products)checkP(products)
   /* səhifələr: index.html, ru/, hər məhsulun öz səhifəsi, sitemap.xml, feed.xml */
   if(products||site){const cur=async(v,k)=>v||JSON.parse(await gh('contents/'+DF[k]+'?ref='+head,null,'GET',true)),[tpl,s,p,all]=await Promise.all([gh('contents/src/index.tpl.html?ref='+head,null,'GET',true),cur(site,'site'),cur(products,'products'),gh('git/trees/'+head+'?recursive=1')]);
    const pages={'index.html':renderIndex(tpl,s),'ru/index.html':renderIndex(tpl,s,'ru'),...renderPages(tpl,s,p)};for(const [f,c] of Object.entries(pages))text(f,c);
-   for(const f of all.tree)if(/^(ru\/)?mehsul\/[^/]+\/index\.html$/.test(f.path)&&!pages[f.path])tree.push({path:f.path,mode:'100644',type:'blob',sha:null})}
+   for(const f of all.tree)if(/^(ru\/)?(mehsul|kolleksiya)\/[^/]+\/index\.html$/.test(f.path)&&!pages[f.path])tree.push({path:f.path,mode:'100644',type:'blob',sha:null})}
   const base=(await gh('git/commits/'+head)).tree.sha,t=await gh('git/trees',{base_tree:base,tree}),c=await gh('git/commits',{message:'Admin: '+msg,tree:t.sha,parents:[head]});
   try{await gh('git/refs/heads/'+BR,{sha:c.sha},'PATCH')}catch(e){if(e.code===422&&i<2)continue;throw e}
   pend={};if(products||site){const n=await dataShas(c.sha);if(products)shas.products=n[DF.products];if(site)shas.site=n[DF.site]}

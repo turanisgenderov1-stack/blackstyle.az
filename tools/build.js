@@ -13,6 +13,6 @@ tpl = tpl.replace(/(assets\/app\.min\.(?:css|js))\?v=\w+/g, (_, f) => f + '?v=' 
 fs.writeFileSync('src/index.tpl.html', tpl);
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8')), products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));
 /* məhsul səhifələri hər dəfə sıfırdan yığılır ki, silinən məhsulun səhifəsi qalmasın */
-fs.rmSync('mehsul', { recursive: true, force: true }); fs.rmSync('ru', { recursive: true, force: true });
+for (const d of ['mehsul', 'kolleksiya']) fs.rmSync(d, { recursive: true, force: true }); fs.rmSync('ru', { recursive: true, force: true });
 const files = { 'index.html': renderIndex(tpl, site), 'ru/index.html': renderIndex(tpl, site, 'ru'), ...renderPages(tpl, site, products) };
 for (const [f, c] of Object.entries(files)) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, c); }
