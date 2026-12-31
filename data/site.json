@@ -606,27 +606,18 @@
             "noteAdd": "Qeyd əlavə et",
             "noName": "Ad və nömrə yazmaq lazım deyil, WhatsApp-da görünür.",
             "orderB": "WhatsApp-a göndər",
-            "wrist": "Bilək",
-            "beadS": "Daş",
             "edit": "Dəyiş",
             "pcs": "məhsul",
             "delAsk": "şərtləri WhatsApp-da",
             "bead": "Daş ölçüsü, mm",
-            "beadPick": "Daş ölçüsünü seç.",
-            "beadNo": "Seç",
             "msgBead": "Daş ölçüsü",
-            "sizeQ": "Ölçünü necə bilim?",
-            "sizeEx": "Dəqiq ölçünü yaz, sm",
-            "sizeNo": "Ölçümü bilmirəm",
-            "sizeNoTx": "Problem deyil, ölçünü WhatsApp-da birlikdə dəqiqləşdiririk.",
-            "sizePick": "Bilək ölçünü seç. Bilmirsənsə, ? düyməsinə toxun.",
             "msgNoSize": "bilmirəm",
             "delSh": "metroya pulsuz",
             "stoneMean": "Daş və ənənəvi mənalar",
             "msgSize": "Bilək ölçüsü",
             "stoneAny": "Hələ bilmirəm, məsləhət verin",
             "engPh": "Məs: ad, tarix. İstəmirsənsə, boş saxla",
-            "priceNote": "Qiyməti və hazırlanma müddətini WhatsApp-da səninlə təsdiqləyirik.",
+            "priceNote": "Dəqiq qiyməti və hazırlanma müddətini WhatsApp-da təsdiqləyirik.",
             "delRow": "Çatdırılma (metro)",
             "free": "Pulsuz",
             "delOther": "Başqa ünvan üçün şərtləri WhatsApp-da dəqiqləşdiririk.",
@@ -658,11 +649,11 @@
             "faq": [
                 [
                     "Necə sifariş verim?",
-                    "Məhsulu seç, ölçünü qeyd et və səbətə at. Səbətdə metro stansiyasını və ödənişi seçib WhatsApp-a göndər. Orada cavab yazıb təsdiqləyirik."
+                    "Məhsulu seç və səbətə at. Səbətdə metro stansiyasını və ödənişi seçib WhatsApp-a göndər. Orada cavab yazıb təsdiqləyirik."
                 ],
                 [
-                    "Daş ölçüsü qiymətə təsir edirmi?",
-                    "Bəli. Daş böyüdükcə qiymət bir az artır. Fərq ölçü düyməsinin üstündə yazılır."
+                    "Başqa ölçü istəyə bilərəm?",
+                    "Kataloqdakı məhsullar standart ölçüdə və sabit qiymətədir. Öz bilək və daş ölçünü özəl sifarişdə seçirsən, daş böyüdükcə qiymət bir az artır."
                 ],
                 [
                     "Çatdırılma necə olur?",
@@ -685,9 +676,17 @@
                     "Səbətin yalnız öz brauzerində qalır. Sifariş isə sənin WhatsApp mesajın kimi bizə gəlir."
                 ]
             ],
-            "ppBuy": "Ölçünü seç və sifariş et",
+            "ppBuy": "Sifariş et",
             "ppBack": "Bütün məhsullar",
-            "home": "Ana səhifə"
+            "home": "Ana səhifə",
+            "cTypeL": "Nə hazırlayaq?",
+            "one": [
+                "Qolbaq",
+                "Təsbeh",
+                "Kulon"
+            ],
+            "estP": "Təxmini qiymət",
+            "otherSize": "Başqa ölçü istəyirsən? Özəl sifariş et"
         },
         "ru": {
             "nShop": "Магазин",
@@ -832,27 +831,18 @@
             "noteAdd": "Добавить комментарий",
             "noName": "Имя и номер писать не нужно, их видно в WhatsApp.",
             "orderB": "Отправить в WhatsApp",
-            "wrist": "Запястье",
-            "beadS": "Камень",
             "edit": "Изменить",
             "pcs": "шт.",
             "delAsk": "условия в WhatsApp",
             "bead": "Размер камня, мм",
-            "beadPick": "Выберите размер камня.",
-            "beadNo": "Выбрать",
             "msgBead": "Размер камня",
-            "sizeQ": "Как узнать размер?",
-            "sizeEx": "Точный размер, см",
-            "sizeNo": "Не знаю размер",
-            "sizeNoTx": "Не страшно, уточним размер вместе в WhatsApp.",
-            "sizePick": "Выберите обхват запястья. Если не знаете, нажмите ?",
             "msgNoSize": "не знаю",
             "delSh": "к метро бесплатно",
             "stoneMean": "Камень и традиционные значения",
             "msgSize": "Обхват запястья",
             "stoneAny": "Пока не знаю, посоветуйте",
             "engPh": "Напр.: имя, дата. Если не нужна, оставьте пустым",
-            "priceNote": "Цену и срок изготовления подтверждаем с вами в WhatsApp.",
+            "priceNote": "Точную цену и срок изготовления подтверждаем в WhatsApp.",
             "delRow": "Доставка (метро)",
             "free": "Бесплатно",
             "delOther": "Условия для других адресов уточняем в WhatsApp.",
@@ -884,11 +874,11 @@
             "faq": [
                 [
                     "Как сделать заказ?",
-                    "Выберите товар и размер, добавьте в корзину. В корзине укажите станцию метро и оплату и отправьте в WhatsApp. Там мы ответим и подтвердим."
+                    "Выберите товар и добавьте в корзину. В корзине укажите станцию метро и оплату и отправьте в WhatsApp. Там мы ответим и подтвердим."
                 ],
                 [
-                    "Размер камня влияет на цену?",
-                    "Да. Чем крупнее камень, тем цена немного выше. Разница указана на кнопке размера."
+                    "Можно заказать другой размер?",
+                    "Товары в каталоге стандартного размера и с фиксированной ценой. Свой обхват запястья и размер камня выбираете в индивидуальном заказе: чем крупнее камень, тем цена немного выше."
                 ],
                 [
                     "Как проходит доставка?",
@@ -911,9 +901,17 @@
                     "Корзина остаётся только в вашем браузере. Заказ приходит к нам как ваше сообщение в WhatsApp."
                 ]
             ],
-            "ppBuy": "Выбрать размер и заказать",
+            "ppBuy": "Заказать",
             "ppBack": "Все товары",
-            "home": "Главная"
+            "home": "Главная",
+            "cTypeL": "Что изготовить?",
+            "one": [
+                "Браслет",
+                "Чётки",
+                "Кулон"
+            ],
+            "estP": "Примерная цена",
+            "otherSize": "Нужен другой размер? Индивидуальный заказ"
         }
     }
 }

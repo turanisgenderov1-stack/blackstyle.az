@@ -424,3 +424,9 @@ select:focus{outline:none;border-color:var(--ink)}
 .pp h1{font:600 34px/1.15 Oswald}.pp .sub{font-size:19px;color:var(--mid);margin:6px 0 16px}.pp .price{font:600 28px Oswald;margin-bottom:18px}.pp h2{font:500 20px Oswald;margin:26px 0 8px}.pp ul{list-style:none}.pp li,.pp main p{font-size:16px;line-height:1.55}.pp li{color:var(--mid);padding:3px 0}
 .pp .pill{margin:0 0 12px;width:100%;justify-content:center}.pp .minis a{color:inherit}
 @media(max-width:760px){.pp main{grid-template-columns:minmax(0,1fr);gap:22px}.pp main>img{aspect-ratio:1}.pp h1{font-size:28px}}
+/* özəl sifariş: ölçülər və təxmini qiymət */
+#customForm .chips button{flex:1 1 44px;max-width:74px;height:46px;border:1px solid #57544a;border-radius:23px;background:none;color:var(--ink);font:500 16px Oswald;cursor:pointer;transition:.2s}
+#customForm .chips button[aria-pressed=true]{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}
+#customForm #cSizes{margin:10px 0}#customForm .wide3 label{max-width:none;flex:1}
+.est{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.est[hidden]{display:none}.est b{font:600 24px Oswald}
+#customForm legend{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}

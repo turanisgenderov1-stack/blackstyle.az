@@ -215,9 +215,9 @@ img[src=""],img:not([src]){opacity:0}
     <div><label for="cPr">Qiymət aralığı (Google üçün)</label><input id="cPr" data-path="contact.priceRange" placeholder="50-200 AZN"></div>
     <div><label for="cGa">Google Analytics ID (boşdursa, ölçmə yoxdur)</label><input id="cGa" data-path="contact.ga" placeholder="G-XXXXXXXXXX"></div>
     <div><label for="cPx">Meta Pixel ID (boşdursa, ölçmə yoxdur)</label><input id="cPx" data-path="contact.px" inputmode="numeric" placeholder="123456789012345"></div>
-    <div><label for="cSizes">Bilək ölçüləri, sm (vergüllə)</label><input id="cSizes" data-path="contact.sizes" placeholder="16, 17, 18, 19, 20"></div>
-    <div><label for="cBeads">Təsbehlərin daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeads" data-path="contact.beads" placeholder="8, 10+3, 12+8"></div>
-    <div><label for="cBeadsQ">Qolbaqların daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeadsQ" data-path="contact.beadsQ" placeholder="8, 10+3, 12+8"></div>
+    <div><label for="cSizes">Özəl sifariş: bilək ölçüləri, sm (vergüllə)</label><input id="cSizes" data-path="contact.sizes" placeholder="16, 17, 18, 19, 20"></div>
+    <div><label for="cBeads">Özəl sifariş: təsbehin daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeads" data-path="contact.beads" placeholder="8, 10+3, 12+8"></div>
+    <div><label for="cBeadsQ">Özəl sifariş: qolbağın daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeadsQ" data-path="contact.beadsQ" placeholder="8, 10+3, 12+8"></div>
     <div><label for="cMetro">Səbətdəki metro stansiyaları (vergüllə)</label><textarea id="cMetro" data-path="contact.metro" rows="3"></textarea></div>
    </div>
    <p class="help" style="margin-top:10px">Sifarişlər bu WhatsApp nömrəsinə gedir. Səhv yazılsa, sayt göndərməyə icazə verməyəcək.</p>
@@ -260,7 +260,6 @@ img[src=""],img:not([src]){opacity:0}
    <div><label for="fCat">Kateqoriya</label><select id="fCat"><option value="qolbaq">Qolbaq</option><option value="tesbeh">Təsbeh</option><option value="kulon">Kulon</option></select></div>
    <div><label for="fP">Qiymət (₼)</label><input id="fP" type="number" min="0" step="1" required inputmode="numeric"></div>
    <div><label for="fSt">Daş</label><select id="fSt"></select></div>
-   <div><label for="fMm">Daş ölçüsü, mm (yalnız bu məhsul üçün; boşdursa ümumi)</label><input id="fMm" inputmode="text" placeholder="məs: 10 və ya 8, 10+3, 12+8"></div>
   </div>
   <div id="mBox">
    <label>Daş siyahıda yoxdursa: 3 ənənəvi məna (AZ / RU)</label>
@@ -463,7 +462,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
 
 function openP(i){edit=i;newImg=null;const p=i==null?{cat:'qolbaq',st:'',p:defPrice('qolbaq',''),active:true}:P[i];
  $('dlgT').textContent=i==null?'Yeni məhsul':'Məhsulu dəyiş';
- $('fAz').value=p.az||'';$('fRu').value=p.ru||'';$('fDaz').value=p.daz||'';$('fDru').value=p.dru||'';$('fCat').value=p.cat;$('fP').value=p.p;$('fSt').value=p.st&&S.stones[p.st]?p.st:'';$('fMm').value=p.mm||'';$('fAct').checked=p.active!==false;
+ $('fAz').value=p.az||'';$('fRu').value=p.ru||'';$('fDaz').value=p.daz||'';$('fDru').value=p.dru||'';$('fCat').value=p.cat;$('fP').value=p.p;$('fSt').value=p.st&&S.stones[p.st]?p.st:'';$('fAct').checked=p.active!==false;
  for(let k=0;k<3;k++){$('m'+k).value=p.m?.az?.[k]||'';$('r'+k).value=p.m?.ru?.[k]||''}
  $('mBox').hidden=!!$('fSt').value;$('pImg').src=p._prev||p.img||'';$('fImg').value='';$('dlg').showModal()}
 $('addNew').addEventListener('click',()=>openP(null));
@@ -472,7 +471,7 @@ $('pform').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
  const az=$('fAz').value.trim(),price=Math.max(0,Math.round(+$('fP').value||0));if(!az)return;
  if(edit==null&&!newImg){say('Yeni məhsul üçün şəkil seç.','bad');return}
  const p=edit==null?{id:(slug(az)||'mehsul')+'-'+uid()}:{...P[edit]};
- Object.assign(p,{az,ru:$('fRu').value.trim()||az,daz:$('fDaz').value.trim(),dru:$('fDru').value.trim()||$('fDaz').value.trim(),cat:$('fCat').value,p:price,st:$('fSt').value||null,active:$('fAct').checked});const mm=$('fMm').value.trim();if(mm)p.mm=mm;else delete p.mm;
+ Object.assign(p,{az,ru:$('fRu').value.trim()||az,daz:$('fDaz').value.trim(),dru:$('fDru').value.trim()||$('fDaz').value.trim(),cat:$('fCat').value,p:price,st:$('fSt').value||null,active:$('fAct').checked});delete p.mm;
  p.m=p.st?null:{az:[0,1,2].map(k=>$('m'+k).value.trim()),ru:[0,1,2].map(k=>$('r'+k).value.trim()||$('m'+k).value.trim())};
  if(newImg){$('pOk').disabled=true;$('pOk').textContent='Şəkil yüklənir…';
   try{Object.assign(p,await uploadProductImgs(p.id,newImg));p._prev=newImg.thumb}

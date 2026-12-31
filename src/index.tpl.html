@@ -29,7 +29,7 @@
 <meta name="claude:search" content="Black Style online store for natural stone bracelets, tasbih prayer beads and pendants. Monochrome editorial black design with thin line grid, catalog, zodiac stone finder, cart and WhatsApp ordering, Azerbaijani and Russian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.min.css?v=4cdef078">
+<link rel="stylesheet" href="assets/app.min.css?v=ec726096">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://blackstyle.az/#store", "name": "Black Style", "url": "https://blackstyle.az/", "logo": "https://blackstyle.az/img/logo.jpg", "image": "https://blackstyle.az/img/og.jpg", "description": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Bakı.", "slogan": "Xarizma. Cəsarət. Güc. Tərz.", "telephone": "+{{wa}}", "priceRange": {{priceJson}}, "currenciesAccepted": "AZN", "paymentAccepted": "Cash, Credit Card", "address": {"@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ"}, "areaServed": {"@type": "City", "name": "Bakı"}, "sameAs": ["https://instagram.com/{{ig}}"], "contactPoint": {"@type": "ContactPoint", "telephone": "+{{wa}}", "contactType": "sales", "availableLanguage": ["az", "ru"]}}</script>
 <script>try{if(sessionStorage.getItem("bs-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("bs-seen","1")}catch(e){}</script>
 </head>
@@ -130,10 +130,13 @@
   <div><p class="cap mid" style="margin-bottom:8px" ><svg class="bi" aria-hidden="true"><use href="#i-gem"/></svg><span data-t="whyH">{{t.whyH}}</span></p><ul class="feat" id="feat"></ul></div>
   <div><p class="cap mid" style="margin-bottom:14px" ><svg class="bi" aria-hidden="true"><use href="#i-pen"/></svg><span data-t="engH">{{t.engH}}</span></p><div class="plate"><b id="engrOut">BLACK STYLE</b></div><p class="mid" style="font-size:14.5px" data-t="engTx">{{t.engTx}}</p></div>
   <form id="customForm"><p class="cap mid" ><svg class="bi" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-t="formH">{{t.formH}}</span></p>
+   <fieldset class="sizes"><legend data-t="cTypeL">{{t.cTypeL}}</legend><div class="chips wide3" id="cType"></div></fieldset>
    <label for="cStone" data-t="stone">{{t.stone}}</label><select id="cStone"></select>
-   <label for="cSize" data-t="size">{{t.size}}</label><input id="cSize" inputmode="decimal" maxlength="5" autocomplete="off" data-tp="sizePh" placeholder="{{t.sizePh}}"><p class="hint" data-t="sizeHow">{{t.sizeHow}}</p>
+   <div id="cSizeW"><label for="cSize" data-t="size">{{t.size}}</label><div class="chips" id="cSizes"></div><input id="cSize" inputmode="decimal" maxlength="5" autocomplete="off" data-tp="sizePh" placeholder="{{t.sizePh}}"><p class="hint" data-t="sizeHow">{{t.sizeHow}}</p></div>
+   <fieldset class="sizes" id="cBeadW"><legend data-t="bead">{{t.bead}}</legend><div class="chips" id="cBeads"></div></fieldset>
    <label for="engr" data-t="engLabel">{{t.engLabel}}</label><input id="engr" maxlength="18" data-tp="engPh" placeholder="{{t.engPh}}">
    <label for="cIdea" data-t="ideaLabel">{{t.ideaLabel}}</label><textarea id="cIdea" rows="2" data-tp="ideaPh" placeholder="{{t.ideaPh}}"></textarea>
+   <p class="est" id="cPW" aria-live="polite" hidden><span data-t="estP">{{t.estP}}</span><b id="cP"></b></p>
    <p class="hint" data-t="priceNote">{{t.priceNote}}</p>
    <button class="pill main cap wide" data-t2="sendWa"><span data-t="sendWa">{{t.sendWa}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
    <p class="priv" data-t="privNote">{{t.privNote}}</p>
@@ -192,7 +195,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.SITE={{siteJson}};</script>
-<script src="assets/app.min.js?v=d29b4fe9"></script>
+<script src="assets/app.min.js?v=2e2f76e2"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#oName,#oPhone,#oAddr,#oNote,#engr,#cIdea,#payCash,#payCard').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

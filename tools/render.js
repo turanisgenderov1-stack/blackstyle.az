@@ -25,11 +25,10 @@
   g.renderPages = function (tpl, site, products) {
     const out = {}, ver = (tpl.match(/app\.min\.css\?v=\w+/) || ['app.min.css'])[0];
     const live = products.filter(p => p.active !== false && /^[a-z0-9-]+$/.test(p.id));
-    const plus = p => /\+\s*[1-9]/.test(p.mm || ({ tesbeh: site.contact.beads, qolbaq: site.contact.beadsQ }[p.cat]) || '');
     const page = (p, l) => {
       const t = site.t[l], ru = l === 'ru', root = ru ? '../../../' : '../../', home = root + (ru ? 'ru/' : '');
       const s = site.stones[p.st], st = s && s[l], name = p[l] || p.az, desc = (ru ? p.dru : p.daz) || '';
-      const url = q => HOST + (ru ? 'ru/' : '') + 'mehsul/' + q.id + '/', price = q => plus(q) ? (ru ? 'от ' + q.p + ' AZN' : q.p + ' AZN-dən') : q.p + ' AZN';
+      const url = q => HOST + (ru ? 'ru/' : '') + 'mehsul/' + q.id + '/', price = q => q.p + ' AZN';
       const ms = ((st ? st.m : p.m && p.m[l]) || []).filter(Boolean);
       const sim = [...live.filter(q => q.id !== p.id && p.st && q.st === p.st), ...live.filter(q => q.id !== p.id && q.cat === p.cat && !(p.st && q.st === p.st))].slice(0, 6);
       const full = p.full || p.img, about = [name, desc, t.natural].filter(Boolean).join('. ') + '. ' + price(p) + '. ' + t.delTx;
