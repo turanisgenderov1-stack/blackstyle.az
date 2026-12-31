@@ -485,3 +485,6 @@ html.day :is(.toast,.mzoom .zi,.wa){background:var(--menu)}
 /* kateqoriya səhifəsi */
 .pp .kin{max-width:62ch;margin:8px 0 26px;color:var(--mid);font-size:17px}.pp .card h2{font:500 17px/1.3 Oswald;margin:12px 0 0}.pp .card{color:inherit;display:block}.pp .card .ds{font-size:14.5px;line-height:1.4}.pp .card .pr{font-size:16px}
 @media(max-width:860px){html.day .globe{right:-120px;top:52px;width:260px}}
+html.day .hero h1{text-shadow:none}
+.wa{transition:opacity .25s,visibility .25s,background .25s}
+@media(max-width:860px){.wa.off{opacity:0;visibility:hidden}}
