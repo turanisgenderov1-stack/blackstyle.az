@@ -488,3 +488,13 @@ html.day :is(.toast,.mzoom .zi,.wa){background:var(--menu)}
 html.day .hero h1{text-shadow:none}
 .wa{transition:opacity .25s,visibility .25s,background .25s}
 @media(max-width:860px){.wa.off{opacity:0;visibility:hidden}}
+/* ---------- yuvarlaq künclər: bütün kart və pəncərələr eyni ölçüdə ---------- */
+:root{--r:18px;--r2:12px}
+.card .ph,.stone,.sk,.zwrap,.custom,.pp main>img{border-radius:var(--r);overflow:hidden}
+.card .ph,.stone,.zwrap{isolation:isolate}
+.card:focus-visible{border-radius:var(--r)}
+.mini img,.item img,.plate,.pay2 span,#orderForm select,#oAddr,#oNote{border-radius:var(--r2)}
+.lbs:not(.z) img{border-radius:var(--r)}
+@media(min-width:761px){.mbox{border-radius:22px}.drawer{border-radius:22px 0 0 22px;overflow:hidden}}
+html.day :is(.globe,.zorb){-webkit-mask:radial-gradient(circle closest-side,#000 97%,transparent);mask:radial-gradient(circle closest-side,#000 97%,transparent)}
+@media(max-width:560px){.zorb{width:52%;top:120px;right:-34px}}
