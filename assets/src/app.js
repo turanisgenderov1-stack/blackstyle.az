@@ -1,4 +1,4 @@
-/* Black Style · sayt skripti. Məlumat window.SITE-dan (index.php yazır). Dəyişəndən sonra: npx esbuild assets/src/app.js --minify --outfile=assets/app.min.js */
+/* Black Style · sayt skripti. Məlumat window.SITE-dan (tools/build.js yazır). Dəyişəndən sonra: node tools/build.js --min */
 {
 const SITE=window.SITE;
 const WA=String(SITE.contact.wa||'').replace(/\D/g,'');
@@ -150,25 +150,24 @@ function renderCart(){if(!P.length)return;cart=cart.filter(c=>P.some(p=>p.id===c
 $('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart.find(x=>x.id===b.dataset.q);c.q+=+b.dataset.d;save();renderCart()});
 $('#openCart').addEventListener('click',()=>{renderCart();$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
 function wa(text){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(t('opened'))}
-/* sifariş admin panelə də düşür; alınmasa belə, WhatsApp həmişə açılır */
-const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
-const sendOrder=o=>{const code=newCode();try{fetch('api.php?a=order',{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,code,lang:L,web:$('#oWeb').value})}).catch(()=>{})}catch(e){}return '№ '+code};
+/* sifariş yalnız WhatsApp mesajı kimi gedir; nömrə mesajları ayırmaq üçündür */
+const newCode=()=>'№ '+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 $('#orderForm').addEventListener('submit',e=>{e.preventDefault();
- const no=sendOrder({kind:'cart',items:cart,name:$('#oName').value,phone:$('#oPhone').value,addr:$('#oAddr').value,note:$('#oNote').value,pay:$('#payCard').checked?'card':'cash'});
+ const no=newCode();
  const lines=cart.map(c=>{const p=P.find(q=>q.id===c.id);return `• ${p[L]} × ${c.q} = ${p.p*c.q} AZN`});
  wa([t('msgHi'),no,...lines,`${t('total')}: ${$('#sum').textContent}`,'',`${t('name')}: ${$('#oName').value}`,`${t('phone')}: ${$('#oPhone').value}`,`${t('addr')}: ${$('#oAddr').value}`,$('#oNote').value?`${t('note')}: ${$('#oNote').value}`:'',`${t('msgPay')}: ${$('#payCard').checked?t('msgCard'):t('msgCash')}`].filter(Boolean).join('\n'));
  closeAll()});
 $('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'—');
-$('#customForm').addEventListener('submit',e=>{e.preventDefault();const no=sendOrder({kind:'custom',eng:$('#engr').value,idea:$('#cIdea').value});wa(`${t('msgCustom')}\n${no}\n${t('msgEng')}: ${$('#engr').value}\n${t('msgIdea')}: ${$('#cIdea').value}`)});
+$('#customForm').addEventListener('submit',e=>{e.preventDefault();const no=newCode();wa(`${t('msgCustom')}\n${no}\n${t('msgEng')}: ${$('#engr').value}\n${t('msgIdea')}: ${$('#cIdea').value}`)});
 
-/* admin: #admin panelni saytın içində açır. "Admin" linki yalnız giriş etmiş brauzerdə görünür (admin.php yazır: bs-admin, bs-saved) */
+/* admin: #admin panelni saytın içində açır. "Admin" linki yalnız giriş etmiş brauzerdə görünür (admin.html yazır: bs-admin, bs-saved) */
 const admv=$('#admv');let stale=false;
 const owner=()=>{let v='';try{v=localStorage.getItem('bs-admin')||''}catch(e){}$('#adl').hidden=!v};
 const goHash=()=>{const s=location.hash.length>1&&document.getElementById(location.hash.slice(1));s?s.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})};
 function route(){const on=location.hash==='#admin',was=!admv.hidden;if(on===was)return;
  if(!on&&stale){try{sessionStorage.setItem('bs-go','1')}catch(e){}location.reload();return}
  closeAll();admv.hidden=!on;document.documentElement.classList.toggle('adm',on);
- if(on&&!admv.firstChild){const f=document.createElement('iframe');f.title='Admin panel';f.src='admin.php?sayt=1';admv.append(f)}
+ if(on&&!admv.firstChild){const f=document.createElement('iframe');f.title='Admin panel';f.src='admin.html?sayt=1';admv.append(f)}
  if(!on){goHash()}}
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key==='bs-admin')owner();if(e.key==='bs-saved')stale=true});
