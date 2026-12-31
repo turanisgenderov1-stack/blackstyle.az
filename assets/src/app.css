@@ -430,3 +430,8 @@ select:focus{outline:none;border-color:var(--ink)}
 .est{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.est[hidden]{display:none}.est b{font:600 24px Oswald}
 #customForm legend{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
 #cSizes{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#cBeads{display:grid;grid-template-columns:repeat(4,1fr)}#customForm #cSizes button,#customForm #cBeads label{max-width:none;min-width:0;padding:0}
+.est b.ask{font-size:17px;font-weight:500}
+/* qravirovka hədiyyə qutusunun qapağında */
+.plate{background:radial-gradient(120% 90% at 30% 10%,#2b2d2c,#151716 55%,#0d0e0e);border-radius:8px;box-shadow:inset 0 0 0 1px #3b3c39,inset 0 0 0 12px rgba(0,0,0,.18),inset 0 0 0 13px rgba(191,185,169,.28),0 10px 0 -2px #0c0d0d,0 11px 0 -1px #2a2b29,0 24px 34px rgba(0,0,0,.55);margin-bottom:36px}
+.plate::after{background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.1) 50%,transparent 62%);background-size:300% 100%}
+.plate b{color:#c9c3b4;text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.14);padding:26px}

@@ -210,21 +210,22 @@ $('#orderForm').addEventListener('submit',e=>{e.preventDefault();
  d.hidden=false;$('.dbody').scrollTop=0;d.focus();
  $('#doneClear').onclick=()=>{cart=[];save();renderCart();d.hidden=true;closeAll()}});
 $('#engr').addEventListener('input',e=>$('#engrOut').textContent=e.target.value.toUpperCase()||'BLACK STYLE');
-/* özəl sifariş: növ + daş = kataloqdakı ən aşağı qiymət, üstünə daş ölçüsünün fərqi gəlir */
+/* özəl sifariş: əsas qiymət + daş ölçüsünün fərqi = yekun qiymət */
 const CT=['qolbaq','tesbeh','kulon'];let cType=CT[0];
 function renderCustom(){const v=$('#customForm input[name=cMm]:checked')?.value,k=cType,o=beadO(k);
  $('#cType').innerHTML=CT.map((x,i)=>`<label><input type="radio" name="cT" value="${x}"${x===k?' checked':''}><span>${esc(t('one')[i])}</span></label>`).join('');
  $('#cSizeW').hidden=k!=='qolbaq';$('#cBeadW').hidden=!o.length;
  $('#cSizes').innerHTML=sizes().map(z=>`<button type="button" data-z="${esc(z)}" aria-pressed="${num($('#cSize').value)===z}">${esc(z)}</button>`).join('');
  $('#cBeads').innerHTML=o.map(([z])=>`<label><input type="radio" name="cMm" value="${esc(z)}"${z===v?' checked':''}><span>${esc(z)}</span></label>`).join('');cPrice()}
-const cSum=()=>{const A=P.filter(p=>p.cat===cType),st=$('#cStone').value,S=A.filter(p=>st&&p.st===st),l=(S.length?S:A).map(price);if(!l.length)return 0;const m=$('#customForm input[name=cMm]:checked')?.value;return Math.min(...l)+((beadO(cType).find(x=>x[0]===m)||[0,0])[1])};
-const cTxt=()=>{const n=cSum();if(n&&(!beadO(cType).length||$('#customForm input[name=cMm]:checked')))return n+' AZN';return n?(L==='az'?n+' AZN-dən':'от '+n+' AZN'):''};
-function cPrice(){$('#cP').textContent=cTxt();$('#cPW').hidden=!cSum()}
+/* əsas qiyməti sahibkar yaza bilər (admin: contact.baseQ/baseT/baseK, "60, aqat=70"). Boşdursa, həmin növ və daş üzrə kataloqdakı ən aşağı qiymət götürülür */
+const cBase=()=>{const o={};String(SITE.contact[{qolbaq:'baseQ',tesbeh:'baseT',kulon:'baseK'}[cType]]||'').split(',').forEach(x=>{const[k,v]=x.includes('=')?x.split('='):['',x];o[k.trim()]=+num(v)||0});const st=$('#cStone').value;if(o[st]||o[''])return o[st]||o[''];const A=P.filter(p=>p.cat===cType),S=A.filter(p=>st&&p.st===st),l=(S.length?S:A).map(price);return l.length?Math.min(...l):0};
+const cSum=()=>{const b=cBase(),o=beadO(cType),m=$('#customForm input[name=cMm]:checked')?.value;return!b?0:b+((o.find(x=>x[0]===m)||[0,0])[1])};
+function cPrice(){const n=cSum();$('#cPL').textContent=t(n?'estP':'priceL');$('#cP').textContent=n?n+' AZN':t('priceAsk');$('#cP').classList.toggle('ask',!n)}
 $('#customForm').addEventListener('change',e=>{if(e.target.name==='cT'){cType=e.target.value;renderCustom();$(`#cType input[value=${cType}]`).focus({preventScroll:true})}else cPrice()});
 $('#cSizes').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;$('#cSize').value=b.dataset.z;$('#cSize').dispatchEvent(new Event('input'))});
 $('#cSize').addEventListener('input',()=>$$('#cSizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===num($('#cSize').value))));
-$('#customForm').addEventListener('submit',e=>{e.preventDefault();const no=newCode();const st=$('#cStone'),q=cType==='qolbaq',sz=q?num($('#cSize').value):'',mm=$('#customForm input[name=cMm]:checked')?.value,en=$('#engr').value.trim(),id=$('#cIdea').value.trim();track('custom_order_whatsapp',{stone:st.value||'advice',item_category:cType,currency:'AZN',value:cSum()});
- wa([t('msgCustom'),no,`${t('cTypeL').replace('?','')}: ${t('one')[CT.indexOf(cType)]}`,`${t('stone')}: ${st.selectedOptions[0].textContent}`,q&&`${t('msgSize')}: ${sz?`${sz} ${L==='az'?'sm':'см'}`:t('msgNoSize')}`,beadO(cType).length&&`${t('msgBead')}: ${mm?mm+mmT():t('msgNoSize')}`,en&&`${t('msgEng')}: ${en}`,id&&`${t('msgIdea')}: ${id}`,cSum()&&`${t('estP')}: ${cTxt()}`].filter(Boolean).join('\n'))});
+$('#customForm').addEventListener('submit',e=>{e.preventDefault();const no=newCode();const st=$('#cStone'),q=cType==='qolbaq',sz=q?num($('#cSize').value):'',mm=$('#customForm input[name=cMm]:checked')?.value,en=$('#engr').value.trim(),id=$('#cIdea').value.trim();track('custom_order_whatsapp',{stone:st.value||'advice',item_category:cType,...(cSum()?{currency:'AZN',value:cSum()}:{})});
+ wa([t('msgCustom'),no,`${t('cTypeL').replace('?','')}: ${t('one')[CT.indexOf(cType)]}`,`${t('stone')}: ${st.selectedOptions[0].textContent}`,q&&`${t('msgSize')}: ${sz?`${sz} ${L==='az'?'sm':'см'}`:t('msgNoSize')}`,beadO(cType).length&&`${t('msgBead')}: ${mm?mm+mmT():t('msgNoSize')}`,en&&`${t('msgEng')}: ${en}`,id&&`${t('msgIdea')}: ${id}`,cSum()?`${t('estP')}: ${cSum()} AZN`:t('msgPrice')].filter(Boolean).join('\n'))});
 
 /* admin: #admin panelni saytın içində açır. "Admin" linki yalnız giriş etmiş brauzerdə görünür (admin.html yazır: bs-admin, bs-saved) */
 const admv=$('#admv');let stale=false;
