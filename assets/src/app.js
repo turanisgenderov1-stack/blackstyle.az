@@ -69,7 +69,7 @@ if('IntersectionObserver' in window){const hl=$('#visual .logo');new Intersectio
 const GA=String(SITE.contact.ga||'').trim();
 let gaOn=/^G-[A-Z0-9]{4,}$/.test(GA)&&location.hash!=='#admin';try{if(localStorage.getItem('bs-admin'))gaOn=false}catch(e){}
 const track=(n,o)=>{if(gaOn)gtag('event',n,o)};
-const gi=(p,q=1)=>({item_id:p.id,item_name:p.az,item_category:p.cat,price:p.p,quantity:q});
+const gi=(p,q=1,m='')=>({item_id:p.id,item_name:p.az,item_category:p.cat,price:price(p,m),quantity:q});
 function gtag(){dataLayer.push(arguments)}
 if(gaOn){window.dataLayer=window.dataLayer||[];gtag('js',new Date());gtag('config',GA);addEventListener('load',()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(s)})}
 document.addEventListener('click',e=>{const a=e.target.closest('.wa,.links a[href*="wa.me"],[data-wa]');if(a)track('whatsapp_click',{place:a.dataset.wa||(a.classList.contains('wa')?'float':'footer')})});
@@ -84,7 +84,7 @@ function renderCat(){
  $('#filters').innerHTML=['all','qolbaq','tesbeh','kulon'].map(f=>`<button data-f="${f}" aria-pressed="${f===filter}">${t(f)}</button>`).join('');
  $('#grid').innerHTML=!P.length?'<div class="sk"></div>'.repeat(8):P.map((p,i)=>`<article class="card rv ${shown(p)?'':'hide'}" data-id="${esc(p.id)}" style="transition-delay:${(i%5)*.07}s" tabindex="0">
   <div class="ph"><img src="${esc(p.img)}" alt="${esc(p[L])} · Black Style" width="840" height="700" loading="lazy" decoding="async"><button class="add" data-add="${esc(p.id)}" aria-label="${t('addCart')}">${ic('bag-plus')}</button></div>
-  <h3>${esc(p[L])}</h3><div class="pr">${esc(p.p)} AZN</div></article>`).join('');
+  <h3>${esc(p[L])}</h3><div class="pr">${from(p)}</div></article>`).join('');
  const cnt=k=>P.filter(p=>p.cat===k).length;
  $('#colList').innerHTML=['qolbaq','tesbeh','kulon'].map(k=>`<li><a href="#katalog" data-cf="${k}"><span>${t(k)}</span><span>${String(cnt(k)).padStart(2,'0')}</span></a></li>`).join('')+`<li><a href="#ozel"><span>${t('custom')}</span><span>✦</span></a></li>`;
  $('#partN').textContent=`01/${String(P.length).padStart(2,'0')}`;
@@ -92,7 +92,7 @@ function renderCat(){
 function applyFilter(){$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));$$('.card').forEach(c=>c.classList.toggle('hide',!shown(P.find(q=>q.id===c.dataset.id))))}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;applyFilter()}});
 $('#colList').addEventListener('click',e=>{const a=e.target.closest('[data-cf]');if(a){filter=a.dataset.cf;applyFilter()}});
-$('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=P.find(q=>q.id===a.dataset.add);choose(p)?openP(p.id):add(p.id);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
 $('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))openP(e.target.dataset.id)});
 
 /* structured data: products, real prices only */
@@ -142,16 +142,21 @@ const num=v=>String(v||'').replace(',','.').replace(/[^\d.]/g,'').slice(0,5);
 const pUrl=id=>'https://blackstyle.az/#mehsul-'+id;
 const sizes=()=>String(SITE.contact.sizes||'16, 17, 18, 19, 20').split(/[,;\s]+/).filter(Boolean);
 /* daş ölçüsü: məhsulun öz "mm" sahəsi, boşdursa təsbeh üçün contact.beads, qolbaq üçün contact.beadsQ. Bir ölçü = məlumat, bir neçə = seçim */
-const beads=p=>String(p.mm||({tesbeh:SITE.contact.beads,qolbaq:SITE.contact.beadsQ}[p.cat])||'').split(/[,;\s]+/).map(num).filter(Boolean);
+/* "8, 10+3, 12+8": 8 mm əsas qiymətə, 10 mm +3 AZN, 12 mm +8 AZN */
+const beadO=p=>String(p.mm||({tesbeh:SITE.contact.beads,qolbaq:SITE.contact.beadsQ}[p.cat])||'').replace(/\s*\+\s*/g,'+').split(/[,;\s]+/).map(x=>{const[a,b]=x.split('+');return[num(a),+num(b)||0]}).filter(x=>x[0]);
+const beads=p=>beadO(p).map(x=>x[0]);
+const price=(p,m='')=>+p.p+((beadO(p).find(x=>x[0]===m)||beadO(p)[0]||[0,0])[1]);
+const from=p=>beadO(p).some(x=>x[1])?(L==='az'?price(p)+' AZN-dən':'от '+price(p)+' AZN'):price(p)+' AZN';
+const choose=p=>sized(p)||beads(p).length>1;
 const mmT=()=>L==='az'?' mm':' мм';
 const row=(h,body,v='',id='')=>`<details class="row"${id?` id="${id}"`:''}><summary><span>${h}</span>${v?`<em>${esc(v)}</em>`:''}${ic('plus-lg')}</summary><div>${body}</div></details>`;
 let mFrom=null;
-function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const dsc=L==='az'?p.daz:p.dru;history.replaceState(null,'','#mehsul-'+id);track('view_item',{currency:'AZN',value:p.p,items:[gi(p)]});const s=p.st&&ST[p.st]?ST[p.st][L]:null,ms=s?s[2]:((p.m&&p.m[L])||[]).filter(Boolean);
+function openP(id){const p=P.find(q=>q.id===id);if(!p)return;const dsc=L==='az'?p.daz:p.dru;history.replaceState(null,'','#mehsul-'+id);track('view_item',{currency:'AZN',value:price(p),items:[gi(p)]});const s=p.st&&ST[p.st]?ST[p.st][L]:null,ms=s?s[2]:((p.m&&p.m[L])||[]).filter(Boolean);
  $('#mbox').className='mbox '+(sized(p)?'szd':p.cat);$('#mbox').innerHTML=`<button class="mzoom" data-zoom="${esc(p.full||p.img)}" aria-label="${L==='az'?'Şəkli tam aç':'Открыть фото'}"><img src="${esc(p.full||p.img)}" alt="${esc(p[L])}"><span class="zi">${ic('arrows-fullscreen')}</span></button><div class="mtext"><p class="cap mid">${t(p.cat)}</p><h3>${esc(p[L])}</h3>${dsc?`<p class="sub">${esc(dsc)}</p>`:''}
  ${sized(p)?`<fieldset class="sizes" id="mSizes"><legend class="cap mid">${t('size')}</legend><div class="chips">${sizes().map(z=>`<label><input type="radio" name="mSz" value="${esc(z)}"><span>${esc(z)}</span></label>`).join('')}<label><input type="radio" name="mSz" value="" aria-label="${esc(t('sizeNo'))}"><span>?</span></label></div><p class="hint" id="mSzMsg" role="status"></p></fieldset>`:''}
- ${beads(p).length>1?`<fieldset class="sizes" id="mBeads"><legend class="cap mid">${t('bead')}</legend><div class="chips">${beads(p).map(z=>`<label><input type="radio" name="mMm" value="${esc(z)}"><span>${esc(z)}</span></label>`).join('')}</div><p class="hint" id="mMmMsg" role="status"></p></fieldset>`:''}
- <div class="acc">${beads(p).length===1?`<p class="row fix"><span>${t('bead').replace(/,.*/,'')}</span><em>${esc(beads(p)[0])}${mmT()}</em></p>`:''}${row(t('delH'),`<p>${esc(t('delTx'))}</p>`,`${t('delDays')} ${t('days')}, ${t('delSh')}`)}${s||ms.length?row(s?t('stoneMean'):t('meanings'),`${s?`<p>${esc(s[0])} · ${esc(s[1])}</p>`:''}${ms.length?`${s?`<p class="cap mid">${t('meanings')}</p>`:''}<ul>${ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}${s?`<p class="mid">${t('natural')} · ${t('zodiac')}: ${esc(s[3])}</p>`:''}`):''}${sized(p)?row(t('sizeQ'),`<p>${esc(t('sizeHow'))}</p><label for="mSize">${t('sizeEx')}</label><input id="mSize" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="17,5">`,'','mHow'):''}${t('retTx')?row(t('retH'),`<p>${esc(t('retTx'))}</p>`):''}<a class="row" href="${waUrl(`${t('msgAsk')}\n${p[L]}, ${p.p} AZN\n${pUrl(p.id)}`)}" target="_blank" rel="noopener" data-wa="product"><span>${t('askWa')}</span>${ic('whatsapp')}</a></div>
- <div class="buy"><b>${esc(p.p)} AZN</b><button class="pill main cap" data-add="${esc(p.id)}"><span>${t('addCart')}</span><i>${ic('bag-plus')}</i></button></div></div><button class="x" data-close aria-label="${L==='az'?'Bağla':'Закрыть'}">${ic('x-lg')}</button>`;
+ ${beads(p).length>1?`<fieldset class="sizes" id="mBeads"><legend class="cap mid">${t('bead')}</legend><div class="chips">${beadO(p).map(([z,d])=>`<label><input type="radio" name="mMm" value="${esc(z)}"><span>${esc(z)}${d?`<small>+${d} AZN</small>`:''}</span></label>`).join('')}</div><p class="hint" id="mMmMsg" role="status"></p></fieldset>`:''}
+ <div class="acc">${beads(p).length===1?`<p class="row fix"><span>${t('bead').replace(/,.*/,'')}</span><em>${esc(beads(p)[0])}${mmT()}</em></p>`:''}${row(t('delH'),`<p>${esc(t('delTx'))}</p>`,`${t('delDays')} ${t('days')}, ${t('delSh')}`)}${s||ms.length?row(s?t('stoneMean'):t('meanings'),`${s?`<p>${esc(s[0])} · ${esc(s[1])}</p>`:''}${ms.length?`${s?`<p class="cap mid">${t('meanings')}</p>`:''}<ul>${ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}${s?`<p class="mid">${t('natural')} · ${t('zodiac')}: ${esc(s[3])}</p>`:''}`):''}${sized(p)?row(t('sizeQ'),`<p>${esc(t('sizeHow'))}</p><label for="mSize">${t('sizeEx')}</label><input id="mSize" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="17,5">`,'','mHow'):''}${t('retTx')?row(t('retH'),`<p>${esc(t('retTx'))}</p>`):''}<a class="row" href="${waUrl(`${t('msgAsk')}\n${p[L]}, ${price(p)} AZN\n${pUrl(p.id)}`)}" target="_blank" rel="noopener" data-wa="product"><span>${t('askWa')}</span>${ic('whatsapp')}</a></div>
+ <div class="buy"><b id="mP" aria-live="polite">${price(p)} AZN</b><button class="pill main cap" data-add="${esc(p.id)}"><span>${t('addCart')}</span><i>${ic('bag-plus')}</i></button></div></div><button class="x" data-close aria-label="${L==='az'?'Bağla':'Закрыть'}">${ic('x-lg')}</button>`;
  modal.classList.add('on');veil.classList.add('on');$('#mbox').scrollTop=0;mFrom=document.activeElement;$('#mbox').focus({preventScroll:true});modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 $('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(!a)return;const c=$('#mSizes'),r=c&&$('#mSizes input:checked'),z=num($('#mSize')?.value)||(r?r.value:'');
  if(c&&!r&&!z){$('#mSzMsg').textContent=t('sizePick');c.classList.add('need');c.scrollIntoView({block:'center',behavior:'smooth'});return}
@@ -159,7 +164,7 @@ $('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-add]');i
  if(bc&&!bv){$('#mMmMsg').textContent=t('beadPick');bc.classList.add('need');bc.scrollIntoView({block:'center',behavior:'smooth'});return}
  add(a.dataset.add,z,bv);closeAll()});
 $('#mbox').addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView({block:'nearest',behavior:'smooth'})},true);
-$('#mbox').addEventListener('change',e=>{if(e.target.name==='mMm'){$('#mBeads').classList.remove('need');$('#mMmMsg').textContent='';return}if(e.target.name!=='mSz')return;$('#mSizes').classList.remove('need');$('#mSzMsg').textContent=e.target.value?'':t('sizeNoTx');$('#mSize').value='';if(!e.target.value)$('#mHow').open=true});
+$('#mbox').addEventListener('change',e=>{if(e.target.name==='mMm'){$('#mP').textContent=price(P.find(p=>p.id===$('#mbox [data-add]').dataset.add),e.target.value)+' AZN';$('#mBeads').classList.remove('need');$('#mMmMsg').textContent='';return}if(e.target.name!=='mSz')return;$('#mSizes').classList.remove('need');$('#mSzMsg').textContent=e.target.value?'':t('sizeNoTx');$('#mSize').value='';if(!e.target.value)$('#mHow').open=true});
 $('#mbox').addEventListener('input',e=>{if(e.target.id!=='mSize')return;const z=num(e.target.value),q=$('#mSizes');q.classList.remove('need');$('#mSzMsg').textContent=z?`${t('msgSize')}: ${z} ${L==='az'?'sm':'см'}`:'';q.querySelectorAll('input').forEach(i=>i.checked=!!z&&i.value===z)});
 function closeAll(){if(modal.classList.contains('on')&&mFrom){mFrom.focus?.({preventScroll:true});mFrom=null}if(location.hash.startsWith('#mehsul-'))history.replaceState(null,'',location.pathname+location.search);modal.classList.remove('on');$('#drawer').classList.remove('on');veil.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===veil||e.target===modal)closeAll()});
@@ -176,25 +181,25 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!lb.hidden){closeLB();ret
 /* cart */
 const save=()=>{try{localStorage.setItem('bs-cart',JSON.stringify(cart))}catch(e){}};
 function toast(m){const el=$('#toast');el.innerHTML=ic('check2')+'<span>'+esc(m)+'</span>';el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)}
-function add(id,s='',m=''){const p=P.find(x=>x.id===id),it=cart.find(c=>c.id===id&&(c.s||'')===s&&(c.m||'')===m);it?it.q++:cart.push({id,q:1,s,m});save();$('#done').hidden=true;track('add_to_cart',{currency:'AZN',value:p.p,items:[gi(p)]});renderCart();const b=$('#cnt');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast(t('added'))}
+function add(id,s='',m=''){const p=P.find(x=>x.id===id),it=cart.find(c=>c.id===id&&(c.s||'')===s&&(c.m||'')===m);it?it.q++:cart.push({id,q:1,s,m});save();$('#done').hidden=true;track('add_to_cart',{currency:'AZN',value:price(p,m),items:[gi(p,1,m)]});renderCart();const b=$('#cnt');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast(t('added'))}
 function renderCart(){if(!P.length)return;cart=cart.filter(c=>P.some(p=>p.id===c.id)&&c.q>0);
- const n=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+c.q*P.find(p=>p.id===c.id).p,0);$('#cnt').textContent=n;
- $('#items').innerHTML=n?cart.map((c,i)=>{const p=P.find(q=>q.id===c.id);return `<div class="item"><img src="${esc(p.img)}" alt=""><div><h4>${esc(p[L])}</h4><small class="mid">${esc(p.p)} AZN</small></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="${L==='az'?'Azalt':'Меньше'}">${ic('dash')}</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="${L==='az'?'Artır':'Больше'}">${ic('plus-lg')}</button></div>${sized(p)?`<label>${t('size')}<input class="sz" data-sz="${i}" inputmode="decimal" maxlength="5" autocomplete="off" value="${esc(c.s||'')}" placeholder="${esc(t('sizePh'))}"></label>`:''}${beads(p).length>1?`<label>${t('bead')}<select data-mm="${i}"><option value="">${t('beadNo')}</option>${beads(p).map(z=>`<option${z===c.m?' selected':''}>${esc(z)}</option>`).join('')}</select></label>`:''}</div>`}).join(''):`<p class="empty cap">${ic('bag','big')}<br>${t('empty')}</p>`;
+ const n=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+c.q*price(P.find(p=>p.id===c.id),c.m),0);$('#cnt').textContent=n;
+ $('#items').innerHTML=n?cart.map((c,i)=>{const p=P.find(q=>q.id===c.id);return `<div class="item"><img src="${esc(p.img)}" alt=""><div><h4>${esc(p[L])}</h4><small class="mid">${price(p,c.m)} AZN</small></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="${L==='az'?'Azalt':'Меньше'}">${ic('dash')}</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="${L==='az'?'Artır':'Больше'}">${ic('plus-lg')}</button></div>${sized(p)?`<label>${t('size')}<input class="sz" data-sz="${i}" inputmode="decimal" maxlength="5" autocomplete="off" value="${esc(c.s||'')}" placeholder="${esc(t('sizePh'))}"></label>`:''}${beads(p).length>1?`<label>${t('bead')}<select data-mm="${i}"><option value="">${t('beadNo')}</option>${beads(p).map(z=>`<option${z===c.m?' selected':''}>${esc(z)}</option>`).join('')}</select></label>`:''}</div>`}).join(''):`<p class="empty cap">${ic('bag','big')}<br>${t('empty')}</p>`;
  $('#sum').textContent=sum+' AZN';$('#orderForm').hidden=!n}
-$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q],d=+b.dataset.d;c.q+=d;if(d<0){const p=P.find(x=>x.id===c.id);track('remove_from_cart',{currency:'AZN',value:p.p,items:[gi(p)]})}save();renderCart()});
-$('#items').addEventListener('change',e=>{const f=e.target.closest('[data-mm]');if(f){cart[+f.dataset.mm].m=f.value;save()}});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q],d=+b.dataset.d;c.q+=d;if(d<0){const p=P.find(x=>x.id===c.id);track('remove_from_cart',{currency:'AZN',value:price(p,c.m),items:[gi(p,1,c.m)]})}save();renderCart()});
+$('#items').addEventListener('change',e=>{const f=e.target.closest('[data-mm]');if(f){cart[+f.dataset.mm].m=f.value;save();renderCart()}});
 $('#items').addEventListener('input',e=>{const f=e.target.closest('[data-sz]');if(f){cart[+f.dataset.sz].s=num(f.value);save()}});
-$('#openCart').addEventListener('click',()=>{$('#done').hidden=true;renderCart();if(cart.length)track('view_cart',{currency:'AZN',value:total(),items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q))});$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
+$('#openCart').addEventListener('click',()=>{$('#done').hidden=true;renderCart();if(cart.length)track('view_cart',{currency:'AZN',value:total(),items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q,c.m))});$('#drawer').classList.add('on');veil.classList.add('on');document.body.style.overflow='hidden'});
 const waUrl=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
-const total=()=>cart.reduce((a,c)=>a+c.q*P.find(p=>p.id===c.id).p,0);
+const total=()=>cart.reduce((a,c)=>a+c.q*price(P.find(p=>p.id===c.id),c.m),0);
 function wa(text){const a=document.createElement('a');a.href=waUrl(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(t('opened'))}
 /* sifariş yalnız WhatsApp mesajı kimi gedir; nömrə mesajları ayırmaq üçündür */
 const newCode=()=>'№ '+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 $('#orderForm').addEventListener('submit',e=>{e.preventDefault();
  const no=newCode();
- const lines=cart.map(c=>{const p=P.find(q=>q.id===c.id);return `• ${p[L]} × ${c.q} = ${p.p*c.q} AZN${sized(p)?` (${t('msgSize')}: ${c.s?c.s+(L==='az'?' sm':' см'):t('msgNoSize')})`:''}${beads(p).length?` (${t('msgBead')}: ${c.m||beads(p).length===1?(c.m||beads(p)[0])+mmT():t('msgNoSize')})`:''}`});
+ const lines=cart.map(c=>{const p=P.find(q=>q.id===c.id);return `• ${p[L]} × ${c.q} = ${price(p,c.m)*c.q} AZN${sized(p)?` (${t('msgSize')}: ${c.s?c.s+(L==='az'?' sm':' см'):t('msgNoSize')})`:''}${beads(p).length?` (${t('msgBead')}: ${c.m||beads(p).length===1?(c.m||beads(p)[0])+mmT():t('msgNoSize')})`:''}`});
  const msg=[t('msgHi'),no,...lines,`${t('total')}: ${$('#sum').textContent}`,'',`${t('name')}: ${$('#oName').value}`,`${t('phone')}: ${$('#oPhone').value}`,`${t('addr')}: ${$('#oAddr').value}`,$('#oNote').value?`${t('note')}: ${$('#oNote').value}`:'',`${t('msgPay')}: ${$('#payCard').checked?t('msgCard'):t('msgCash')}`].filter(Boolean).join('\n');
- track('order_whatsapp',{currency:'AZN',value:total(),payment_type:$('#payCard').checked?'card_link':'on_delivery',items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q))});
+ track('order_whatsapp',{currency:'AZN',value:total(),payment_type:$('#payCard').checked?'card_link':'on_delivery',items:cart.map(c=>gi(P.find(p=>p.id===c.id),c.q,c.m))});
  wa(msg);
  const d=$('#done');d.innerHTML=`<p class="cap mid">${esc(no)}</p><h3>${t('doneH')}</h3><p class="mid">${t('doneTx')}</p><a class="pill main cap wide" href="${waUrl(msg)}" target="_blank" rel="noopener"><span>${t('doneAgain')}</span><i>${ic('whatsapp')}</i></a><button type="button" class="pill cap wide" id="doneClear"><span>${t('doneClear')}</span><i>${ic('check2')}</i></button>`;
  d.hidden=false;$('.dbody').scrollTop=0;d.focus();

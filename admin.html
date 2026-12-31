@@ -215,8 +215,8 @@ img[src=""],img:not([src]){opacity:0}
     <div><label for="cPr">Qiymət aralığı (Google üçün)</label><input id="cPr" data-path="contact.priceRange" placeholder="50-200 AZN"></div>
     <div><label for="cGa">Google Analytics ID (boşdursa, ölçmə yoxdur)</label><input id="cGa" data-path="contact.ga" placeholder="G-XXXXXXXXXX"></div>
     <div><label for="cSizes">Bilək ölçüləri, sm (vergüllə)</label><input id="cSizes" data-path="contact.sizes" placeholder="16, 17, 18, 19, 20"></div>
-    <div><label for="cBeads">Təsbehlərin daş ölçüləri, mm (vergüllə; hamısı üçün ümumi)</label><input id="cBeads" data-path="contact.beads" placeholder="8, 10, 12"></div>
-    <div><label for="cBeadsQ">Qolbaqların daş ölçüləri, mm (vergüllə; hamısı üçün ümumi)</label><input id="cBeadsQ" data-path="contact.beadsQ" placeholder="8, 10, 12"></div>
+    <div><label for="cBeads">Təsbehlərin daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeads" data-path="contact.beads" placeholder="8, 10+3, 12+8"></div>
+    <div><label for="cBeadsQ">Qolbaqların daş ölçüləri, mm və əlavə qiymət (10+3 = 10 mm, üstəgəl 3 ₼)</label><input id="cBeadsQ" data-path="contact.beadsQ" placeholder="8, 10+3, 12+8"></div>
    </div>
    <p class="help" style="margin-top:10px">Sifarişlər bu WhatsApp nömrəsinə gedir. Səhv yazılsa, sayt göndərməyə icazə verməyəcək.</p>
   </div>
@@ -258,7 +258,7 @@ img[src=""],img:not([src]){opacity:0}
    <div><label for="fCat">Kateqoriya</label><select id="fCat"><option value="qolbaq">Qolbaq</option><option value="tesbeh">Təsbeh</option><option value="kulon">Kulon</option></select></div>
    <div><label for="fP">Qiymət (₼)</label><input id="fP" type="number" min="0" step="1" required inputmode="numeric"></div>
    <div><label for="fSt">Daş</label><select id="fSt"></select></div>
-   <div><label for="fMm">Daş ölçüsü, mm (yalnız bu məhsul üçün; boşdursa ümumi)</label><input id="fMm" inputmode="text" placeholder="məs: 10 və ya 8, 10, 12"></div>
+   <div><label for="fMm">Daş ölçüsü, mm (yalnız bu məhsul üçün; boşdursa ümumi)</label><input id="fMm" inputmode="text" placeholder="məs: 10 və ya 8, 10+3, 12+8"></div>
   </div>
   <div id="mBox">
    <label>Daş siyahıda yoxdursa: 3 ənənəvi məna (AZ / RU)</label>
