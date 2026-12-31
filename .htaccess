@@ -1,0 +1,60 @@
+# Black Style · blackstyle.az
+DirectoryIndex index.php index.html
+Options -Indexes
+
+RewriteEngine On
+# www -> blackstyle.az
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# HTTP -> HTTPS (SSL sertifikatı qoşulandan sonra işləyir)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# blackstyle.az/admin -> saytın içindəki panel
+RewriteRule ^admin/?$ /#admin [R=302,NE,L]
+
+# Gizli fayllar
+<FilesMatch "(^config\.php|\.md|\.txt\.bak|\.zip)$">
+  Require all denied
+</FilesMatch>
+
+# ---- Keş (cache) ----
+# CSS/JS: index.php fayl adına ?v=versiya əlavə edir, ona görə 1 il keşlənir; fayl dəyişəndə versiya özü yenilənir.
+# Şəkillər: 30 gün. Səhifə (HTML/PHP) və JSON: hər dəfə yoxlanılır, admin heç keşlənmir.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^(admin|api|update)\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+
+# ---- Sıxma (gzip / brotli) ----
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>

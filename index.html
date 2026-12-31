@@ -499,7 +499,7 @@ const WA='994553944114';
 const ST={
  peleng:{img:'img/st/peleng.webp',alt:'img/st/peleng-mavi.webp',az:['PƏLƏNG GÖZÜ','Cəsarətin daşı',['Cəsarət və qətiyyət','Aydın düşüncə','Uğura inam'],'Şir · Oğlaq'],ru:['ТИГРОВЫЙ ГЛАЗ','Камень смелости',['Смелость и решимость','Ясное мышление','Вера в успех'],'Лев · Козерог']},
  hematit:{img:'img/st/hematit.webp',az:['HEMATİT','Torpağa bağlılığın daşı',['Möhkəmlik','Diqqət və iradə','Enerji balansı'],'Qoç · Dolça'],ru:['ГЕМАТИТ','Камень заземления',['Твёрдость','Внимание и воля','Баланс энергии'],'Овен · Водолей']},
- aqat:{img:'img/p/aqat-qehveyi-qolbaq.jpg',az:['AQAT','Tarazlığın daşı',['Daxili tarazlıq','Sabitlik','Özünə güvən'],'Əkizlər · Qız'],ru:['АГАТ','Камень равновесия',['Внутренний баланс','Стабильность','Уверенность в себе'],'Близнецы · Дева']},
+ aqat:{img:'img/st/aqat.webp',az:['AQAT','Tarazlığın daşı',['Daxili tarazlıq','Sabitlik','Özünə güvən'],'Əkizlər · Qız'],ru:['АГАТ','Камень равновесия',['Внутренний баланс','Стабильность','Уверенность в себе'],'Близнецы · Дева']},
  hiss:{img:'img/p/hiss-tesbeh.jpg',az:['HİSS DAŞI','İntuisiyanın daşı',['Daxili intuisiya','Hisslərin tarazlığı','Yenilənmə və dinclik'],'Xərçəng · Balıqlar'],ru:['КАМЕНЬ ЧУВСТВ','Камень интуиции',['Внутренняя интуиция','Баланс чувств','Обновление и покой'],'Рак · Рыбы']},
  obsidian:{img:'img/st/obsidian.webp',alt:'img/st/obsidian-kristal.webp',az:['OBSİDİAN','Vulkan qalxanı',['Qoruyucu güc','Həqiqəti görmək','Daxili aydınlıq'],'Əqrəb · Oxatan'],ru:['ОБСИДИАН','Вулканический щит',['Защитная сила','Видеть правду','Внутренняя ясность'],'Скорпион · Стрелец']},
  ametist:{img:'img/st/ametist.webp',az:['AMETİST','Daxili sakitliyin daşı',['Daxili sakitlik','Aydın fikir','Rahat axşamlar'],'Balıqlar · Dolça'],ru:['АМЕТИСТ','Камень покоя',['Внутренний покой','Ясные мысли','Спокойные вечера'],'Рыбы · Водолей']},
@@ -615,7 +615,7 @@ function productLD(){const base=location.href.split('#')[0].split('?')[0].replac
  offers:{'@type':'Offer',price:String(p.p),priceCurrency:'AZN',availability:'https://schema.org/InStock',url:base+'#katalog',seller:{'@id':base+'#store'}}}}))});document.head.appendChild(el)}
 
 /* stones */
-const POSTER={aqat:'img/full/aqat-qehveyi-qolbaq.jpg',hiss:'img/full/hiss-tesbeh.jpg'};
+const POSTER={hiss:'img/full/hiss-tesbeh.jpg'};
 const poster=k=>POSTER[k]||`img/st/${k}-poster.jpg`;
 function renderStones(){const keys=Object.keys(ST),mh=L==='az'?'ƏNƏNƏVİ MƏNALAR':'ТРАДИЦИОННЫЕ ЗНАЧЕНИЯ';
  $('#slist').innerHTML=keys.map((k,i)=>{const s=ST[k][L],has=P.some(p=>p.st===k);return `<article class="stone rv${has?' has':''}" data-sf="${k}"${has?' tabindex="0" role="link"':''} style="transition-delay:${(i%4)*.07}s"><div class="simg" data-zoom="${poster(k)}" role="button" tabindex="0" aria-label="${s[0]}: ${L==='az'?'posteri aç':'открыть постер'}"><img src="${ST[k].img}" alt="${s[0]} təbii daş" width="720" height="600" loading="lazy" decoding="async">${ST[k].alt?`<img class="alt" src="${ST[k].alt}" alt="" loading="lazy">`:''}</div><h3>${s[0]}</h3><em>${s[1]}</em><div class="orn"><span>◆</span></div><p class="mh">${mh}</p><ul>${s[2].map(m=>`<li>${m}</li>`).join('')}</ul><div class="sfoot"><span>${t('natural')}</span><i></i><span>${t('zodiac')}: ${s[3]}</span></div></article>`}).join('');

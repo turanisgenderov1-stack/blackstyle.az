@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
+Disallow: /admin.php
+Disallow: /api.php
+Disallow: /update.php
+Disallow: /tesbehmen/admin.php
+Disallow: /tesbehmen/api.php
 
-Sitemap: https://turanisgenderov1-stack.github.io/blackstyle.az/sitemap.xml
+Sitemap: https://blackstyle.az/sitemap.xml
