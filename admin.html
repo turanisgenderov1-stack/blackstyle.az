@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Black Style · Admin</title>
 <link rel="icon" href="img/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-cyr.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20BC}</style>
 <style>
 :root{color-scheme:dark;--coal:#0B0C0B;--graf:#141615;--graf2:#1A1C1B;--silver:#BFB9A9;--plat:#E8E4DA;--line:rgba(191,185,169,.22);--ok:#7fbf8a;--bad:#e07a6a;--warn:#d9b86c}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -213,8 +213,32 @@ img[src=""],img:not([src]){opacity:0}
     <div><label for="cPh">Saytda görünən telefon</label><input id="cPh" data-path="contact.phone" placeholder="055 394 41 14"></div>
     <div><label for="cIg">Instagram adı (@ olmadan)</label><input id="cIg" data-path="contact.instagram" placeholder="blackstyle.az"></div>
     <div><label for="cPr">Qiymət aralığı (Google üçün)</label><input id="cPr" data-path="contact.priceRange" placeholder="50-200 AZN"></div>
+    <div><label for="cGa">Google Analytics ID (boşdursa, ölçmə yoxdur)</label><input id="cGa" data-path="contact.ga" placeholder="G-XXXXXXXXXX"></div>
+    <div><label for="cGsc">Google Search Console təsdiq kodu (boş ola bilər)</label><input id="cGsc" data-path="contact.gsc" placeholder="google-site-verification kodu"></div>
+    <div><label for="cPx">Meta Pixel ID (boşdursa, ölçmə yoxdur)</label><input id="cPx" data-path="contact.px" inputmode="numeric" placeholder="123456789012345"></div>
+    <div><label for="cMetro">Səbətdəki metro stansiyaları (vergüllə)</label><textarea id="cMetro" data-path="contact.metro" rows="3"></textarea></div>
    </div>
    <p class="help" style="margin-top:10px">Sifarişlər bu WhatsApp nömrəsinə gedir. Səhv yazılsa, sayt göndərməyə icazə verməyəcək.</p>
+  </div>
+  <div class="box"><h2>Özəl sifariş: ölçülər və qiymət hesabı</h2>
+   <p class="help">Bu bölmə yalnız özəl sifariş formasına aiddir. Kataloqdakı məhsulların qiyməti sabitdir və "Məhsullar" bölməsindən dəyişilir.</p>
+   <div class="row">
+    <div><label for="cSizes">Bilək ölçüləri, sm (vergüllə)</label><input id="cSizes" data-path="contact.sizes" placeholder="18, 19, 20, 21, 22, 23, 24"></div>
+    <div><label for="cBeadsQ">Qolbağın daş ölçüləri: mm + əlavə qiymət</label><input id="cBeadsQ" data-path="contact.beadsQ" placeholder="6+3, 8+4, 10+5, 12+8"></div>
+    <div><label for="cBeads">Təsbehin daş ölçüləri: mm + əlavə qiymət</label><input id="cBeads" data-path="contact.beads" placeholder="6+3, 8+4, 10+5, 12+8"></div>
+    <div><label for="cbaseQ">Qolbağın əsas qiyməti, ₼</label><input id="cbaseQ" data-path="contact.baseQ" placeholder="boş: kataloqdakı ən aşağı"></div>
+    <div><label for="cbaseT">Təsbehin əsas qiyməti, ₼</label><input id="cbaseT" data-path="contact.baseT" placeholder="boş: kataloqdakı ən aşağı"></div>
+    <div><label for="cbaseK">Kulonun əsas qiyməti, ₼</label><input id="cbaseK" data-path="contact.baseK" placeholder="boş: kataloqdakı ən aşağı"></div>
+   </div>
+   <p class="help" style="margin-top:10px">10+5 yazmaq "10 mm daş, qiymətə 5 ₼ əlavə" deməkdir. Əlavə qiymət müştəriyə ayrıca göstərilmir, yalnız yekun qiymətə düşür. Daşa görə fərqli əsas qiymət: 60, aqat=70</p>
+   <p class="help" id="calc" aria-live="polite"></p>
+  </div>
+  <div class="box"><h2>Başlıq videosu</h2>
+   <p class="help">MP4, ən çox 3 MB (1 MB-dan kiçik olsa, sayt daha sürətli açılır). Səs işlənmir. Videonun ilk kadrı özü şəkil kimi götürülür. Seçəndən sonra "Sayta göndər" bas.</p>
+   <div class="row">
+    <div><label for="fHvM">Telefon üçün (dik, məs. 720×1014)</label><video id="vHvM" muted loop playsinline controls preload="none" style="width:100%;max-height:260px;background:#000"></video><input type="file" id="fHvM" accept="video/mp4"><button type="button" class="sm" data-hvx="M">Standart videonu qaytar</button></div>
+    <div><label for="fHvD">Kompüter üçün (enli, məs. 1200×990)</label><video id="vHvD" muted loop playsinline controls preload="none" style="width:100%;max-height:260px;background:#000"></video><input type="file" id="fHvD" accept="video/mp4"><button type="button" class="sm" data-hvx="D">Standart videonu qaytar</button></div>
+   </div>
   </div>
   <div class="box"><h2>SEO (Google və paylaşım)</h2><div id="seo"></div></div>
  </section>
@@ -283,10 +307,13 @@ img[src=""],img:not([src]){opacity:0}
   <div class="row"><div><label for="sAzN">Ad</label><input id="sAzN" required placeholder="PƏLƏNG GÖZÜ"></div><div><label for="sAzS">Alt yazı</label><input id="sAzS" placeholder="Cəsarətin daşı"></div></div>
   <div class="row3"><div><label for="sAz0">Məna 1</label><input id="sAz0"></div><div><label for="sAz1">Məna 2</label><input id="sAz1"></div><div><label for="sAz2">Məna 3</label><input id="sAz2"></div></div>
   <label for="sAzZ">Bürclər (yazı)</label><input id="sAzZ" placeholder="Şir · Oğlaq">
+  <label for="sAzC">Fakt və qulluq</label><input id="sAzC">
+  <label for="sMohs">Sərtlik, Mohs (məs: 6,5–7)</label><input id="sMohs">
   <h3>Русский</h3>
   <div class="row"><div><label for="sRuN">Название</label><input id="sRuN" placeholder="ТИГРОВЫЙ ГЛАЗ"></div><div><label for="sRuS">Подзаголовок</label><input id="sRuS"></div></div>
   <div class="row3"><div><label for="sRu0">Значение 1</label><input id="sRu0"></div><div><label for="sRu1">Значение 2</label><input id="sRu1"></div><div><label for="sRu2">Значение 3</label><input id="sRu2"></div></div>
   <label for="sRuZ">Знаки</label><input id="sRuZ">
+  <label for="sRuC">Факт и уход</label><input id="sRuC">
   <p class="help" style="margin-top:8px">Yalnız ənənəvi mənalar yaz, müalicə iddiası yazma. Bürc bölməsində hansı bürcə düşdüyünü "Bürclər" bölməsində seç.</p>
   <div class="bar"><button class="solid" id="sOk" value="ok">Yadda saxla</button><button value="cancel" formnovalidate>Ləğv et</button></div>
  </form>
@@ -302,16 +329,16 @@ const CAT_AZ={qolbaq:'qolbaq',tesbeh:'təsbeh',kulon:'kulon'};
 const SEO=[['seoT','Səhifə başlığı (Google-da görünən)',60],['seoD','Təsvir (Google-da başlığın altında)',160],['seoH1','Gizli əsas başlıq (H1, Google üçün)',90],['ogT','Paylaşım başlığı (WhatsApp, Facebook)',70],['ogD','Paylaşım təsviri',160]];
 const GROUPS=[
  ['Menyu və yuxarı zolaq',[['nShop','Menyu: Mağaza'],['nStones','Menyu: Daşlar'],['nZod','Menyu: Bürc daşı'],['nCustom','Menyu: Özəl sifariş'],['nCont','Menyu: Əlaqə'],['bag','Səbət düyməsi'],['city','Şəhər'],['est','Hero üstündəki il yazısı']]],
- ['Hero (giriş ekranı)',[['h1','Böyük başlıq (sətir-sətir)'],['heroSub','Alt yazı'],['explore','Düymə'],['handmade','Barkod altındakı yazı'],['part','Sağda: "Kolleksiya" sözü'],['side','Sağdakı siyahı']]],
+ ['Hero (giriş ekranı)',[['h1','Böyük başlıq (sətir-sətir)'],['heroSub','Alt yazı'],['explore','Düymə'],['heroCustom','İkinci düymə'],['trust','Etibar sətri (3 qısa yazı)'],['handmade','Barkod altındakı yazı'],['part','Sağda: "Kolleksiya" sözü'],['side','Sağdakı siyahı']]],
  ['Haqqımızda və 3 blok',[['about','Haqqımızda başlığı'],['aboutTx','Haqqımızda mətni'],['mission','Haqqımızda linki'],['colls','Kolleksiyalar başlığı'],['viewAll','Kolleksiyalar linki'],['world','3-cü blok başlığı'],['worldTx','3-cü blok mətni'],['findStone','3-cü blok linki']]],
  ['Kataloq və məhsul pəncərəsi',[['drops','Bölmə başlığı'],['all','Filtr: Hamısı'],['qolbaq','Kateqoriya: qolbaqlar'],['tesbeh','Kateqoriya: təsbehlər'],['kulon','Kateqoriya: kulonlar'],['custom','Kolleksiya siyahısında "özəl sifariş"'],['addCart','"Səbətə at" düyməsi'],['added','Səbətə əlavə bildirişi'],['meanings','Məhsul pəncərəsi: mənalar başlığı'],['natural','Məhsul pəncərəsi: "Təbii daş"'],['zodiac','Məhsul pəncərəsi: "Bürc"']]],
  ['Daşlar bölməsi (başlıqlar)',[['stonesH','Başlıq'],['stonesBig','Böyük yazı'],['stNote','Alt qeyd']]],
  ['Bürc bölməsi (başlıqlar)',[['zH','Başlıq'],['zBig','Böyük yazı'],['zPick','"Bürcünü seç"'],['yourStone','"Sənin daşın"'],['noStone','Daşı olmayan bürc üçün mətn'],['seeProd','"Məhsullara bax" linki'],['customOrder','"Özəl sifariş et" linki']]],
- ['Özəl sifariş və qravirovka',[['cH','Başlıq'],['cBig','Böyük yazı'],['whyH','"Niyə Black Style" başlığı'],['feat','Üstünlüklər (başlıq + mətn)'],['engH','Qravirovka başlığı'],['engTx','Qravirovka mətni'],['formH','Forma başlığı'],['engLabel','Qravirovka sahəsinin adı'],['ideaLabel','Dizayn sahəsinin adı'],['ideaPh','Dizayn sahəsində nümunə'],['sendWa','Göndər düyməsi']]],
- ['Necə işləyir, rənglər, çatdırılma',[['howH','"Necə işləyir" başlığı'],['steps','Addımlar'],['palH','"Daşların rəngi" başlığı'],['palTx','Rənglər mətni'],['delH','Çatdırılma başlığı'],['delDays','Çatdırılma müddəti (rəqəm)'],['days','"gün" sözü'],['delTx','Çatdırılma mətni']]],
+ ['Özəl sifariş və qutuda qravirovka',[['cH','Başlıq'],['cBig','Böyük yazı'],['whyH','"Niyə Black Style" başlığı'],['feat','Üstünlüklər (başlıq + mətn)'],['engH','Qravirovka başlığı'],['engTx','Qravirovka mətni'],['formH','Forma başlığı'],['engLabel','Qravirovka sahəsinin adı'],['ideaLabel','Dizayn sahəsinin adı'],['ideaPh','Dizayn sahəsində nümunə'],['sendWa','Göndər düyməsi'],['cTypeL','Məhsul növü sualı'],['size','Bilək ölçüsü adı'],['bead','Daş ölçüsü adı'],['estP','Qiymət sözü'],['priceNote','Qiymətin altındakı qeyd'],['otherSize','Məhsul pəncərəsində özəl sifariş linki']]],
+ ['Necə işləyir, rənglər, çatdırılma',[['howH','"Necə işləyir" başlığı'],['steps','Addımlar'],['palH','"Daşların rəngi" başlığı'],['palTx','Rənglər mətni'],['delH','Çatdırılma başlığı'],['delDays','Çatdırılma müddəti (rəqəm)'],['days','"gün" sözü'],['delTx','Çatdırılma mətni'],['delOther','Metrodan kənar ünvanlar'],['retH','Qaytarma başlığı'],['retTx','Qaytarma şərtləri (boşdursa, saytda görünmür)']]],
  ['Səbət və sifariş forması',[['total','Cəmi'],['name','Ad sahəsi'],['phone','Telefon sahəsi'],['addr','Ünvan sahəsi'],['note','Qeyd sahəsi'],['payT','Ödəniş başlığı'],['payCash','Nağd ödəniş'],['payCard','Kartla ödəniş'],['order','Sifariş düyməsi'],['empty','Boş səbət'],['opened','"WhatsApp açılır" bildirişi']]],
  ['WhatsApp mesaj şablonları',[['msgHi','Səbət sifarişinin ilk sətri'],['msgCustom','Özəl sifarişin ilk sətri'],['msgEng','"Qravirovka" sözü'],['msgIdea','"Dizayn" sözü'],['msgPay','"Ödəniş" sözü'],['msgCash','Nağd'],['msgCard','Onlayn kart']]],
- ['Footer (aşağı hissə)',[['slogan','Şüar'],['copy','Müəllif hüququ sətri']]]
+ ['Footer (aşağı hissə)',[['slogan','Şüar'],['copy','Müəllif hüququ sətri'],['fDel','Link: çatdırılma və ödəniş'],['theme','Gecə / gündüz düyməsinin adı'],['kat','Kateqoriya səhifələri (1 qolbaq, 2 təsbeh, 3 kulon): başlıq və mətn'],['fPriv','Link: məxfilik']]]
 ];
 /* saytın menyusundakı "Admin" linki bu qeydə baxır (yalnız görünüş üçündür, icazəni GitHub yoxlayır) */
 const flag=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
@@ -340,19 +367,23 @@ async function commit(msg,{products,site,files={}}){if(products)checkP(products)
   const tree=Object.entries({...pend,...files}).map(([path,sha])=>({path,mode:'100644',type:'blob',sha}));
   const text=(path,content)=>tree.push({path,mode:'100644',type:'blob',content});
   if(products)text(DF.products,JSON.stringify(products,null,4));
-  if(site){text(DF.site,JSON.stringify(site,null,4));text('index.html',renderIndex(await gh('contents/src/index.tpl.html?ref='+head,null,'GET',true),site))}
+  if(site)text(DF.site,JSON.stringify(site,null,4));
+  /* səhifələr: index.html, ru/, hər məhsulun öz səhifəsi, sitemap.xml, feed.xml */
+  if(products||site){const cur=async(v,k)=>v||JSON.parse(await gh('contents/'+DF[k]+'?ref='+head,null,'GET',true)),[tpl,s,p,all]=await Promise.all([gh('contents/src/index.tpl.html?ref='+head,null,'GET',true),cur(site,'site'),cur(products,'products'),gh('git/trees/'+head+'?recursive=1')]);
+   const pages={'index.html':renderIndex(tpl,s),'ru/index.html':renderIndex(tpl,s,'ru'),...renderPages(tpl,s,p)};for(const [f,c] of Object.entries(pages))text(f,c);
+   for(const f of all.tree)if(/^(ru\/)?(mehsul|kolleksiya)\/[^/]+\/index\.html$/.test(f.path)&&!pages[f.path])tree.push({path:f.path,mode:'100644',type:'blob',sha:null})}
   const base=(await gh('git/commits/'+head)).tree.sha,t=await gh('git/trees',{base_tree:base,tree}),c=await gh('git/commits',{message:'Admin: '+msg,tree:t.sha,parents:[head]});
   try{await gh('git/refs/heads/'+BR,{sha:c.sha},'PATCH')}catch(e){if(e.code===422&&i<2)continue;throw e}
   pend={};if(products||site){const n=await dataShas(c.sha);if(products)shas.products=n[DF.products];if(site)shas.site=n[DF.site]}
   return}}
-const UD={m:'',full:'full/',st:'st/',lib:'lib/'};
+const UD={m:'',full:'full/',st:'st/',lib:'lib/',hero:'hero/'};
 async function api(a,b){
  if(a==='status'){token=kept(TK);return {ok:!!token,csrf:'1'}}
  if(a==='login'){token=b.token;await gh('git/ref/heads/'+BR);$('rem').checked=b.remember;keep(TK,token);return {csrf:'1'}}
  if(a==='logout'){token='';keep(TK,'');return {}}
  if(a==='data'){const h=await headSha(),[n,p,s]=await Promise.all([dataShas(h),...Object.values(DF).map(f=>gh('contents/'+f+'?ref='+h,null,'GET',true))]);shas={products:n[DF.products],site:n[DF.site]};return {products:JSON.parse(p),site:JSON.parse(s)}}
  if(a==='save'){await commit([b.products&&'məhsullar',b.site&&'mətnlər'].filter(Boolean).join(' və ')+' yeniləndi',b);return {}}
- if(a==='upload'){const path='img/u/'+UD[b.kind]+(b.id.replace(/[^a-z0-9-]/g,'').slice(0,60)||'sekil')+'-'+uid()+'.jpg',sha=(await gh('git/blobs',{content:b.image.split(',')[1],encoding:'base64'})).sha;
+ if(a==='upload'){const path='img/u/'+UD[b.kind]+(b.id.replace(/[^a-z0-9-]/g,'').slice(0,60)||'sekil')+'-'+uid()+(/^data:video\/mp4/.test(b.image)?'.mp4':'.jpg'),sha=(await gh('git/blobs',{content:b.image.split(',')[1],encoding:'base64'})).sha;
   /* məhsul və daş şəkilləri növbəti "Sayta göndər"lə birlikdə gedir */
   if(b.kind==='lib')await commit('şəkil yükləndi',{files:{[path]:sha}});else pend[path]=sha;return {path}}
  if(a==='media')return {items:(await gh('git/trees/'+BR+'?recursive=1')).tree.filter(f=>/^img\/u\/.+\.jpg$/.test(f.path)).map(f=>({path:f.path,size:f.size}))};
@@ -458,7 +489,7 @@ $('pform').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
  const az=$('fAz').value.trim(),price=Math.max(0,Math.round(+$('fP').value||0));if(!az)return;
  if(edit==null&&!newImg){say('Yeni məhsul üçün şəkil seç.','bad');return}
  const p=edit==null?{id:(slug(az)||'mehsul')+'-'+uid()}:{...P[edit]};
- Object.assign(p,{az,ru:$('fRu').value.trim()||az,daz:$('fDaz').value.trim(),dru:$('fDru').value.trim()||$('fDaz').value.trim(),cat:$('fCat').value,p:price,st:$('fSt').value||null,active:$('fAct').checked});
+ Object.assign(p,{az,ru:$('fRu').value.trim()||az,daz:$('fDaz').value.trim(),dru:$('fDru').value.trim()||$('fDaz').value.trim(),cat:$('fCat').value,p:price,st:$('fSt').value||null,active:$('fAct').checked});delete p.mm;
  p.m=p.st?null:{az:[0,1,2].map(k=>$('m'+k).value.trim()),ru:[0,1,2].map(k=>$('r'+k).value.trim()||$('m'+k).value.trim())};
  if(newImg){$('pOk').disabled=true;$('pOk').textContent='Şəkil yüklənir…';
   try{Object.assign(p,await uploadProductImgs(p.id,newImg));p._prev=newImg.thumb}
@@ -566,7 +597,26 @@ function renderGroups(){const used=new Set([...GROUPS.flatMap(g=>g[1].map(f=>f[0
  $('groups').innerHTML=gs.map(([name,fs],gi)=>`<details class="grp" data-g="${gi}"><summary>${esc(name)}</summary><div class="in"></div></details>`).join('');
  $('groups').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.done){d.dataset.done=1;d.querySelector('.in').innerHTML=gs[+d.dataset.g][1].filter(([k])=>k in S.t.az||k in S.t.ru).map(([k,l])=>fieldHtml(k,l)).join('')}}))}
 function renderSeo(){$('seo').innerHTML=SEO.map(([k,l,max])=>`<div class="fld"><span class="lbl">${esc(l)}</span><div class="two">${['az','ru'].map(g=>{const v=String(S.t[g][k]??'');return `<div><span class="lang">${g.toUpperCase()}</span>${max>80?`<textarea data-path="t.${g}.${k}" rows="3">${esc(v)}</textarea>`:`<input data-path="t.${g}.${k}" value="${esc(v)}">`}<div class="cnt${v.length>max?' over':''}" data-max="${max}">${v.length} / ${max}</div></div>`}).join('')}</div></div>`).join('')}
-function fillContact(){document.querySelectorAll('#t-contact [data-path^="contact."]').forEach(el=>el.value=getPath(S,el.dataset.path)??'')}
+function fillContact(){document.querySelectorAll('#t-contact [data-path^="contact."]').forEach(el=>el.value=getPath(S,el.dataset.path)??'');calc();heroV()}
+/* özəl sifariş hesabının nümunəsi: yazdıqca yenilənir */
+function calc(){const c=S.contact,n=(k,b,t)=>{const l=P.filter(p=>p.active!==false&&p.cat===k).map(p=>+p.p),base=parseFloat(String(c[b]||'').split(',').find(x=>x.trim()&&!x.includes('=')))||(l.length?Math.min(...l):0);
+ return base?CAT[k]+' ('+base+' ₼): '+String(c[t]||'').split(/[,;]/).map(x=>x.split('+').map(y=>parseFloat(y))).filter(x=>x[0]).map(([m,d])=>m+' mm = '+(base+(d||0))+' ₼').join(', '):''};
+ $('calc').textContent=['Müştəri belə görəcək. '+n('qolbaq','baseQ','beadsQ'),n('tesbeh','baseT','beads')].filter(Boolean).join('. ')}
+document.addEventListener('input',e=>{if(S&&/^contact\.(base|bead)/.test(e.target.dataset?.path||''))calc()});
+/* başlıq videosu */
+const HVD={M:'img/hero-m.mp4',D:'img/hero.mp4'};
+function heroV(){for(const k of ['M','D'])if(!$('vHv'+k).src.startsWith('blob:'))$('vHv'+k).src=S.contact['hv'+k]||HVD[k]}
+const readB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).replace(/^data:[^;]*/,'data:video/mp4'));r.onerror=()=>rej(new Error('Fayl oxunmadı'));r.readAsDataURL(f)});
+const firstFrame=u=>new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const bad=setTimeout(()=>rej(new Error('Bu video açılmır, MP4 (H.264) lazımdır')),15000);
+ v.onerror=()=>{clearTimeout(bad);rej(new Error('Bu video açılmır, MP4 (H.264) lazımdır'))};v.onloadeddata=()=>{v.onseeked=()=>{clearTimeout(bad);const q=Math.min(1,1400/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*q);c.height=Math.round(v.videoHeight*q);c.getContext('2d').drawImage(v,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};v.currentTime=.01};v.src=u});
+for(const k of ['M','D'])$('fHv'+k).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const inp=e.target;
+ if(!/mp4/.test(f.type)&&!/\.mp4$/i.test(f.name)){say('Yalnız MP4 video olar.','bad');inp.value='';return}
+ if(f.size>3145728){say('Video '+(f.size/1048576).toFixed(1)+' MB-dır. Ən çox 3 MB olmalıdır.','bad');inp.value='';return}
+ inp.disabled=true;say('Video yüklənir…');const u=URL.createObjectURL(f);
+ try{const img=await firstFrame(u),v=await api('upload',{id:'hero-'+k.toLowerCase(),kind:'hero',image:await readB64(f)}),i=await api('upload',{id:'hero-'+k.toLowerCase()+'-kadr',kind:'hero',image:img});
+  S.contact['hv'+k]=v.path;S.contact['hp'+k]=i.path;$('vHv'+k).src=u;mark('s');say('Video hazırdır. "Sayta göndər" bas.','ok')}
+ catch(err){URL.revokeObjectURL(u);say('Video yüklənmədi: '+err.message,'bad')}inp.disabled=false;inp.value=''});
+$('t-contact').addEventListener('click',e=>{const b=e.target.closest('[data-hvx]');if(!b)return;const k=b.dataset.hvx;delete S.contact['hv'+k];delete S.contact['hp'+k];$('vHv'+k).src=HVD[k];mark('s');say('Standart video seçildi. "Sayta göndər" bas.','ok')});
 
 /* ---------- DAŞLAR ---------- */
 function renderStones(){const ks=Object.keys(S.stones);
@@ -582,8 +632,8 @@ $('slist').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(
 const SF=['N','S','0','1','2','Z'];
 function openS(k){sEdit=k;sNew={};const s=k?S.stones[k]:{img:'',alt:'',poster:'',az:{name:'',sub:'',m:['','',''],zod:''},ru:{name:'',sub:'',m:['','',''],zod:''}};
  $('sdlgT').textContent=k?'Daşı dəyiş':'Yeni daş';$('sKey').value=k||'';$('sKey').readOnly=!!k;$('sPal').checked=!!k&&S.palette.includes(k);$('sNoAlt').checked=false;
- for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';$('s'+L+'N').value=s[l].name||'';$('s'+L+'S').value=s[l].sub||'';$('s'+L+'Z').value=s[l].zod||'';for(let i=0;i<3;i++)$('s'+L+i).value=s[l].m?.[i]||''}
- $('sImg').src=s.img||'';$('sAlt').src=s.alt||'';$('sPos').src=s.poster||'';['fsImg','fsAlt','fsPos'].forEach(i=>$(i).value='');$('sdlg').showModal()}
+ for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';$('s'+L+'N').value=s[l].name||'';$('s'+L+'S').value=s[l].sub||'';$('s'+L+'Z').value=s[l].zod||'';$('s'+L+'C').value=s[l].care||'';for(let i=0;i<3;i++)$('s'+L+i).value=s[l].m?.[i]||''}
+ $('sMohs').value=s.mohs||'';$('sImg').src=s.img||'';$('sAlt').src=s.alt||'';$('sPos').src=s.poster||'';['fsImg','fsAlt','fsPos'].forEach(i=>$(i).value='');$('sdlg').showModal()}
 $('addStone').addEventListener('click',()=>openS(null));
 $('sAzN').addEventListener('input',()=>{if(!sEdit)$('sKey').value=slug($('sAzN').value).slice(0,30)});
 const sPick=(inp,key,W,H,mode,prev)=>$(inp).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const im=await readImg(f);sNew[key]=draw(im,W,H,mode);URL.revokeObjectURL(im.src);$(prev).src=sNew[key]}catch(err){say(err.message,'bad')}});
@@ -592,8 +642,8 @@ $('sform').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
  const k=sEdit||slug($('sKey').value).slice(0,30);if(!k){say('Daşın kodunu yaz.','bad');return}
  if(!sEdit&&S.stones[k]){say('Bu kodla daş artıq var: '+k,'bad');return}
  const old=sEdit?S.stones[k]:{};if(!sEdit&&!sNew.img){say('Yeni daş üçün kart şəkli seç.','bad');return}
- const s={img:old.img||'',alt:$('sNoAlt').checked?'':(old.alt||''),poster:old.poster||''};
- for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';s[l]={name:$('s'+L+'N').value.trim(),sub:$('s'+L+'S').value.trim(),m:[0,1,2].map(i=>$('s'+L+i).value.trim()),zod:$('s'+L+'Z').value.trim()}}
+ const s={img:old.img||'',alt:$('sNoAlt').checked?'':(old.alt||''),poster:old.poster||'',mohs:$('sMohs').value.trim()};
+ for(const l of ['az','ru']){const L=l==='az'?'Az':'Ru';s[l]={name:$('s'+L+'N').value.trim(),sub:$('s'+L+'S').value.trim(),m:[0,1,2].map(i=>$('s'+L+i).value.trim()),zod:$('s'+L+'Z').value.trim(),care:$('s'+L+'C').value.trim()}}
  if(!s.ru.name)s.ru.name=s.az.name;if(!s.az.name){say('Daşın adını yaz.','bad');return}
  const ok=$('sOk');ok.disabled=true;ok.textContent='Şəkil yüklənir…';
  try{for(const key of ['img','alt','poster'])if(sNew[key]){const r=await api('upload',{id:k+(key==='img'?'':'-'+key),kind:'st',image:sNew[key]});s[key]=r.path}}

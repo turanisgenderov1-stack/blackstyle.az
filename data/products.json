@@ -8,7 +8,7 @@
         "ru": "Четки тибетский агат (дзи)",
         "daz": "Naxışlı qəhvəyi muncuqlar, tənzimlənən ip",
         "dru": "Узорные коричневые бусины, регулируемый шнур",
-        "img": "img/m/aqat-dzi-qolbaq.jpg",
+        "img": "img/m/aqat-dzi-qolbaq.webp",
         "full": "img/m/full/aqat-dzi-qolbaq.jpg",
         "active": true,
         "m": null
@@ -22,7 +22,7 @@
         "ru": "Чётки чёрный обсидиан",
         "daz": "Qara tac başlıqlı",
         "dru": "С чёрной короной",
-        "img": "img/m/pelenggozu-qara-tesbeh.jpg",
+        "img": "img/m/pelenggozu-qara-tesbeh.webp",
         "full": "img/m/full/pelenggozu-qara-tesbeh.jpg",
         "active": true,
         "m": null
@@ -36,7 +36,7 @@
         "ru": "Чётки чёрный агат",
         "daz": "Ulduz və güllə asqılı",
         "dru": "С подвесками звезда и пуля",
-        "img": "img/m/aqat-qara-ulduz-tesbeh.jpg",
+        "img": "img/m/aqat-qara-ulduz-tesbeh.webp",
         "full": "img/m/full/aqat-qara-ulduz-tesbeh.jpg",
         "active": true,
         "m": null
@@ -50,7 +50,7 @@
         "ru": "Браслет лазурит",
         "daz": "İri mərkəz daşı, gümüşü ara hissə",
         "dru": "Крупный центральный камень, серебристая вставка",
-        "img": "img/m/lazurit-qolbaq.jpg",
+        "img": "img/m/lazurit-qolbaq.webp",
         "full": "img/m/full/lazurit-qolbaq.jpg",
         "active": true,
         "m": null
@@ -64,7 +64,7 @@
         "ru": "Браслет гематит",
         "daz": "Oval mərkəz daşı, tənzimlənən ip",
         "dru": "Овальный центральный камень, регулируемый шнур",
-        "img": "img/m/hematit-qolbaq.jpg",
+        "img": "img/m/hematit-qolbaq.webp",
         "full": "img/m/full/hematit-qolbaq.jpg",
         "active": true,
         "m": null
@@ -78,7 +78,7 @@
         "ru": "Браслет гематит и малахит",
         "daz": "Yaşıl mərkəz daşı ilə",
         "dru": "С зелёным центральным камнем",
-        "img": "img/m/hematit-malaxit-qolbaq.jpg",
+        "img": "img/m/hematit-malaxit-qolbaq.webp",
         "full": "img/m/full/hematit-malaxit-qolbaq.jpg",
         "active": true,
         "m": null
@@ -92,7 +92,7 @@
         "ru": "Браслет чёрный оникс",
         "daz": "İri muncuqlu, gümüşü ara hissə",
         "dru": "Крупные бусины, серебристая вставка",
-        "img": "img/m/oniks-iri-qolbaq.jpg",
+        "img": "img/m/oniks-iri-qolbaq.webp",
         "full": "img/m/full/oniks-iri-qolbaq.jpg",
         "active": true,
         "m": null
@@ -106,7 +106,7 @@
         "ru": "Браслет красный агат",
         "daz": "Qızılı ara hissə ilə",
         "dru": "С золотистой вставкой",
-        "img": "img/m/aqat-qirmizi-qolbaq.jpg",
+        "img": "img/m/aqat-qirmizi-qolbaq.webp",
         "full": "img/m/full/aqat-qirmizi-qolbaq.jpg",
         "active": true,
         "m": null
@@ -120,7 +120,7 @@
         "ru": "Браслет тигровый глаз",
         "daz": "Qızılı ara hissə ilə",
         "dru": "С золотистой вставкой",
-        "img": "img/m/pelenggozu-qolbaq.jpg",
+        "img": "img/m/pelenggozu-qolbaq.webp",
         "full": "img/m/full/pelenggozu-qolbaq.jpg",
         "active": true,
         "m": null
@@ -134,7 +134,7 @@
         "ru": "Чётки из камня чувств",
         "daz": "Gümüş püsküllü",
         "dru": "С серебряной кистью",
-        "img": "img/m/hiss-tesbeh.jpg",
+        "img": "img/m/hiss-tesbeh.webp",
         "full": "img/m/full/hiss-tesbeh.jpg",
         "active": true,
         "m": null
@@ -148,7 +148,7 @@
         "ru": "Чётки из оникса с Зульфикаром",
         "daz": "Gümüşü zəncir və asqılar",
         "dru": "Серебристая цепь и подвески",
-        "img": "img/m/oniks-zulfuqar-tesbeh.jpg",
+        "img": "img/m/oniks-zulfuqar-tesbeh.webp",
         "full": "img/m/full/oniks-zulfuqar-tesbeh.jpg",
         "active": true,
         "m": null
@@ -162,7 +162,7 @@
         "ru": "Тигровый глаз и гематит",
         "daz": "İki daşlı qolbaq",
         "dru": "Браслет из двух камней",
-        "img": "img/m/pelenggozu-hematit-qolbaq.jpg",
+        "img": "img/m/pelenggozu-hematit-qolbaq.webp",
         "full": "img/m/full/pelenggozu-hematit-qolbaq.jpg",
         "active": true,
         "m": null
@@ -176,7 +176,7 @@
         "ru": "Агат с подвеской-полумесяцем",
         "daz": "Zolaqlı qara aqat",
         "dru": "Полосатый чёрный агат",
-        "img": "img/m/aqat-aypara-qolbaq.jpg",
+        "img": "img/m/aqat-aypara-qolbaq.webp",
         "full": "img/m/full/aqat-aypara-qolbaq.jpg",
         "active": true,
         "m": null
@@ -190,7 +190,7 @@
         "ru": "Матовый агат",
         "daz": "Qara və qəhvəyi, gümüşü ara hissə",
         "dru": "Чёрный и коричневый, серебристая вставка",
-        "img": "img/m/aqat-mat-qolbaq.jpg",
+        "img": "img/m/aqat-mat-qolbaq.webp",
         "full": "img/m/full/aqat-mat-qolbaq.jpg",
         "active": true,
         "m": null
@@ -204,7 +204,7 @@
         "ru": "Браслет из пластин оникса",
         "daz": "Düzbucaqlı qara daşlar",
         "dru": "Прямоугольные чёрные камни",
-        "img": "img/m/oniks-lovhe-qolbaq.jpg",
+        "img": "img/m/oniks-lovhe-qolbaq.webp",
         "full": "img/m/full/oniks-lovhe-qolbaq.jpg",
         "active": true,
         "m": null
@@ -218,7 +218,7 @@
         "ru": "Чётки из гематита с кинжалом",
         "daz": "Gümüşü zəncirli",
         "dru": "С серебристой цепью",
-        "img": "img/m/hematit-xencer-tesbeh.jpg",
+        "img": "img/m/hematit-xencer-tesbeh.webp",
         "full": "img/m/full/hematit-xencer-tesbeh.jpg",
         "active": true,
         "m": null
@@ -232,7 +232,7 @@
         "ru": "Четки из яшмы",
         "daz": "Yaşıl-qəhvəyi, asqılı",
         "dru": "Зелёно-коричневый, с подвеской",
-        "img": "img/m/jasper-qolbaq.jpg",
+        "img": "img/m/jasper-qolbaq.webp",
         "full": "img/m/full/jasper-qolbaq.jpg",
         "active": true,
         "m": null
@@ -246,7 +246,7 @@
         "ru": "Браслет гематит и оникс",
         "daz": "Qızılı kub ara hissə ilə",
         "dru": "С золотистым кубом",
-        "img": "img/m/hematit-oniks-qolbaq.jpg",
+        "img": "img/m/hematit-oniks-qolbaq.webp",
         "full": "img/m/full/hematit-oniks-qolbaq.jpg",
         "active": true,
         "m": null
@@ -260,7 +260,7 @@
         "ru": "Четки из цитрина",
         "daz": "Gümüş zəngçik asqılı",
         "dru": "С серебряной подвеской-колокольчиком",
-        "img": "img/m/sitrin-qolbaq.jpg",
+        "img": "img/m/sitrin-qolbaq.webp",
         "full": "img/m/full/sitrin-qolbaq.jpg",
         "active": true,
         "m": null
@@ -274,7 +274,7 @@
         "ru": "Красный и золотой тигровый глаз",
         "daz": "Asqılı təsbeh",
         "dru": "Четки с подвеской",
-        "img": "img/m/pelenggozu-qarisiq-qolbaq.jpg",
+        "img": "img/m/pelenggozu-qarisiq-qolbaq.webp",
         "full": "img/m/full/pelenggozu-qarisiq-qolbaq.jpg",
         "active": true,
         "m": null
@@ -300,7 +300,7 @@
                 "Уверенность в себе"
             ]
         },
-        "img": "img/p/qurd-disi-kulon.jpg",
+        "img": "img/p/qurd-disi-kulon.webp",
         "full": "img/full/qurd-disi-kulon.jpg",
         "active": true
     }
