@@ -5,7 +5,9 @@
         "instagram": "blackstyle_az",
         "priceRange": "50-400 AZN",
         "ga": "",
-        "sizes": "16, 17, 18, 19, 20"
+        "sizes": "16, 17, 18, 19, 20",
+        "beads": "8, 10, 12",
+        "beadsQ": "8, 10, 12"
     },
     "palette": [
         "peleng",
@@ -558,6 +560,10 @@
             "size": "Bilək ölçüsü, sm",
             "sizePh": "Məs: 18. Bilmirsənsə, boş saxla",
             "sizeHow": "Lenti və ya ipi biləyinə sıx olmadan dola və uzunluğunu xətkeşlə ölç.",
+            "bead": "Daş ölçüsü, mm",
+            "beadPick": "Daş ölçüsünü seç.",
+            "beadNo": "Seç",
+            "msgBead": "Daş ölçüsü",
             "sizeQ": "Ölçünü necə bilim?",
             "sizeEx": "Dəqiq ölçünü yaz, sm",
             "sizeNo": "Ölçümü bilmirəm",
@@ -712,6 +718,10 @@
             "size": "Обхват запястья, см",
             "sizePh": "Напр.: 18. Если не знаете, оставьте пустым",
             "sizeHow": "Оберните запястье лентой или нитью, не затягивая, и измерьте длину линейкой.",
+            "bead": "Размер камня, мм",
+            "beadPick": "Выберите размер камня.",
+            "beadNo": "Выбрать",
+            "msgBead": "Размер камня",
             "sizeQ": "Как узнать размер?",
             "sizeEx": "Точный размер, см",
             "sizeNo": "Не знаю размер",
