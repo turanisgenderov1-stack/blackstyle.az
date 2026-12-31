@@ -35,6 +35,11 @@ addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);$(
 /* hero logo: pause offscreen, resume on return */
 if('IntersectionObserver' in window){const hl=$('#visual .logo');new IntersectionObserver(([e])=>{hl.style.animationPlayState=e.isIntersecting?'running':'paused'}).observe($('.hero'))}
 
+/* hero fon videosu: səhifə açılandan sonra yüklənir; qənaət rejimində və hərəkət azaldılanda yalnız şəkil qalır */
+(()=>{const v=$('#hv');if(!v||still||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return;
+ const go=()=>{v.src=matchMedia('(max-width:860px)').matches?v.dataset.m:v.dataset.src;v.play().catch(()=>{});if('IntersectionObserver' in window)new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v)};
+ document.readyState==='complete'?go():addEventListener('load',go)})();
+
 /* smoke */
 (()=>{const cv=$('#smoke'),hero=$('.hero');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');
  const mob=matchMedia('(max-width:760px)').matches,N=mob?8:15,dpr=.5;

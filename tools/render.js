@@ -17,7 +17,7 @@
       if (!(k in v)) throw new Error('Şablonda naməlum sahə: ' + k);
       return v[k];
     });
-    if (root) out = out.replace(/((?:src|href|poster)="|url\()(?=(?:img|assets)\/)/g, '$1' + root);
+    if (root) out = out.replace(/((?:src|srcset|href|poster|data-src|data-m)="|url\()(?=(?:img|assets)\/)/g, '$1' + root);
     return out;
   };
 
