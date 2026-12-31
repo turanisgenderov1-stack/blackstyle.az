@@ -26,7 +26,7 @@
 <meta name="claude:search" content="Black Style online store for natural stone bracelets, tasbih prayer beads and pendants. Monochrome editorial black design with thin line grid, catalog, zodiac stone finder, cart and WhatsApp ordering, Azerbaijani and Russian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.min.css?v=4d58f17a">
+<link rel="stylesheet" href="assets/app.min.css?v=d6979caa">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://blackstyle.az/#store", "name": "Black Style", "url": "https://blackstyle.az/", "logo": "https://blackstyle.az/img/logo.jpg", "image": "https://blackstyle.az/img/og.jpg", "description": "Təbii daşdan əl işi qolbaqlar, təsbehlər və kulonlar, 925 gümüş. Bakı.", "slogan": "Xarizma. Cəsarət. Güc. Tərz.", "telephone": "+{{wa}}", "priceRange": {{priceJson}}, "currenciesAccepted": "AZN", "paymentAccepted": "Cash, Credit Card", "address": {"@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ"}, "areaServed": {"@type": "City", "name": "Bakı"}, "sameAs": ["https://instagram.com/{{ig}}"], "contactPoint": {"@type": "ContactPoint", "telephone": "+{{wa}}", "contactType": "sales", "availableLanguage": ["az", "ru"]}}</script>
 <script>try{if(sessionStorage.getItem("bs-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("bs-seen","1")}catch(e){}</script>
 </head>
@@ -157,24 +157,21 @@
 
 <div class="veil" id="veil"></div>
 <aside class="drawer" id="drawer" aria-label="Səbət">
- <div class="dh"><span class="cap tl"><svg class="bi" aria-hidden="true"><use href="#i-bag"/></svg><span data-t="bag">{{t.bag}}</span></span><button class="x" data-close aria-label="Bağla"><svg class="bi" aria-hidden="true"><use href="#i-x-lg"/></svg></button></div>
+ <div class="dh"><span class="cap tl"><svg class="bi" aria-hidden="true"><use href="#i-bag"/></svg><span data-t="bag">{{t.bag}}</span><small id="bagN"></small></span><button class="x" data-close aria-label="Bağla"><svg class="bi" aria-hidden="true"><use href="#i-x-lg"/></svg></button></div>
  <div class="dbody">
   <div id="done" class="done" hidden tabindex="-1"></div>
   <div id="items"></div>
   <form id="orderForm" hidden>
-   <div class="srow"><span data-t="delRow">{{t.delRow}}</span><span data-t="free">{{t.free}}</span></div><p class="hint" data-t="delOther">{{t.delOther}}</p>
-   <div class="total"><span class="cap" data-t="total">{{t.total}}</span><span id="sum">0 ₼</span></div>
-   <label for="oName" data-t="name">{{t.name}}</label><input id="oName" required autocomplete="name">
-   <label for="oPhone" data-t="phone">{{t.phone}}</label><input id="oPhone" required type="tel" autocomplete="tel" placeholder="050 000 00 00">
-   <label for="oAddr" data-t="addr">{{t.addr}}</label><input id="oAddr" required>
-   <label for="oNote" data-t="note">{{t.note}}</label><input id="oNote">
-   <label data-t="payT">{{t.payT}}</label>
-   <div class="pay">
-    <label><input type="radio" name="pay" id="payCash" value="cash" checked><svg class="bi" aria-hidden="true"><use href="#i-cash-coin"/></svg><span data-t="payCash">{{t.payCash}}</span></label>
-    <label><input type="radio" name="pay" id="payCard" value="card"><svg class="bi" aria-hidden="true"><use href="#i-credit-card"/></svg><span data-t="payCard">{{t.payCard}}</span></label>
-   </div>
-   <button class="pill main cap wide"><span data-t="order">{{t.order}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></button>
-   <p class="priv" data-t="privNote">{{t.privNote}}</p>
+   <label for="oMetro" data-t="metro">{{t.metro}}</label><select id="oMetro" required></select>
+   <div id="oAddrW" hidden><label for="oAddr" data-t="addrOther">{{t.addrOther}}</label><input id="oAddr" autocomplete="street-address"><p class="hint" data-t="delOther">{{t.delOther}}</p></div>
+   <fieldset class="payF"><legend data-t="payT">{{t.payT}}</legend><div class="pay2">
+    <label><input type="radio" name="pay" id="payCash" value="cash" checked><span><b data-t="payA">{{t.payA}}</b><small data-t="payAs">{{t.payAs}}</small></span></label>
+    <label><input type="radio" name="pay" id="payCard" value="card"><span><b data-t="payB">{{t.payB}}</b><small data-t="payBs">{{t.payBs}}</small></span></label>
+   </div></fieldset>
+   <div class="acc"><details class="row"><summary><span data-t="noteAdd">{{t.noteAdd}}</span><svg class="bi" aria-hidden="true"><use href="#i-plus-lg"/></svg></summary><div><input id="oNote" maxlength="200" aria-label="{{t.note}}" data-tp="note" placeholder="{{t.note}}"></div></details>
+   <p class="row fix"><span data-t="delH">{{t.delH}}</span><em id="oDel"></em></p></div>
+   <p class="priv" data-t="noName">{{t.noName}}</p>
+   <div class="buy"><b id="sum" aria-live="polite">0 AZN</b><button class="pill main cap"><span data-t="orderB">{{t.orderB}}</span><i><svg class="bi" aria-hidden="true"><use href="#i-whatsapp"/></svg></i></button></div>
   </form>
  </div>
 </aside>
@@ -183,7 +180,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.SITE={{siteJson}};</script>
-<script src="assets/app.min.js?v=8c083317"></script>
+<script src="assets/app.min.js?v=622eb652"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#oName,#oPhone,#oAddr,#oNote,#engr,#cIdea,#payCash,#payCard').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
